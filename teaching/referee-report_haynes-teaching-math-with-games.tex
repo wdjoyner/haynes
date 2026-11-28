@@ -1,0 +1,135 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb,booktabs,longtable,array,enumitem}
+\usepackage{xurl}
+\usepackage[hidelinks,pdftitle={Referee report: Haynes teaching math with games},pdfauthor={Claude (Anthropic)}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlist{itemsep=2pt,topsep=3pt}
+\newcommand{\Z}{\mathbb{Z}}
+
+\title{\texorpdfstring{Referee report on\\}{Referee report on } \emph{Euphemia Lofton Haynes: Teaching Mathematics Through Instructive Games}\\
+\large (\texttt{teaching/haynes-teaching-math-with-games.tex})}
+\author{Claude (Anthropic), for David Joyner}
+\date{November 28, 2026}
+
+\begin{document}
+\maketitle
+
+\section{Summary and overall assessment}
+
+The document has five parts: (I) a survey of recreational games that a Washington, D.C.\ teacher of Haynes's era could have used, arranged by the grade levels Haynes taught; (II) an original deduction game, \emph{The Correspondence Parlor}, inspired by her 1943 dissertation; (III) a one-page placard of rules; (IV) a twelve-card deck with all equations and grid solutions; and (V) a historical pedigree of the games, of D.C.\ mathematics clubs, and of the archives where they might be documented.
+
+The idea is good and the execution is better than one usually sees in material of this kind. Every equation, grid list, count and worked example in Parts II and IV is correct (Section~2). The weaknesses are of three kinds:
+\begin{enumerate}
+\item the central notion of the game, the \emph{Independence Number} $k$, is not well defined under the rules as written, and the yes/no probe rule makes the advertised ``Perfect Determination'' a matter of luck;
+\item several historical statements are wrong or unsupported, and a number of names, organizations and archive links in Part~V could not be confirmed;
+\item the game selection in Part~I is a reasonable but generic list. It is weakly tied to Haynes herself and omits several period-documented activities (paper folding, curve stitching, Bachet's counting race, Euler's bridges) that fit her grade levels and her own stated themes better.
+\end{enumerate}
+All three can be fixed without changing the document's spirit. A revised version making these changes, and a script that checks every mathematical claim, accompany this report (Section~7).
+
+\textbf{Recommendation:} revise as described below. With the revisions the document is suitable for classroom and library-exhibit use.
+
+\section{The mathematics}
+
+\subsection{What was checked}
+The script \texttt{check\_parlor\_cards.py} (sympy) checks, for each of the twelve cards: symmetry $F(x,y)=F(y,x)$; the integer solutions on $\{-5,\dots,5\}^2$ (full list and count); the integer and real coincidence points on $y=x$; the rank of the probe matrix (see 2.2); the least number of ``hits'' that pin the curve down in its announced family; and every worked computation printed on the cards. It also checks the Part~I claims (Tower of Hanoi counts, the five binary cards, the eight $3\times3$ magic squares all with center~5, the odd parity of the 14--15 swap, Bouton's nim-sum rule for small heaps). \textbf{All of these pass.} In particular the grid lists of Cards 01--12 are complete and correct; the irreducibility claim for Card~12 is correct (the curve is smooth in $\mathbb{P}^1\times\mathbb{P}^1$, hence irreducible of genus~1); and the derivations on Cards 06, 08, 09, 10, 12 and in the worked round of Part~II are right.
+
+\subsection{Main mathematical issue: what $k$ measures}
+The cards define $k$ as ``the minimum number of non-redundant conditions required to distinguish that curve from every other curve in its family.'' For the families on the cards this is the number of free parameters, and the script confirms it in two precise senses:
+\begin{itemize}
+\item \emph{value probes}: if a probe at $(a,b)$ returns the number $F(a,b)$ (with $F$ normalized as on the card), each probe is one linear equation in the parameters, and the rank of the probe matrix over the whole board is exactly the printed $k$ for every card except Card~04;
+\item \emph{hits}: $k$ suitably chosen points \emph{in} the correspondence determine the curve, and fewer never do.
+\end{itemize}
+But the rules charge a Condition Point for every probe, and a probe answers only IN or OUT. An OUT answer is almost no information (it removes one curve from a continuum), and the curves are sparse: Card~05 covers 6 of the 121 board points, Card~06 only 4. A player who has not been told where the curve is cannot expect to reach Perfect Determination ($k$ points spent) except by luck; the worked round of Part~II succeeds only because the student happens to probe $(2,2)$ and $(-2,-2)$, which are both on the curve. The mechanic the document cares about, separating independent conditions from consequences, is then swamped by search.
+
+\emph{Recommendation.} Offer two modes. (a) \emph{Parlor mode} (IN/OUT, for young visitors): an OUT answer costs a ``search mark'' but not a Condition Point; Condition Points are charged for IN answers and for structural queries, and Perfect Determination means exactly $k$ Condition Points and no Dependent Condition. (b) \emph{Ledger mode} (older students): the Geometer reads off the value $F(a,b)$. Then every probe is a condition, $k$ is exactly the rank of a linear system, and a Dependent Condition is literally a linearly dependent row. This is also closer to the classical meaning of ``independent conditions'' on the coefficients of a curve.
+
+\subsection{Further mathematical points}
+\begin{enumerate}
+\item \textbf{Deck versus family.} Step~5 of Part~II says players declare ``Characterized!'' when only one \emph{card in that Tier} fits the board. With four cards per tier, one or two probes usually separate the cards, which has nothing to do with $k$. Determination should be within the announced continuous family, as the placard and the cards' audit notes already assume.
+\item \textbf{Card 04 is not linear in its parameter.} $(x-h)(y-h)=xy-h(x+y)+h^2$. One IN at the pivot $(h,h)$ fixes $h$, so $k=1$ in Parlor mode, but one off-diagonal hit leaves two values ($h$ and $a+b-h$; the card notes this), and in Ledger mode one value probe generally leaves two candidates. This is a good teaching point (counting parameters is not the same as counting conditions) and should be said outright, with $k=2$ in Ledger mode.
+\item \textbf{``Double coincidence.''} Card~11 is named ``Double-Coincidence,'' but its two coincidence points $(1,1)$ and $(-2,-2)$ are simple: $F(x,x)=(2x-2)(2x+4)$. In correspondence theory a double coincidence is a coincidence of multiplicity two. Card~04 has one: $F(x,x)=(x-1)^2$. Rename Card~11 (``Twin-Coincidence Pair'') and point to Card~04 as the genuine double coincidence. The card is also titled ``Parallel Pair'' on the card and ``Perpendicular Pair'' in the index; both are true (the lines are parallel to each other and perpendicular to $y=x$), but one name should be used.
+\item \textbf{Tier III is not the general symmetric $(2,2)$ correspondence.} The family $x^2+y^2+axy+b(x+y)+c=0$ is labeled ``Symmetric $(2,2)$ Conic.'' It is a three-parameter subfamily. A general symmetric $(2,2)$ correspondence
+$x^2y^2+A\,xy(x+y)+B(x^2+y^2)+C\,xy+D(x+y)+E=0$ has five constants, as H.\,S.~White notes in a paper of 1938 \cite{White1938}. This is the setting of Haynes's thesis (its index mentions ``symmetric $C_2$'' and ``symmetric $C_3$''), so it deserves a ``thesis mode'': announce the general symmetric $(2,2)$ family, and then $k=5$. Card~12 works well here: its 12 grid points fall into 6 mirror classes, and any 5 of them determine the curve (checked).
+\item \textbf{The $(s,p)$ remark is overstated.} Part~II says that under $s=x+y$, $p=xy$ ``a complicated symmetric curve \dots\ collapses into a straight line $p+bs+c=0$.'' That is true only for the bilinear family. The monic conic family becomes $s^2+(a-2)p+bs+c=0$, a parabola in the $(s,p)$-plane unless $a=2$, and the biquadratic family becomes a conic. The right general statement is better: a symmetric $(n,n)$ correspondence becomes a curve of degree at most $n$ in the $(s,p)$-plane, the diagonal $y=x$ becomes the parabola $p=s^2/4$, and so there are $2n$ coincidences (Bézout, counted projectively), which is Chasles's count. A mirror pair is a single point $(s,p)$, which is exactly why probing $(b,a)$ after $(a,b)$ is a Dependent Condition. The repository's \texttt{MOVEMENT2\_PLAN.md} already flags Galvin's 1938 thesis on two representations of $C_{n,n}$; whether her representations are these should be confirmed with Edray Goins before the text says so.
+\item \textbf{Coincidences off the board.} The cards report only integer coincidence points on the board, and several say ``0 points.'' By Chasles's principle a symmetric $(n,n)$ correspondence has $2n$ coincidences; for Cards 07--10 two of the four are at infinity, and for Card~03 all four are. A sentence saying so would forestall a sharp student's objection.
+\item \textbf{Internal inconsistencies.} 20 Secret Case Cards (materials) versus a 12-card deck; ``1 Penalty Point'' (Part~II) versus ``1 Condition Point'' (placard) for a Dependent Condition; the Centered Circle has $k=1$ in the Part~II table and $k=2$ in the index (each is right in a different family; the announced family should be stated); the worked round says every Tier~II card is bilinear, but Cards 07--08 are circles; step~2b promises yes/no questions but menu item~(i) asks for a count; 36 counters are too few to lay out Card~04's 21 points plus misses; ``$C$ , :'' in Part~II is a transcription garble (presumably $C_{n,n}$).
+\end{enumerate}
+
+\section{Historical and biographical claims}
+
+\subsection{Confirmed}
+Smith College B.A.\ 1914; M.A.\ in education, University of Chicago, 1930; Ph.D., Catholic University of America, 1943, under Aubrey Landry, with the dissertation title as given \cite{KSZ,MacTutor}. First grade at Garrison and Garfield Schools, mathematics at Armstrong, chair of mathematics at Dunbar, founder of the mathematics department at Miner Teachers College (1930) \cite{Williams,Wiki}. The 1945 address ``Mathematics---Symbolic Logic'' to junior and senior high school teachers, and the phrase ``goal of perfection'' from it \cite{KSZ}. Rouse Ball 8th ed.\ 1919 (1st ed.\ 1892); Dudeney, \emph{Amusements} 1917, \emph{Canterbury Puzzles} 1907; D.\,E.~Smith, \emph{Number Stories of Long Ago} 1919; Lucas's Tower (1883, as ``N.\ Claus de Siam''); Bouton's Nim (1901); Johnson and Story on the Fifteen Puzzle (\emph{Amer.\ J.\ Math.}\ 1879); Zulu Reed, ``High School Mathematics Clubs,'' \emph{Math.\ Teacher} 18 (1925) 341--363 \cite{Reed}; NCTM 18th Yearbook, \emph{Multi-Sensory Aids} (1945); Dunbar's yearbook \emph{Liber Anni}; the Charles Sumner School Museum and Archives as the D.C.\ Public Schools archive; the DC Public Library's Washingtoniana Yearbook Collection, Collection~226 \cite{DCPL}; the dual system of Divisions 1--9 and 10--13.
+
+\subsection{Errors to correct}
+\begin{itemize}
+\item \textbf{Baltimore is not ``across the river'' from Washington} (Part~V, Fifteen Puzzle row); it is about forty miles northeast.
+\item \textbf{Fifteen Puzzle history.} Chapman's puzzle dates from c.\ 1874--1880 (patent application 1880). Loyd's claim of invention, first made in 1891, and his story of a \$1{,}000 prize are not supported; Slocum and Sonneveld show he had nothing to do with the puzzle's invention or craze \cite{Slocum}.
+\item \textbf{``Knights-and-knaves'' is an anachronism.} The name and genre come from Raymond Smullyan (1978). Truth-teller puzzles are older, but Carroll's own soriteses and his \emph{Game of Logic} are the period-authentic choice for a Miner classroom.
+\item \textbf{Lo Shu ``c.\ 650 BCE.''} Early references are to an ambiguous ``river diagram''; the first unambiguous $3\times3$ magic square is in the \emph{Da Dai Liji} (1st century CE).
+\item \textbf{Binary cards and Bachet.} I could not find the binary cards in Bachet (1612). Commercial versions were sold in the early nineteenth century (e.g.\ the ``Mystic Oracle,'' c.\ 1825, in the Rosenbach collection). Keep the trick and drop the Bachet attribution.
+\item \textbf{Carroll's counters} were four red and five grey (nine in all).
+\item \textbf{``Puzzle columns in \emph{The Mathematics Teacher}''} (Part~I) is not accurate for the 1920s--30s; the journal ran articles and club reports (e.g.\ Reed 1925), not regular puzzle columns.
+\item \textbf{Haynes's first post.} She began teaching in 1909 as a second-grade teacher at Garnet School \cite{MacTutor}; the document's career list should start there.
+\item \textbf{``Archival records \dots\ do not preserve daily classroom game sheets.''} This cannot be asserted without looking. The Haynes--Lofton Family Papers (ACUA~131; 69 boxes) include class notes and tests among their contents, and a Professional series (1907--1959, Boxes 26--31) \cite{ACUA}. That is where to look, and the document should say so.
+\end{itemize}
+
+\subsection{Could not be confirmed (flag or remove)}
+\begin{itemize}
+\item The \textbf{``Benjamin Banneker Mathematics Club''} as an NCTM-affiliated D.C.\ club of the 1910s--50s sending delegates to NCTM. The organization I can find is the national Benjamin Banneker Association (founded 1986), which is something else. This item should be removed unless a primary source (e.g.\ an NCTM affiliated-group list in \emph{The Mathematics Teacher}) is found.
+\item Ethel Harris Grubbs as ``Supervising Director of Mathematics for Divisions 10--13'' and co-NCTM representative with Veryl Schult; Caroline C.\ Calloway; Harriet E.\ Ebaugh; Harry English and Gertrude Albert at Central; a recurring ``Clubs and Allied Activities'' column; Miner--Howard spring meets; ``Haynes's lifelong view that student self-image drives achievement.'' All are plausible, but I could not confirm them.
+\item The archive.org account ``@charles\_sumner\_school\_archives''; that Collection~226 holds Miner Teachers College yearbooks (the finding aid should be checked).
+\item Buzz as ``18th- and 19th-century English parlor forfeits''; Nim's link to \emph{jianshizi}; Nim as ``the signature tournament game'' of interwar clubs.
+\item Blackwell's crediting of his high-school teacher's mathematics club is, as far as I know, correct (he said so in interviews), but a citation should be given.
+\end{itemize}
+
+\subsection{The dissertation itself}
+Part~II describes the thesis as ``comparing two distinct geometric representations and isolating the minimal set of non-redundant conditions.'' The index terms of the dissertation (Google Books: \emph{apolar system, base cubics, binary quartics, combinant, self-apolarity condition, symmetric $C_2$, symmetric $C_3$, six inflexional tangents, absolute invariants}) show that her ``independent conditions'' are invariant-theoretic conditions on binary forms (apolarity, vanishing combinants) that characterize special classes of symmetric correspondences. Counting parameters, as the game does, captures the spirit but not the content. The text should describe the game as \emph{inspired by} the thesis (as Part~V's editorial note already does) and avoid saying that it ``mirrors the core question.''
+
+\section{The game selection (Part I)}
+The list (Buzz, magic squares, binary cards, dissections, Hanoi, Nim, the Fifteen Puzzle, Carroll's logic, a locus game) is sound but generic: almost any 1920s math-club handbook would give the same list. I suggest three criteria for inclusion, stated in the text:
+(a) the activity is documented in a source a D.C.\ teacher could have owned between 1909 and 1959;
+(b) it fits the grade level at which Haynes taught it;
+(c) it connects to a theme of her own work: the 1945 address (structure over calculation, invariance, relationship, degrees of freedom, the limit as ``goal of perfection,'' symbolic logic), or the thesis (conditions, symmetry, correspondence, curves as envelopes of tangent lines).
+By these criteria I recommend adding:
+\begin{enumerate}
+\item \textbf{Bachet's race to 100} (Bachet 1612; in Rouse Ball, ch.~I): players alternately add 1--10; the key totals are $1,12,23,\dots,89$. It is a first-grade-scale counting game (race to 20 adding 1 or 2) that grows into Nim and modular arithmetic, and it is better documented than Buzz.
+\item \textbf{Curve stitching and sewing cards} (Mary Everest Boole, \emph{The Preparation of the Child for Science} 1904; \emph{Philosophy and Fun of Algebra} 1909, ch.~9). This is a kindergarten and primary activity. It shows a curve as the \emph{envelope of its tangent lines}, which is exactly the duality of Lesson~II of the film and of the Goins--Joyner thesis code.
+\item \textbf{Paper folding} (T.\ Sundara Row, \emph{Geometric Exercises in Paper Folding}, ed.\ W.\,W.\ Beman and D.\,E.\ Smith, Open Court 1901; reprinted 1905, 1917, 1941). Folding conics as envelopes of creases is a high-school geometry activity, and the book was edited by the same D.\,E.\ Smith the document already cites.
+\item \textbf{Euler's bridges and unicursal figures} (Rouse Ball, ``Unicursal problems''). Its payoff is a parity invariant, which ties to the invariance passage of the 1945 address.
+\end{enumerate}
+Two current items need changing: replace ``knights and knaves'' by Carroll's soriteses, and recast the locus game as the bridge to Part~II rather than as a period activity.
+
+\section{The source list (Part V)}
+Part~V names repositories but not documents. A teacher or exhibit designer needs specific, findable items with links. I recommend a separate annotated bibliography in four groups: (A) Haynes's own work and papers; (B) biographical scholarship; (C) period game sources that are free online (Project Gutenberg, archive.org, HathiTrust), each with the chapter that holds the game; (D) period journals and finding aids, above all Schaaf's NCTM bibliography \emph{Recreational Mathematics: A Guide to the Literature} (1955), which surveys exactly this literature and was published in Washington. The revised version does this; all links were checked on November 28, 2026.
+
+\section{Minor and typographical points}
+\begin{itemize}
+\item The preamble uses Latin Modern; Times (\texttt{mathptmx}) is the house style for these documents, and it compiles with \texttt{pdflatex}.
+\item The header comments (``not a corrected edition,'' ``not mathematically certified'') should be updated once the corrections are made and the check script is in the repository.
+\item Part~I mixes ``Haynes' '' and ``Haynes's''; choose one.
+\item The cut-out cards have no ``Announce Aloud'' line for the Ledger mode; the revised cards add the normalized form of $F$ the Geometer evaluates.
+\end{itemize}
+
+\section{What accompanies this report}
+\begin{itemize}
+\item \texttt{haynes-teaching-math-with-games-rev1.tex} (and PDF): the revised document, with the corrections above, the two play modes, the thesis-mode card, the expanded game selection, and an annotated source list. The original file is left unchanged.
+\item \texttt{check\_parlor\_cards.py}: checks every mathematical claim in the revised document (run \texttt{python3 check\_parlor\_cards.py}; needs sympy).
+\end{itemize}
+
+\begin{thebibliography}{99}\small
+\bibitem{ACUA} The Haynes--Lofton Family Papers, ACUA 131, American Catholic History Research Center and University Archives, Catholic University of America. Catalog record: \url{https://vufind.catholicresearch.org/vufind/Record/cuamarc_cuamarc_ACUA_131}.
+\bibitem{DCPL} Washingtoniana Yearbook Collection, Collection 226, The People's Archive, DC Public Library. \url{https://thepeoplesarchive.dclibrary.org/repositories/2/resources/2370}.
+\bibitem{KSZ} S.\,E.~Kelly, C.~Shinners, K.~Zoroufy, ``Euphemia Lofton Haynes: Bringing Education Closer to the `Goal of Perfection','' \emph{Notices Amer.\ Math.\ Soc.}\ 64 (2017); \url{https://arxiv.org/abs/1703.00944}.
+\bibitem{MacTutor} J.\,J.~O'Connor, E.\,F.~Robertson, ``Martha Euphemia Lofton Haynes,'' MacTutor. \url{https://mathshistory.st-andrews.ac.uk/Biographies/Haynes/}.
+\bibitem{Reed} Z.~Reed, ``High School Mathematics Clubs,'' \emph{The Mathematics Teacher} 18 (1925) 341--363.
+\bibitem{Slocum} J.~Slocum, D.~Sonneveld, \emph{The 15 Puzzle}, Slocum Puzzle Foundation, 2006.
+\bibitem{White1938} H.\,S.~White, ``Formal synthesis of two periodic correspondences, of period five and seven, respectively,'' \emph{Bull.\ Amer.\ Math.\ Soc.}\ 44 (1938) 562--565.
+\bibitem{Williams} S.\,W.~Williams, ``Martha Euphemia Lofton Haynes,'' Mathematicians of the African Diaspora. \url{https://www.math.buffalo.edu/mad/PEEPS/haynes.euphemia.lofton.html}.
+\bibitem{Wiki} ``Euphemia Haynes,'' Wikipedia (consulted for the teaching posts; cross-checked against \cite{Williams}).
+\end{thebibliography}
+\end{document}

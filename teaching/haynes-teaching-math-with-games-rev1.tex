@@ -1,0 +1,466 @@
+% haynes-teaching-math-with-games-rev1.tex
+% Revised edition (November 2026) of haynes-teaching-math-with-games.tex,
+% following the referee report referee-report_haynes-teaching-math-with-games.tex.
+% Every equation, grid list, count, coincidence and Independence Number in this
+% file is checked by check_parlor_cards.py (python3 check_parlor_cards.py).
+% Historical statements that could not be confirmed are marked with a dagger.
+% Compile with pdflatex (twice).
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb,booktabs,longtable,array,pdflscape,enumitem}
+\usepackage{xurl}
+\usepackage[hidelinks,pdftitle={Euphemia Lofton Haynes: Teaching Mathematics Through Instructive Games},pdfauthor={David Joyner}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlist{nosep,leftmargin=*}
+\setcounter{secnumdepth}{-1}
+\newcommand{\unv}{\ensuremath{^{\dagger}}}
+\newcommand{\Ledger}{\textsc{Ledger}}
+\newcommand{\Parlor}{\textsc{Parlor}}
+\title{Euphemia Lofton Haynes:\\ Teaching Mathematics Through Instructive Games}
+\author{Revised edition, November 2026}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{center}
+\fbox{\parbox{0.9\linewidth}{\small\textbf{About this edition.} This revises the first version of the document after a referee report (in the same folder). The mathematics of Parts II--IV is checked by the script \texttt{check\_parlor\_cards.py}. Statements about people and organizations that could not be confirmed are marked \unv; they are leads to check, not facts. Nothing here shows that Haynes herself used a particular game: the games are ones a teacher in her position \emph{could} have used, chosen to fit what she taught and what she wrote. The Correspondence Parlor is a modern game inspired by her dissertation, not a historical one.}}
+\end{center}
+
+\section*{Part I: Instructive Games Across Euphemia Haynes's Teaching Career}
+
+Euphemia Lofton Haynes (1890--1980) taught in the public schools of Washington, D.C., for forty-seven years, at every level. After graduating from Miner Normal School she began in 1909 as a second-grade teacher at Garnet School; she taught first grade at the Garrison and Garfield Schools, mathematics at Armstrong High School, and mathematics at Dunbar High School, where she chaired the department. In 1930 she founded the mathematics department at Miner Teachers College. Her degrees were a B.A.\ in mathematics from Smith College (1914), an M.A.\ in education from the University of Chicago (1930), and a Ph.D.\ in mathematics from the Catholic University of America (1943), with the dissertation \emph{Determination of Sets of Independent Conditions Characterizing Certain Special Cases of Symmetric Correspondences}, written under Aubrey E.\ Landry. In 1945 she addressed junior and senior high school teachers in Washington on ``Mathematics---Symbolic Logic''; the phrase ``goal of perfection'' comes from that address. From 1960 to 1968 she served on the D.C.\ Board of Education, as its president from 1966 to 1967, and she led the fight against the track system that ended in \emph{Hobson v.\ Hansen} (1967).
+
+Her career spans the years in which American schools adopted recreational mathematics: the progressive movement of the 1910s--1930s, the founding of the National Council of Teachers of Mathematics (1920), and the spread of high-school mathematics clubs (surveyed by Zulu Reed in \emph{The Mathematics Teacher} in 1925). The handbooks were in print and inexpensive: W.\,W.\ Rouse Ball's \emph{Mathematical Recreations and Essays} (8th ed., 1919), H.\,E.\ Dudeney's \emph{Amusements in Mathematics} (1917) and \emph{The Canterbury Puzzles} (1907), D.\,E.\ Smith's \emph{Number Stories of Long Ago} (1919), S.\,I.\ Jones's \emph{Mathematical Wrinkles} (1912), Sundara Row's \emph{Geometric Exercises in Paper Folding} (Beman and Smith's edition, 1901), and Mary Everest Boole's books for young children (1904, 1909). Full references and links are in Part~VI.
+
+\textbf{How the games were chosen.} Each game below meets three tests: (a) it is described in a source a D.C.\ teacher could have owned between 1909 and 1959; (b) it suits the grade level at which Haynes taught; (c) it connects to a theme of her own work. The themes are those of the 1945 address (structure rather than calculation, invariance, relationship, degrees of freedom, the limit as a ``goal of perfection,'' symbolic logic) and of the dissertation (conditions, symmetry, correspondence, curves as envelopes of their tangent lines).
+
+\subsection*{Elementary grades (Garnet, Garrison and Garfield Schools)}
+\begin{itemize}
+\item \textbf{Race to Twenty (Bachet's game).} Two children take turns adding 1 or 2 to a running total; whoever says ``20'' wins. The winning totals are 2, 5, 8, 11, 14, 17 and 20, every third number counting back from 20, and children find them by playing. C.-G.\ Bachet's \emph{Problèmes plaisans et délectables} (1612) gives the adult version: add 1 to 10, first to reach 100 wins, and the key totals are $1, 12, 23, \dots, 89$. \emph{Theme:} structure rather than calculation; the game is the ancestor of Nim.
+\item \textbf{Sewing cards and curve stitching.} Mary Everest Boole had young children stitch straight threads between holes punched along the edges of a card; the threads outline a curve they never draw (\emph{The Preparation of the Child for Science}, 1904; \emph{Philosophy and Fun of Algebra}, 1909, ch.~9, ``The Use of Sewing Cards''). Haynes's own mother, Lavinia Day Lofton, was a kindergarten teacher in the D.C.\ schools. \emph{Theme:} a curve as the envelope of its tangent lines, which is the duality at the heart of the curves in Haynes's dissertation.
+\item \textbf{Buzz.} Children count around a circle, saying ``Buzz'' instead of any multiple of 7 or any number containing the digit 7; a second word for multiples of 5 can be added. A miss puts a player out. The origins of the game as a parlor forfeit are not documented here.\unv\ \emph{Theme:} divisibility and common multiples.
+\item \textbf{Magic squares.} Arrange 1--9 in a $3\times3$ square so every row, column and diagonal sums to 15. There are exactly eight such squares, all rotations and reflections of one another, and all have 5 in the center (Rouse Ball, ch.\ on magic squares; Smith, \emph{Number Stories}). \emph{Theme:} invariance under the eight symmetries of the square.
+\item \textbf{Binary ``mind-reading'' cards.} Five cards headed 1, 2, 4, 8, 16; card $2^i$ lists the numbers from 1 to 31 whose binary digit in place $i$ is 1. A child says which cards show her secret number, and the teacher adds the headings. Printed versions were sold in the early nineteenth century (for example the ``Mystic Oracle,'' c.\ 1825). \emph{Theme:} place value; every number has exactly one binary representation.
+\end{itemize}
+
+\subsection*{High school (Armstrong and Dunbar High Schools)}
+\begin{itemize}
+\item \textbf{Paper folding.} Sundara Row's book, edited for American teachers by W.\,W.\ Beman and D.\,E.\ Smith (Open Court, 1901; reprinted 1905, 1917, 1941), constructs regular polygons, proves theorems, and builds the ellipse, parabola and hyperbola by folding. The conics appear as envelopes of creases. \emph{Theme:} relationship; the same envelope idea as the sewing cards, now with proofs.
+\item \textbf{Geometric dissections and tangrams.} Students cut cardstock polygons, for example Dudeney's four-piece hinged dissection of an equilateral triangle into a square (the ``haberdasher's puzzle,'' \emph{The Canterbury Puzzles}, 1907), to see that area is preserved when shapes are cut and rearranged. \emph{Theme:} invariance of area.
+\item \textbf{Euler's bridges and unicursal figures.} Can a figure be drawn in one stroke without retracing? Exactly when it has zero or two points where an odd number of lines meet (Rouse Ball, ch.\ ``Unicursal problems,'' after Euler 1736). \emph{Theme:} a parity invariant decides the question before any attempt is made.
+\item \textbf{The Tower of Hanoi.} Students record the fewest moves for 2, 3 and 4 disks (3, 7, 15), discover $T_n = 2T_{n-1}+1$, and prove $T_n = 2^n-1$ by induction; five disks need 31 moves (Lucas 1883; Rouse Ball, ``Miscellaneous problems''). \emph{Theme:} a recurrence as a structure.
+\item \textbf{Nim.} Players take any positive number of counters from one of three heaps; the player who takes the last counter wins. A position is lost for the player to move exactly when the binary ``nim-sum'' (addition without carrying) of the heaps is zero (C.\,L.\ Bouton, \emph{Annals of Mathematics}, 1901). \emph{Theme:} an invariant that the winner keeps and the loser cannot.
+\item \textbf{The Fifteen Puzzle.} Tiles 1--15 slide in a $4\times4$ frame. With tiles 14 and 15 exchanged the puzzle cannot be solved, because each move changes a parity that must end where it began (W.\,W.\ Johnson and W.\,E.\ Story, \emph{American Journal of Mathematics}, 1879). \emph{Theme:} invariance.
+\item \textbf{Fallacy hunts.} Students find the illegal step in ``proofs'' that $1=2$ or that every triangle is isosceles (Rouse Ball, ``Geometrical fallacies''; Jones, \emph{Mathematical Wrinkles}). \emph{Theme:} hidden conditions; the 1945 address's insistence on what an argument actually assumes.
+\end{itemize}
+
+\subsection*{Teachers college (Miner Teachers College)}
+\begin{itemize}
+\item \textbf{Carroll's \emph{Game of Logic} and soriteses.} Lewis Carroll's \emph{The Game of Logic} (1886) came with a board and nine counters, four red and five grey: a red counter says a compartment is occupied, a grey one says it is empty. Players test whether premises force a conclusion. His \emph{Symbolic Logic} (1896) supplies chains of premises (soriteses) for longer play. \emph{Theme:} symbolic logic, the subject of Haynes's 1945 address, and the difference between an independent premise and a redundant one.
+\item \textbf{Locus challenges.} One student chooses a rule relating $x$ and $y$ that is unchanged when $x$ and $y$ are swapped, such as $x+y=k$ or $x^2+y^2=r^2$; the others propose test points and try to identify the rule with as few points as possible. This classroom exercise is the bridge to Part~II.
+\end{itemize}
+
+\subsection*{Summary by grade level}
+\begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.20\linewidth}>{\raggedright\arraybackslash}p{0.15\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.30\linewidth}}
+\toprule
+\textbf{Game} & \textbf{Level} & \textbf{Period source} & \textbf{Idea (and Haynes theme)} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Game} & \textbf{Level} & \textbf{Period source} & \textbf{Idea (and Haynes theme)} \\
+\midrule\endhead
+Race to 20 / 100 & Elementary & Bachet (1612) & Key totals, residues (structure) \\ \addlinespace
+Sewing cards & Kindergarten, primary & M.\,E.\ Boole (1904, 1909) & Curve as envelope (duality) \\ \addlinespace
+Buzz & Elementary & Folk game\unv & Divisibility, multiples \\ \addlinespace
+Magic squares & Elementary--high school & Rouse Ball; Smith (1919) & Symmetries of the square (invariance) \\ \addlinespace
+Binary cards & Upper elementary & ``Mystic Oracle'' (c.\ 1825); Rouse Ball & Base 2, uniqueness of representation \\ \addlinespace
+Paper folding & High school & Sundara Row, ed.\ Beman \& Smith (1901) & Conics as envelopes (relationship) \\ \addlinespace
+Dissections & High school & Dudeney (1907, 1917) & Area preserved (invariance) \\ \addlinespace
+Euler's bridges & High school & Rouse Ball, after Euler (1736) & Parity invariant \\ \addlinespace
+Tower of Hanoi & High school & Lucas (1883); Rouse Ball & Recurrence, induction \\ \addlinespace
+Nim & High school, college & Bouton (1901) & Nim-sum invariant \\ \addlinespace
+Fifteen Puzzle & High school & Johnson \& Story (1879) & Permutation parity \\ \addlinespace
+Fallacy hunts & High school & Rouse Ball; Jones (1912) & Hidden conditions \\ \addlinespace
+Game of Logic & Teachers college & Carroll (1886, 1896) & Symbolic logic, independent premises \\ \addlinespace
+Correspondence Parlor & High school, college & Modern; inspired by Haynes (1943) & Independent conditions, symmetry \\
+\bottomrule
+\end{longtable}\endgroup
+\clearpage
+
+\section*{Part II: The Correspondence Parlor (The Miner Mirror Game)}
+\begin{center}\emph{A modern classroom and library game inspired by Euphemia Haynes's 1943 dissertation}\end{center}
+
+\subsection*{The idea}
+A \emph{symmetric correspondence} on a line is an algebraic relation $F(x,y)=0$ that is unchanged when $x$ and $y$ are swapped: whenever $(a,b)$ satisfies it, so does $(b,a)$. Drawn in the $(x,y)$-plane, its graph is symmetric across the diagonal $y=x$, and the points where it meets the diagonal are its \emph{coincidences}. Haynes's dissertation determined sets of \emph{independent conditions} that characterize certain special cases of symmetric correspondences. Her conditions are conditions on binary forms (the index of the dissertation speaks of apolarity, combinants and absolute invariants), and the game does not attempt them. What the game keeps is the counting idea: symmetry cuts down the number of conditions needed to pin a curve down, and a condition already implied by the others adds nothing.
+
+One player, the \emph{Geometer}, holds a secret symmetric correspondence on an $11\times11$ grid. One to four \emph{Investigators} try to identify it, spending as few Condition Points as possible.
+
+\subsection*{Materials}
+\begin{itemize}
+\item \textbf{Coordinate board:} an $11\times 11$ grid of the integers $-5$ to $5$ on both axes, ruled on heavy cardstock or a wooden board, with the diagonal $y=x$ (the \emph{Line of Coincidence}) marked in brass or paint.
+\item \textbf{About 60 two-sided counters:} natural wood (IN, $F(x,y)=0$) on one side, black (OUT) on the other, plus 4 brass rings for coincidence points. (Card~04 alone has 21 points.)
+\item \textbf{The 12 Secret Case Cards} of Part~IV, cut to $3\times5$ inches, in three tiers.
+\item \textbf{A slate or ledger sheet} on which to log each probe and whether it was independent.
+\end{itemize}
+
+\subsection*{Two ways to play}
+\begin{itemize}
+\item \textbf{\Parlor\ mode} (younger visitors; IN/OUT answers). The Geometer answers each point probe IN or OUT. An OUT answer earns a \emph{search mark} but costs no Condition Point. An IN answer, a structural question, and any Dependent Condition each cost one Condition Point. Here $k$ is the number of IN points needed.
+\item \textbf{\Ledger\ mode} (high school and up; number answers). The Geometer works out $F(a,b)$ from the \emph{Ledger form} printed on the card and announces the number. Every probe costs one Condition Point. Each answer is one equation in the unknown coefficients, so Investigators solve a small linear system, and a Dependent Condition is an equation that the earlier ones already imply.
+\end{itemize}
+
+\subsection*{Turn by turn}
+\begin{enumerate}
+\item \textbf{Set up.} The Geometer draws a card and announces its Tier and \emph{family} (for example, ``Symmetric Bilinear: $xy+b(x+y)+c=0$''). Investigators must identify the member of that family; it is not enough to tell the cards apart.
+\item \textbf{Probe.} On each turn the Investigators either
+\begin{enumerate}[label=\alph*.]
+\item make a \textbf{point probe} at $(a,b)$, or
+\item ask a \textbf{structural question} from the Condition Menu: ``How many board points of the correspondence lie on $y=x$?'' or ``Is it also unchanged under $(x,y)\mapsto(-x,-y)$?''
+\end{enumerate}
+\item \textbf{Mirror for free.} Whatever is learned at $(a,b)$ holds at $(b,a)$: the Geometer places the matching counter there at no cost. IN points on the diagonal get a brass ring.
+\item \textbf{Dependent Condition.} If a probe or question has an answer already forced by the board and the announced family (probing $(4,2)$ after $(2,4)$; probing a second point of a line already pinned down), the Geometer calls ``Dependent Condition!''. The turn costs a Condition Point and is logged as dependent.
+\item \textbf{Characterize.} When they are sure, Investigators call ``Characterized!'' and either state $F(x,y)=0$ or place counters on all the remaining points of the correspondence.
+\end{enumerate}
+
+\textbf{Scoring.} \emph{Perfect Determination} (``goal of perfection,'' after the 1945 address): Condition Points $=k$ and no Dependent Condition. \emph{Sound Determination}: $k+1$ or $k+2$. \emph{Over-determined}: $k+3$ or more.
+
+\subsection*{When is a probe dependent?}
+Write $s=x+y$ and $p=xy$. Every symmetric polynomial in $x$ and $y$ is a polynomial in $s$ and $p$, so a probe at $(a,b)$ ``sees'' only the pair $(s,p)=(a+b,ab)$, and the mirror points $(a,b)$ and $(b,a)$ give the same pair. For the families in the deck this gives a simple test, which the script checks:
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.36\linewidth}>{\raggedright\arraybackslash}p{0.10\linewidth}>{\raggedright\arraybackslash}p{0.46\linewidth}@{}}
+\toprule
+Family & $k$ & A new probe is dependent when \dots \\
+\midrule
+$x+y=c$, \ $(x-y)^2=d^2$ & 1 & any probe after the first IN (\Parlor) or the first probe (\Ledger) \\
+$xy+b(x+y)+c=0$; diagonal-centered circle & 2 & it has the same $s=a+b$ as an earlier probe \\
+$(x+y-c_1)(x+y-c_2)=0$ & 2 & it has the same $s$ as an earlier probe \\
+$x^2y^2+a(x^2+y^2)+c=0$ & 2 & it has the same $x^2+y^2$ as an earlier probe \\
+$x^2+y^2+axy+b(x+y)+c=0$ & 3 & its $(s,p)$ repeats an earlier one, or is collinear with two earlier ones \\
+$(x-h)(y-h)=0$ & 1 (\Ledger: 2) & see Card 04 \\
+general symmetric $(2,2)$ (thesis mode) & 5 & the $(s,p)$ points fail to determine a conic \\
+\bottomrule
+\end{tabular}
+\end{center}
+In \Parlor\ mode only IN points matter for these tests. On any one curve of the monic conic family no three IN points have collinear $(s,p)$, so any three different IN points (not mirrors) determine it.
+
+\subsection*{The two pictures of a symmetric correspondence}
+The map $(x,y)\mapsto(s,p)$ gives a second picture of the same correspondence, and in it the rules of the game become geometry.
+\begin{itemize}
+\item The diagonal $y=x$ becomes the parabola $p=s^2/4$. Real points $(x,y)$ land in the region $s^2\ge 4p$ below it, and the coincidences of the correspondence are where its $(s,p)$-curve meets the parabola.
+\item The bilinear family $xy+b(x+y)+c=0$ becomes the \emph{line} $p+bs+c=0$. Two points determine a line, so $k=2$.
+\item The monic conic family becomes $s^2+(a-2)p+bs+c=0$, a parabola in the $(s,p)$-plane (two lines $s=\text{const}$ when $a=2$, which is Card~11). Three points determine it, so $k=3$.
+\item A general symmetric $(2,2)$ correspondence becomes a \emph{conic} in the $(s,p)$-plane. Five points determine a conic, so $k=5$; H.\,S.\ White remarked in 1938 that such a correspondence ``has only five constants.''
+\item In general a symmetric $(n,n)$ correspondence becomes a curve of degree at most $n$, which meets the parabola in $2n$ points (counted projectively, with multiplicity). This is Chasles's count of $2n$ coincidences. On the board you see only the real integer ones: Card~07 has two real coincidences at $x=\pm5/\sqrt2$ and two at infinity, and Card~03 has all four at infinity.
+\end{itemize}
+Sister C.\,F.\ Galvin's 1938 Catholic University thesis, on two geometrical representations of the symmetric correspondences $C_{n,n}$, preceded Haynes's. Whether her two representations are these two pictures should be checked against the thesis before an exhibit says so.\unv
+
+\subsection*{A worked round (Tier II, Symmetric Bilinear family)}
+The Geometer draws Card~05 and announces ``Symmetric Bilinear: $xy+b(x+y)+c=0$.'' A general bilinear rule $xy+b_1x+b_2y+c=0$ has three coefficients; symmetry forces $b_1=b_2$, leaving two. So $k=2$.
+
+\textbf{\Ledger\ mode.}
+\begin{enumerate}
+\item Probe $(0,0)$. The Geometer announces $F(0,0)=-4$. So $c=-4$. (1 point.)
+\item \emph{Trap:} probing $(-1,1)$ next gives $F=-1+c=-5$, which says $c=-4$ again. It has the same $s=0$ as $(0,0)$: Dependent Condition.
+\item Instead probe $(1,1)$. The Geometer announces $-3$, so $1+2b+c=-3$, $2b=0$, and $b=0$. (2 points.)
+\item ``Characterized! $xy=4$.'' Perfect Determination (2 of 2).
+\end{enumerate}
+\textbf{\Parlor\ mode.} Probes at $(0,0)$ and $(1,1)$ come back OUT (two search marks, no Condition Points). $(2,2)$ is IN, with a brass ring: $4+4b+c=0$. $(-2,-2)$ is IN: $4-4b+c=0$. Subtracting gives $b=0$, $c=-4$. The Investigators place wood counters on $(1,4)$, $(4,1)$, $(-1,-4)$, $(-4,-1)$: Perfect Determination (2 of 2, two search marks). Had they probed $(4,1)$ after finding $(1,4)$, that would have been a Dependent Condition.
+
+\subsection*{Library exhibit (self-guided)}
+\begin{itemize}
+\item \textbf{Flip-door key.} Mount three challenge cards beside a wooden grid, each showing only $k$ starter pegs that determine the curve. Visitors place counters where they predict the rest of the symmetric pattern lies, then lift a hinged flap to see the whole locus and a two-sentence note on Haynes's dissertation.
+\item \textbf{Two-picture chart.} A side chart shows each starter peg's pair $(s,p)$. Visitors see the mirror pairs land on the same point, and the bilinear curve of Card~05 or 06 become a straight line.
+\end{itemize}
+\clearpage
+
+\section*{Part III: One-Page Tabletop Placard}
+\begin{center}\Large\bfseries THE CORRESPONDENCE PARLOR\\ \normalsize (The Miner Mirror Game)\end{center}
+\begin{center}\emph{Inspired by Dr.\ Euphemia Lofton Haynes's 1943 dissertation on symmetric correspondences and independent conditions}\end{center}
+
+\textbf{The goal.} The Geometer holds a secret rule $F(x,y)=0$ on the grid $\{-5,\dots,5\}^2$. Investigators identify it, spending as few Condition Points as they can.
+
+\textbf{The golden rule of symmetry.} Every secret rule is unchanged when $x$ and $y$ swap. Whatever is true at $(a,b)$ is true at its mirror image $(b,a)$ across the Line of Coincidence $y=x$, and the Geometer places the mirror counter free. IN points on $y=x$ get a brass ring.
+
+\textbf{How to play (3--5 minutes).}
+\begin{enumerate}
+\item \textbf{Announce the family.} The Geometer reads the card's Tier and family aloud.
+\item \textbf{Probe.} Name a point $(a,b)$, or ask a Condition Menu question: (i) ``How many board points lie on $y=x$?'' (ii) ``Is the pattern also unchanged under $(x,y)\mapsto(-x,-y)$?''
+\begin{itemize}
+\item \Parlor\ mode: the Geometer says IN (wood) or OUT (black). OUT costs only a search mark. IN costs 1 Condition Point.
+\item \Ledger\ mode: the Geometer announces the number $F(a,b)$. Every probe costs 1 Condition Point.
+\end{itemize}
+\item \textbf{Beware the Dependent Condition.} A probe or question whose answer is already forced by the board and the family costs 1 Condition Point and is logged as dependent.
+\item \textbf{Declare ``Characterized!''} State $F(x,y)=0$, or place counters on all the remaining points.
+\end{enumerate}
+
+\textbf{Scoring.} \emph{Perfect Determination (Gold Seal):} Condition Points $=k$, no dependent condition. \emph{Sound:} $k+1$ or $k+2$. \emph{Over-determined:} $k+3$ or more.
+
+\textbf{Why it matters.} In 1943 Euphemia Lofton Haynes became the first African American woman to earn a Ph.D.\ in mathematics. Her dissertation asked which conditions are truly needed to characterize special kinds of symmetric correspondences, and which follow from the others. This game plays with the simplest form of that question.
+\clearpage
+
+\section*{Part IV: The Twelve Secret Case Cards (Geometer Deck)}
+(Print single-sided on cardstock and cut into twelve $3\times5$ cards. Read \emph{only} the Tier and family aloud.)
+
+\subsection*{Master index}
+$k_P$ and $k_L$ are the Independence Numbers in \Parlor\ and \Ledger\ modes. ``Coincidences'' gives the integer points on the diagonal, then the number of real coincidences and of coincidences at infinity (out of Chasles's $2n$).
+\begin{landscape}
+\begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.1}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.04\linewidth}>{\raggedright\arraybackslash}p{0.04\linewidth}>{\raggedright\arraybackslash}p{0.14\linewidth}>{\raggedright\arraybackslash}p{0.23\linewidth}>{\raggedright\arraybackslash}p{0.19\linewidth}>{\raggedright\arraybackslash}p{0.07\linewidth}>{\raggedright\arraybackslash}p{0.06\linewidth}>{\raggedright\arraybackslash}p{0.12\linewidth}}
+\toprule
+\textbf{Card} & \textbf{Tier} & \textbf{Title} & \textbf{Family announced} & \textbf{Secret equation} & $k_P$ / $k_L$ & \textbf{Grid pts} & \textbf{Coincidences} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Card} & \textbf{Tier} & \textbf{Title} & \textbf{Family announced} & \textbf{Secret equation} & $k_P$ / $k_L$ & \textbf{Grid pts} & \textbf{Coincidences} \\
+\midrule\endhead
+01 & I & The Sum of Four & Perpendicular line $x+y-c=0$ & $x+y-4=0$ & 1 / 1 & 7 & $(2,2)$; 1 real, 1 at $\infty$ \\
+02 & I & The Zero Balance & Perpendicular line $x+y-c=0$ & $x+y=0$ & 1 / 1 & 11 & $(0,0)$; 1 real, 1 at $\infty$ \\
+03 & I & The Step of Three & Twin lines $(x-y)^2-d^2=0$ & $(x-y)^2-9=0$ & 1 / 1 & 16 & none; 4 at $\infty$ \\
+04 & I & The Shifted Cross & Grid cross $(x-h)(y-h)=0$ & $(x-1)(y-1)=0$ & 1 / 2 & 21 & $(1,1)$ double \\
+05 & II & The Rectangular Hyperbola & Bilinear $xy+b(x+y)+c=0$ & $xy-4=0$ & 2 / 2 & 6 & $(2,2)$, $(-2,-2)$ \\
+06 & II & The Shifted Hyperbola & Bilinear $xy+b(x+y)+c=0$ & $xy-(x+y)-2=0$ & 2 / 2 & 4 & none; 2 real \\
+07 & II & The Centered Five-Circle & Diagonal-centered circle $(x-h)^2+(y-h)^2=r^2$ & $x^2+y^2-25=0$ & 2 / 2 & 12 & none; 2 real, 2 at $\infty$ \\
+08 & II & The Diagonal-Shifted Circle & Diagonal-centered circle & $(x-1)^2+(y-1)^2=10$ & 2 / 2 & 8 & none; 2 real, 2 at $\infty$ \\
+09 & III & The Eisenstein Ellipse & Monic conic $x^2+y^2+axy+b(x+y)+c=0$ & $x^2-xy+y^2-7=0$ & 3 / 3 & 12 & none; 2 real, 2 at $\infty$ \\
+10 & III & The Origin-Passing Conic & Monic conic & $x^2+xy+y^2-3(x+y)=0$ & 3 / 3 & 6 & $(0,0)$, $(2,2)$; 2 at $\infty$ \\
+11 & III & The Twin-Coincidence Pair & Perpendicular twin lines $(x+y-c_1)(x+y-c_2)=0$ & $(x+y-2)(x+y+4)=0$ & 2 / 2 & 16 & $(1,1)$, $(-2,-2)$; 2 at $\infty$ \\
+12 & III & The Biquadratic Octave & Even biquadratic $x^2y^2+a(x^2+y^2)+c=0$ & $x^2y^2-5(x^2+y^2)+45=0$ & 2 / 2 & 12 & none; 4 complex \\
+12* & IV & Octave, thesis mode & General symmetric $(2,2)$ (5 constants) & same as Card 12 & 5 / 5 & 12 & as Card 12 \\
+\bottomrule
+\end{longtable}\endgroup
+\end{landscape}
+
+\subsection*{Tier I --- Elementary and walk-up visitors (ages 9--13)}
+\par\medskip\hrule\medskip
+\subsubsection*{CARD 01 --- THE SUM OF FOUR \quad [Tier I \textbar\ $k=1$]}
+\begin{itemize}
+\item \textbf{Announce:} Tier I, Perpendicular Line family $x+y-c=0$. \textbf{Ledger form:} $F=x+y-c$.
+\item \textbf{Secret:} $x+y-4=0$.
+\item \textbf{Coincidence:} $(2,2)$.
+\item \textbf{All 7 grid points:} $(-1,5)$, $(0,4)$, $(1,3)$, $(2,2)$, $(3,1)$, $(4,0)$, $(5,-1)$.
+\item \textbf{Audit:} Symmetry fixes the slope at $-1$, leaving one parameter $c$. One IN point, say $(1,3)$, gives $c=4$. A second probe along $x+y=4$ is a Dependent Condition. In \Ledger\ mode any single probe works: $F(0,0)=-4$ gives $c=4$.
+\end{itemize}
+\par\medskip\hrule\medskip
+\subsubsection*{CARD 02 --- THE ZERO BALANCE \quad [Tier I \textbar\ $k=1$]}
+\begin{itemize}
+\item \textbf{Announce:} Tier I, Perpendicular Line family $x+y-c=0$. \textbf{Ledger form:} $F=x+y-c$.
+\item \textbf{Secret:} $x+y=0$, that is, $y=-x$.
+\item \textbf{Coincidence:} $(0,0)$.
+\item \textbf{All 11 grid points:} $(a,-a)$ for $a=-5,\dots,5$.
+\item \textbf{Audit:} An IN at $(0,0)$ on the first turn, or a ``Yes'' to the origin-symmetry question, forces $c=0$ in one condition.
+\end{itemize}
+\par\medskip\hrule\medskip
+\subsubsection*{CARD 03 --- THE STEP OF THREE \quad [Tier I \textbar\ $k=1$]}
+\begin{itemize}
+\item \textbf{Announce:} Tier I, Twin-Line family $(x-y)^2-d^2=0$. \textbf{Ledger form:} $F=(x-y)^2-d^2$.
+\item \textbf{Secret:} $(x-y)^2-9=0$: the lines $y=x+3$ and $y=x-3$.
+\item \textbf{Coincidences:} none on the board (all four are at infinity).
+\item \textbf{All 16 grid points:} upper line $(-5,-2)$, $(-4,-1)$, $(-3,0)$, $(-2,1)$, $(-1,2)$, $(0,3)$, $(1,4)$, $(2,5)$; lower line $(-2,-5)$, $(-1,-4)$, $(0,-3)$, $(1,-2)$, $(2,-1)$, $(3,0)$, $(4,1)$, $(5,2)$.
+\item \textbf{Audit:} One IN point $(a,b)$ gives $d=|a-b|=3$, and the mirror rule produces the second line. Testing the lower line after finding a point on the upper one is a Dependent Condition.
+\end{itemize}
+\par\medskip\hrule\medskip
+\subsubsection*{CARD 04 --- THE SHIFTED CROSS \quad [Tier I \textbar\ $k=1$ \Parlor, $k=2$ \Ledger]}
+\begin{itemize}
+\item \textbf{Announce:} Tier I, Grid Cross family $(x-h)(y-h)=0$. \textbf{Ledger form:} $F=(x-h)(y-h)$.
+\item \textbf{Secret:} $(x-1)(y-1)=0$: the vertical line $x=1$ together with the horizontal line $y=1$.
+\item \textbf{Coincidence:} one \emph{double} coincidence at $(1,1)$, since $F(x,x)=(x-1)^2$.
+\item \textbf{All 21 grid points:} $(1,y)$ and $(x,1)$ for $x,y\in\{-5,\dots,5\}$.
+\item \textbf{Audit:} An IN at the pivot $(1,1)$ fixes $h=1$ at once. An off-diagonal IN such as $(1,3)$ leaves $h\in\{1,3\}$ and needs one more check. In \Ledger\ mode the parameter enters squared ($F=xy-h(x+y)+h^2$), so one probe usually leaves two candidates, $h$ and $a+b-h$, and two probes with different $a+b$ are needed: one parameter, but two conditions.
+\end{itemize}
+
+\subsection*{Tier II --- High school algebra and geometry}
+\par\medskip\hrule\medskip
+\subsubsection*{CARD 05 --- THE RECTANGULAR HYPERBOLA \quad [Tier II \textbar\ $k=2$]}
+\begin{itemize}
+\item \textbf{Announce:} Tier II, Symmetric Bilinear family $xy+b(x+y)+c=0$. \textbf{Ledger form:} $F=xy+b(x+y)+c$.
+\item \textbf{Secret:} $xy-4=0$ ($b=0$, $c=-4$).
+\item \textbf{Coincidences:} $(2,2)$ and $(-2,-2)$.
+\item \textbf{All 6 grid points:} $(1,4)$, $(2,2)$, $(4,1)$, $(-1,-4)$, $(-2,-2)$, $(-4,-1)$.
+\item \textbf{Audit:} A general bilinear rule needs 3 conditions; symmetry leaves 2. Any two IN points that are not mirror images, such as $(2,2)$ and $(-2,-2)$ or $(2,2)$ and $(1,4)$, give $b=0$, $c=-4$. Probing both $(1,4)$ and $(4,1)$ is a Dependent Condition.
+\end{itemize}
+\par\medskip\hrule\medskip
+\subsubsection*{CARD 06 --- THE SHIFTED HYPERBOLA \quad [Tier II \textbar\ $k=2$]}
+\begin{itemize}
+\item \textbf{Announce:} Tier II, Symmetric Bilinear family $xy+b(x+y)+c=0$. \textbf{Ledger form:} $F=xy+b(x+y)+c$.
+\item \textbf{Secret:} $xy-(x+y)-2=0$, that is, $(x-1)(y-1)=3$ ($b=-1$, $c=-2$).
+\item \textbf{Coincidences:} none on the board; real coincidences at $x=1\pm\sqrt3$.
+\item \textbf{All 4 grid points:} $(2,4)$, $(4,2)$, $(0,-2)$, $(-2,0)$.
+\item \textbf{Audit:} One IN from each mirror pair: $(2,4)$ gives $8+6b+c=0$ and $(0,-2)$ gives $-2b+c=0$; subtracting, $8b+8=0$, so $b=-1$ and $c=-2$.
+\end{itemize}
+\par\medskip\hrule\medskip
+\subsubsection*{CARD 07 --- THE CENTERED FIVE-CIRCLE \quad [Tier II \textbar\ $k=2$]}
+\begin{itemize}
+\item \textbf{Announce:} Tier II, Diagonal-Centered Circle family $(x-h)^2+(y-h)^2=r^2$. \textbf{Ledger form:} $F=(x-h)^2+(y-h)^2-r^2$.
+\item \textbf{Secret:} $x^2+y^2-25=0$ ($h=0$, $r^2=25$).
+\item \textbf{Coincidences:} none on the board; real coincidences at $x=\pm5/\sqrt2$.
+\item \textbf{All 12 grid points:} $(\pm5,0)$, $(0,\pm5)$, $(\pm3,\pm4)$, $(\pm4,\pm3)$.
+\item \textbf{Audit:} A circle that is symmetric across $y=x$ has its center on $y=x$, so three circle parameters shrink to two ($h$ and $r^2$). Any two IN points with different sums $x+y$, such as $(5,0)$ and $(3,4)$, give $h=0$ and $r^2=25$. (Announced as ``centered circle $x^2+y^2=r^2$'' instead, the card has $k=1$.)
+\end{itemize}
+\par\medskip\hrule\medskip
+\subsubsection*{CARD 08 --- THE DIAGONAL-SHIFTED CIRCLE \quad [Tier II \textbar\ $k=2$]}
+\begin{itemize}
+\item \textbf{Announce:} Tier II, Diagonal-Centered Circle family $(x-h)^2+(y-h)^2=r^2$. \textbf{Ledger form:} $F=(x-h)^2+(y-h)^2-r^2$.
+\item \textbf{Secret:} $(x-1)^2+(y-1)^2-10=0$, expanded $x^2+y^2-2(x+y)-8=0$ ($h=1$, $r^2=10$).
+\item \textbf{Coincidences:} none on the board; real coincidences at $x=1\pm\sqrt5$.
+\item \textbf{All 8 grid points:} $(2,4)$, $(4,2)$, $(0,4)$, $(4,0)$, $(2,-2)$, $(-2,2)$, $(0,-2)$, $(-2,0)$.
+\item \textbf{Audit:} Write the circle as $x^2+y^2-2h(x+y)+w=0$ with $w=2h^2-r^2$. $(2,-2)$ (sum 0) gives $w=-8$; $(0,4)$ (sum 4) gives $16-8h+w=0$, so $h=1$ and $r^2=2h^2-w=10$. $(0,4)$ and $(4,0)$ are mirror images: the second is dependent.
+\end{itemize}
+
+\subsection*{Tier III --- Mathematics club, college, and thesis mode}
+\par\medskip\hrule\medskip
+\subsubsection*{CARD 09 --- THE EISENSTEIN ELLIPSE \quad [Tier III \textbar\ $k=3$]}
+\begin{itemize}
+\item \textbf{Announce:} Tier III, Monic Symmetric Conic family $x^2+y^2+axy+b(x+y)+c=0$. \textbf{Ledger form:} the same expression.
+\item \textbf{Secret:} $x^2-xy+y^2-7=0$ ($a=-1$, $b=0$, $c=-7$).
+\item \textbf{Coincidences:} none on the board; real coincidences at $x=\pm\sqrt7$.
+\item \textbf{All 12 grid points:} $(3,2)$, $(2,3)$, $(3,1)$, $(1,3)$, $(2,-1)$, $(-1,2)$, $(1,-2)$, $(-2,1)$, $(-1,-3)$, $(-3,-1)$, $(-2,-3)$, $(-3,-2)$.
+\item \textbf{Audit:} A general conic needs 5 conditions; symmetry leaves 3. Any three IN points that are not mirror images, such as $(3,2)$, $(3,1)$, $(-3,-1)$, give $a=-1$, $b=0$, $c=-7$. A ``Yes'' to the origin-symmetry question gives $b=0$ for one Condition Point. (The 12 points are the Eisenstein integers of norm 7.)
+\end{itemize}
+\par\medskip\hrule\medskip
+\subsubsection*{CARD 10 --- THE ORIGIN-PASSING CONIC \quad [Tier III \textbar\ $k=3$]}
+\begin{itemize}
+\item \textbf{Announce:} Tier III, Monic Symmetric Conic family $x^2+y^2+axy+b(x+y)+c=0$.
+\item \textbf{Secret:} $x^2+xy+y^2-3(x+y)=0$ ($a=1$, $b=-3$, $c=0$).
+\item \textbf{Coincidences:} $(0,0)$ and $(2,2)$.
+\item \textbf{All 6 grid points:} $(0,0)$, $(2,2)$, $(3,0)$, $(0,3)$, $(2,-1)$, $(-1,2)$.
+\item \textbf{Audit:} $(0,0)$ gives $c=0$; $(3,0)$ gives $9+3b=0$, so $b=-3$; $(2,2)$ gives $8+4a-12=0$, so $a=1$.
+\end{itemize}
+\par\medskip\hrule\medskip
+\subsubsection*{CARD 11 --- THE TWIN-COINCIDENCE PAIR \quad [Tier III \textbar\ $k=2$]}
+\begin{itemize}
+\item \textbf{Announce:} Tier III, Perpendicular Twin-Line family $(x+y-c_1)(x+y-c_2)=0$. \textbf{Ledger form:} $F=(x+y)^2-\sigma(x+y)+\pi$ with $\sigma=c_1+c_2$, $\pi=c_1c_2$.
+\item \textbf{Secret:} $(x+y-2)(x+y+4)=0$: the parallel lines $x+y=2$ and $x+y=-4$, both perpendicular to $y=x$.
+\item \textbf{Coincidences:} two simple ones, $(1,1)$ and $(-2,-2)$. (Card~04 is the deck's double coincidence.)
+\item \textbf{All 16 grid points:} on $x+y=2$: $(-3,5)$, $(-2,4)$, $(-1,3)$, $(0,2)$, $(1,1)$, $(2,0)$, $(3,-1)$, $(4,-2)$, $(5,-3)$; on $x+y=-4$: $(-5,1)$, $(-4,0)$, $(-3,-1)$, $(-2,-2)$, $(-1,-3)$, $(0,-4)$, $(1,-5)$.
+\item \textbf{Audit:} This is the case $a=2$ of the monic conic family, where the conic breaks into two lines; announcing the line-pair family cuts $k$ from 3 to 2. One IN point on each line, for example the two coincidences, fixes the whole 16-point locus. A second point on the same line is a Dependent Condition.
+\end{itemize}
+\par\medskip\hrule\medskip
+\subsubsection*{CARD 12 --- THE BIQUADRATIC OCTAVE \quad [Tier III \textbar\ $k=2$; thesis mode $k=5$]}
+\begin{itemize}
+\item \textbf{Announce:} Tier III, Even Biquadratic family $x^2y^2+a(x^2+y^2)+c=0$. \textbf{Ledger form:} the same expression.
+\item \textbf{Secret:} $x^2y^2-5(x^2+y^2)+45=0$, that is, $(x^2-5)(y^2-5)=-20$ ($a=-5$, $c=45$).
+\item \textbf{Coincidences:} none real: $F(x,x)=(x^2-5)^2+20>0$; all four are complex.
+\item \textbf{All 12 grid points:} inner cross $(0,\pm3)$, $(\pm3,0)$; outer octave $(\pm2,\pm5)$, $(\pm5,\pm2)$.
+\item \textbf{Audit:} The curve is irreducible: it is smooth in $\mathbb{P}^1\times\mathbb{P}^1$, a curve of genus~1. The family is unchanged by $x\mapsto -x$, $y\mapsto -y$ and the swap, and all eight outer points have $x^2+y^2=29$ and $x^2y^2=100$, so a second outer point is a Dependent Condition. Perfect Determination needs one inner point, say $(0,3)$, giving $9a+c=0$, and one outer point, say $(2,5)$, giving $100+29a+c=0$; then $a=-5$, $c=45$.
+\item \textbf{Thesis mode (Card 12*).} Announce instead the \emph{general symmetric $(2,2)$} family $x^2y^2+A\,xy(x+y)+B(x^2+y^2)+C\,xy+D(x+y)+E=0$. It has five constants, and in the $(s,p)$-picture it is a conic. The twelve grid points fall into six mirror classes, and any five of them determine the curve ($k=5$). This is the kind of correspondence, a symmetric $C_2$, that Haynes's dissertation studies.
+\end{itemize}
+\clearpage
+
+\section*{Part V: Historical Pedigree of the Games, and Mathematics Clubs in Washington}
+
+\subsection*{1. Where the games came from}
+Most classroom games of the 1910s--1940s reached American teachers through English compilations, chiefly Rouse Ball (first ed.\ 1892) and Dudeney, and then through American books for teachers such as S.\,I.\ Jones's \emph{Mathematical Wrinkles} (1912; Jones then taught in Gunter, Texas, and later published from Nashville) and the work of D.\,E.\ Smith of Teachers College, Columbia.
+
+\begin{landscape}
+\begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.22}
+\begin{longtable}{>{\raggedright\arraybackslash}p{.15\linewidth}>{\raggedright\arraybackslash}p{.29\linewidth}>{\raggedright\arraybackslash}p{.25\linewidth}>{\raggedright\arraybackslash}p{.24\linewidth}}
+\toprule
+\textbf{Game} & \textbf{Origin} & \textbf{How it reached classrooms} & \textbf{Mathematics} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Game} & \textbf{Origin} & \textbf{How it reached classrooms} & \textbf{Mathematics} \\
+\midrule\endhead
+\textbf{Race to 100} & Bachet, \emph{Problèmes plaisans et délectables} (1612). & Recreation books and club handbooks; the simplest take-away game. & Residues mod 11; backward induction. \\ \addlinespace
+\textbf{Sewing cards} & Mary Everest Boole (1832--1916), from her own childhood amusement. & \emph{The Preparation of the Child for Science} (1904); \emph{Philosophy and Fun of Algebra} (1909). & Envelopes of lines; the relation of one dimension to two. \\ \addlinespace
+\textbf{Buzz} & Counting game; earlier history not established here.\unv & Progressive arithmetic teaching.\unv & Divisibility, common multiples. \\ \addlinespace
+\textbf{Magic squares} & Chinese Lo Shu: early references to a ``river diagram'' are ambiguous; the first unambiguous $3\times3$ square is in the \emph{Da Dai Liji} (1st century CE). Islamic, Indian and European treatises; Franklin's squares (1750s). & Rouse Ball's chapter on magic squares; Smith (1919); Jones (1912). & Magic constant $n(n^2+1)/2$; the eight symmetries of the square; center 5 for order 3. \\ \addlinespace
+\textbf{Binary cards} & Printed sets were sold by c.\ 1825 (the ``Mystic Oracle''); Leibniz's binary arithmetic (1703). & Club ``assembly'' stunts; Rouse Ball on scales of notation. & $N=\sum b_i2^i$ uniquely; card $i$ lists the $N$ with $b_i=1$. \\ \addlinespace
+\textbf{Paper folding} & T.\ Sundara Row, Madras, 1893. & Beman and Smith's American edition (Open Court, 1901; reprinted 1905, 1917, 1941). & Constructions, proofs, conics as envelopes of folds. \\ \addlinespace
+\textbf{Tangrams, dissections} & The Chinese seven-piece puzzle (craze c.\ 1815--1818); Dudeney's haberdasher's puzzle (1902, in \emph{The Canterbury Puzzles}, 1907). & Geometry classes, as hands-on proofs. & Equal area by cutting (Wallace--Bolyai--Gerwien, 1807--1833). \\ \addlinespace
+\textbf{Euler's bridges} & Euler, 1736. & Rouse Ball, ``Unicursal problems.'' & Parity of degrees; one-stroke figures. \\ \addlinespace
+\textbf{Tower of Hanoi} & Édouard Lucas, 1883, as ``N.\ Claus de Siam,'' with an invented legend of a temple at Benares. & Rouse Ball; algebra classes introducing induction. & $T_n=2T_{n-1}+1$, $T_n=2^n-1$. \\ \addlinespace
+\textbf{Fifteen Puzzle} & Noyes Palmer Chapman, postmaster of Canastota, N.Y., c.\ 1874--1880 (patent application 1880); the craze of 1880. Sam Loyd's claim to have invented it (from 1891) and his \$1{,}000 prize story are not supported (Slocum and Sonneveld 2006). & Explained by W.\,W.\ Johnson and W.\,E.\ Story in the \emph{American Journal of Mathematics} (1879), founded at Johns Hopkins in Baltimore by J.\,J.\ Sylvester; Rouse Ball. & Permutation parity: the reachable positions form the alternating group $A_{15}$. \\ \addlinespace
+\textbf{Nim} & Old take-away games; named and solved by C.\,L.\ Bouton of Harvard, \emph{Annals of Mathematics} 3 (1901--02). & Club tournaments; the Nimatron at the 1939--40 New York World's Fair (1940). & Nim-sum (binary addition without carrying); Sprague--Grundy theory (1935--39). \\ \addlinespace
+\textbf{Carroll's \emph{Game of Logic}} & C.\,L.\ Dodgson (Lewis Carroll), 1886, with a board and nine counters (four red, five grey); \emph{Symbolic Logic} (1896). & Logic in teacher training and secondary enrichment; the subject of Haynes's 1945 address. & Syllogisms, existential import (red = occupied, grey = empty), redundant premises. \\
+\bottomrule
+\end{longtable}\endgroup
+\end{landscape}
+
+\subsection*{2. Mathematics clubs in Washington schools (1910s--1950s)}
+The National Council of Teachers of Mathematics (founded 1920) encouraged high-school mathematics clubs; Zulu Reed's ``High School Mathematics Clubs'' (\emph{The Mathematics Teacher} 18 (1925), 341--363) surveys their organization and programs. Washington's public schools were segregated into two divisions, Divisions 1--9 (white schools) and Divisions 10--13 (Black schools), and mathematics flourished in both.
+\begin{itemize}
+\item \textbf{Dunbar High School and Divisions 10--13.} Dunbar's mathematics faculty included, besides Haynes, Mary E.\ Cromwell and Ulysses Bassett, whom Evelyn Boyd Granville (Dunbar 1941; Yale Ph.D.\ 1949) remembered as the teachers who set her on her course. Other names in the first version of this document (Caroline C.\ Calloway; Ethel Harris Grubbs as Supervising Director of Mathematics for Divisions 10--13 and co-representative to NCTM with Veryl Schult) need sources.\unv
+\item \textbf{Miner Teachers College and Howard University.} Haynes founded Miner's mathematics department in 1930. At Howard, Dudley Weldon Woodard, Elbert Frank Cox, William Schieffelin Claytor and, from 1944, David Blackwell taught mathematics. Blackwell later credited a high-school teacher who ran a mathematics club, and its problems, with turning him toward mathematics (his oral-history interviews should be cited). Joint Miner--Howard events need sources.\unv
+\item \textbf{Divisions 1--9.} Central High School and McKinley Technical High School were the main white secondary schools; faculty names given in the first version (Harry English, Gertrude Albert, Harriet E.\ Ebaugh) need sources.\unv\ NCTM's 18th Yearbook, \emph{Multi-Sensory Aids in the Teaching of Mathematics} (1945), catalogs the models, linkages and curve-stitching boards that clubs built.
+\item \textbf{Removed:} the first version described a ``Benjamin Banneker Mathematics Club'' affiliated with NCTM in this period. No source was found; the national Benjamin Banneker Association (founded 1986) is a different, later organization.\unv
+\end{itemize}
+
+\subsubsection*{Typical activities of a 1920s--1940s school mathematics club}
+\begin{enumerate}
+\item \textbf{Fallacy hunts:} spot the illegal step (division by zero, the wrong square root, a figure drawn wrong) in ``proofs'' that $1=2$ or that every triangle is isosceles.
+\item \textbf{Plays and assembly programs:} short mathematical plays printed in \emph{The Mathematics Teacher}; binary-card and mental-arithmetic stunts; programs on Benjamin Banneker and his 1791 survey of the boundary of the District.
+\item \textbf{Model-making and curve stitching:} Platonic solids from Bristol board; pantographs and Peaucellier linkages from wooden strips and brass fasteners (A.\,B.\ Kempe, \emph{How to Draw a Straight Line}, 1877); parabolas and cardioids stitched in colored thread.
+\item \textbf{Slide rules, surveying and tournaments:} slide-rule speed drills, measuring a flagpole with a transit, and ladder tournaments in Nim, chess, magic squares and dissections.
+\end{enumerate}
+
+\subsection*{3. Where the clubs and activities are recorded}
+\begin{itemize}
+\item \textbf{The Haynes--Lofton Family Papers}, ACUA~131, American Catholic History Research Center and University Archives, Catholic University of America: 69 boxes in five series, whose contents include class notes and tests. Series~2, Professional (1907--1959, Boxes 26--31), and Series~3, Subject Files (Boxes 32--45), are the natural places to look for any games she used.
+\item \textbf{Charles Sumner School Museum and Archives}, 1201 17th St.\ NW: the archive of the D.C.\ Public Schools, with school records; ask there for runs of Dunbar's yearbook \emph{Liber Anni}.
+\item \textbf{DC Public Library, The People's Archive} (Martin Luther King Jr.\ Memorial Library): the Washingtoniana Yearbook Collection, Collection~226, for club photographs and faculty sponsors. Check the finding aid for which Dunbar, Armstrong and Miner volumes are held.
+\item \textbf{Newspapers:} the Washington \emph{Evening Star} (school columns, club officers, assemblies; digitized in the Library of Congress's Chronicling America) and the Washington edition of the \emph{Afro-American}, for Dunbar, Armstrong and Miner news.
+\item \textbf{Digital Howard} and the \textbf{Moorland--Spingarn Research Center}, Howard University: the yearbook \emph{The Bison} and the student newspaper \emph{The Hilltop}.
+\item \textbf{University of the District of Columbia Archives}, successor to Miner Teachers College: Miner catalogs and publications.
+\item \textbf{Report of the Board of Education of the District of Columbia} (annual, Government Printing Office), with reports of the superintendent and directors of each division.
+\item \textbf{\emph{The Mathematics Teacher}} (NCTM; scanned issues on the Internet Archive and JSTOR): state representatives' reports, club articles, plays and problems.
+\end{itemize}
+\clearpage
+
+\section*{Part VI: Annotated Sources}
+Links were checked on November 28, 2026.
+
+\subsection*{A. Haynes's own work and papers}
+\begin{itemize}
+\item E.\,L.\ Haynes, \emph{Determination of Sets of Independent Conditions Characterizing Certain Special Cases of Symmetric Correspondences}, Ph.D.\ dissertation, Catholic University of America, 1943. Catalog record: \url{https://books.google.com/books/about/Determination_of_sets_of_independent_con.html?id=TFc7AQAAIAAJ}.
+\item E.\,L.\ Haynes, ``Mathematics---Symbolic Logic,'' address to teachers of mathematics in junior and senior high schools, Washington, D.C., 1945 (transcription by D.\ Pierce). The source of the ``goal of perfection'' passage and of the themes used in Part~I.
+\item The Haynes--Lofton Family Papers, ACUA 131 (see Part V.3): \url{https://vufind.catholicresearch.org/vufind/Record/cuamarc_cuamarc_ACUA_131}.
+\item Sister C.\,F.\ Galvin, \emph{Two Geometrical Representations of the Symmetric Correspondences $C_{n,n}$}, dissertation, Catholic University of America, 1938: the work Haynes's thesis builds on.
+\item H.\,S.\ White, ``Formal synthesis of two periodic correspondences, of period five and seven, respectively,'' \emph{Bull.\ Amer.\ Math.\ Soc.}\ 44 (1938) 562--565: a contemporary paper on symmetric $(2,2)$ correspondences. \url{https://doi.org/10.1090/S0002-9904-1938-06808-5}.
+\end{itemize}
+
+\subsection*{B. Biography}
+\begin{itemize}
+\item S.\,E.\ Kelly, C.\ Shinners, K.\ Zoroufy, ``Euphemia Lofton Haynes: Bringing Education Closer to the `Goal of Perfection','' \emph{Notices of the AMS} 64 (2017). Preprint: \url{https://arxiv.org/abs/1703.00944}. The fullest biography.
+\item J.\ Stigall, ``Euphemia Haynes' philosophy of mathematics and mathematics education,'' \emph{Journal of Philosophy of Education}, 2026.
+\item J.\,J.\ O'Connor and E.\,F.\ Robertson, MacTutor biography: \url{https://mathshistory.st-andrews.ac.uk/Biographies/Haynes/}.
+\item S.\,W.\ Williams, Mathematicians of the African Diaspora: \url{https://www.math.buffalo.edu/mad/PEEPS/haynes.euphemia.lofton.html}.
+\end{itemize}
+
+\subsection*{C. Period sources for the games (free online)}
+\begin{itemize}
+\item W.\,W.\ Rouse Ball, \emph{Mathematical Recreations and Essays} (Macmillan; 7th ed.\ 1917, 8th ed.\ 1919, 10th ed.\ 1922). Magic squares, unicursal problems (Euler's bridges), the Fifteen Puzzle, the Tower of Hanoi, geometrical fallacies, scales of notation. Early edition: \url{https://www.gutenberg.org/ebooks/26839}; 1914 edition: \url{https://archive.org/details/mathematicalrecr00ball}; later editions in full view at HathiTrust.
+\item H.\,E.\ Dudeney, \emph{Amusements in Mathematics} (1917): \url{https://www.gutenberg.org/ebooks/16713}; \emph{The Canterbury Puzzles} (1907; the haberdasher's puzzle): \url{https://www.gutenberg.org/ebooks/27635}.
+\item D.\,E.\ Smith, \emph{Number Stories of Long Ago} (Ginn, 1919), with its supplement \emph{Number Puzzles Before the Log Fire}: \url{https://archive.org/details/numberstoriesofl00smit}.
+\item S.\,I.\ Jones, \emph{Mathematical Wrinkles for Teachers and Private Learners} (Gunter, Texas, 1912; later editions Nashville). Its chapter V is ``Mathematical Recreations.'' Full text at HathiTrust.
+\item T.\ Sundara Row, \emph{Geometric Exercises in Paper Folding}, ed.\ W.\,W.\ Beman and D.\,E.\ Smith (Open Court, 1901): \url{https://archive.org/download/tsundararowsgeom00sunduoft/tsundararowsgeom00sunduoft.pdf}.
+\item M.\,E.\ Boole, \emph{Philosophy and Fun of Algebra} (1909): \url{https://archive.org/download/philosophyfunofa00boolrich/philosophyfunofa00boolrich.pdf}; ch.~9, ``The Use of Sewing Cards'': \url{https://etc.usf.edu/lit2go/95/philosophy-and-fun-of-algebra/1649/chapter-9-the-use-of-sewing-cards/}. Also \emph{The Preparation of the Child for Science} (Clarendon Press, 1904).
+\item L.\ Carroll, \emph{The Game of Logic} (1886): \url{https://www.gutenberg.org/ebooks/4763}; \emph{Symbolic Logic}, Part I (1896), also on Project Gutenberg.
+\item W.\,F.\ White, \emph{A Scrap-Book of Elementary Mathematics: Notes, Recreations, Essays} (Open Court, 1908): \url{https://www.gutenberg.org/ebooks/40624}.
+\item H.\ Schubert, \emph{Mathematical Essays and Recreations} (Open Court, 1898), including magic squares: \url{https://archive.org/download/mathematicalessa00schuuoft/mathematicalessa00schuuoft.pdf}.
+\item C.\,L.\ Bouton, ``Nim, a game with a complete mathematical theory,'' \emph{Annals of Mathematics} (2) 3 (1901--02) 35--39.
+\item W.\,W.\ Johnson and W.\,E.\ Story, ``Notes on the `15' puzzle,'' \emph{American Journal of Mathematics} 2 (1879) 397--404.
+\item A.\,B.\ Kempe, \emph{How to Draw a Straight Line: A Lecture on Linkages} (1877).
+\item Later in Haynes's career: E.\ Kasner and J.\ Newman, \emph{Mathematics and the Imagination} (1940); M.\ Kraitchik, \emph{Mathematical Recreations} (Norton, 1942).
+\end{itemize}
+
+\subsection*{D. Journals, yearbooks and guides to the literature}
+\begin{itemize}
+\item \emph{The Mathematics Teacher} (NCTM, from 1908). Scanned issues on the Internet Archive (search ``sim\_mathematics-teacher''), e.g.\ \url{https://archive.org/download/sim_mathematics-teacher_1941_34_2/sim_mathematics-teacher_1941_34_2.pdf}. Start with Z.\ Reed, ``High School Mathematics Clubs,'' 18 (1925) 341--363.
+\item NCTM, \emph{Multi-Sensory Aids in the Teaching of Mathematics}, 18th Yearbook (Teachers College, 1945).
+\item W.\,L.\ Schaaf, \emph{Recreational Mathematics: A Guide to the Literature} (NCTM, Washington, 1955; 2nd ed.\ 1958; 3rd ed.\ 1963), later expanded as \emph{A Bibliography of Recreational Mathematics}. The best single finding aid for the whole field as teachers of Haynes's time knew it.
+\item \emph{School Science and Mathematics} (from 1901), whose problem department supplied many club problems.
+\item J.\ Slocum and D.\ Sonneveld, \emph{The 15 Puzzle} (Slocum Puzzle Foundation, 2006): the corrected history of the Fifteen Puzzle.
+\end{itemize}
+
+\subsection*{E. Washington archives}
+\begin{itemize}
+\item Washingtoniana Yearbook Collection, Collection 226, DC Public Library: \url{https://thepeoplesarchive.dclibrary.org/repositories/2/resources/2370}.
+\item University of the District of Columbia archives guide (Miner Normal School, Miner Teachers College, D.C.\ Teachers College): \url{https://udc.libguides.com/c.php?g=670950}.
+\item Charles Sumner School Museum and Archives (D.C.\ Public Schools archives), 1201 17th St.\ NW, Washington.
+\item Report of the Board of Education of the District of Columbia, annual (Government Printing Office); listed in the Monthly Catalog of U.S.\ Government Publications, e.g.\ the 1929--30 report: \url{https://mocat.library.unt.edu/catalog/432-ch590}.
+\end{itemize}
+
+\end{document}
