@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Check the mathematics in haynes-teaching-math-with-games.tex and its revision
-haynes-teaching-math-with-games-rev1.tex.
+Check the mathematics in haynes-teaching-math-with-games.tex and its revisions
+haynes-teaching-math-with-games-rev1.tex and -rev2.tex.
 
 Run with:   python3 check_parlor_cards.py
 Needs:      sympy  (pip install sympy)
@@ -319,5 +319,64 @@ check("Race to 100 (Bachet 1612): key totals are 1, 12, ..., 89, 100", lose[:3] 
 # Race to 20 (add 1 or 2): the totals that win are 2, 5, ..., 20
 key20 = [t for t in range(21) if (20 - t) % 3 == 0]
 check("Race to 20 (add 1 or 2): key totals 2, 5, 8, 11, 14, 17, 20", key20 == [2, 5, 8, 11, 14, 17, 20])
+
+# ------------------------------------------------ rev2: rules and examples
+print("\nRev2: rule details and Part I examples")
+# every card: the full set of board points pins the curve down in its family
+for (num, title, F0, mons, t, *_rest) in CARDS:
+    pts = grid_points(family(F0, mons, t))
+    check(f"{num}: all board points determine the curve (rank {len(mons)})",
+          rank([row(mons, q) for q in pts]) == len(mons))
+# Card 04, Parlor: after IN at (1,3), an OUT at (3,0) rules out h = 3
+cand = sorted(sp.solve(F4.subs({x: 1, y: 3}), h))
+check("04: (1,3) IN leaves h in {1,3}; (3,0) is OUT for h=1 and IN for h=3",
+      cand == [1, 3] and F4.subs({x: 3, y: 0, h: 1}) != 0 and F4.subs({x: 3, y: 0, h: 3}) == 0)
+# Card 04, Ledger: a probe with a+b = 2h settles h; a generic one does not
+for q, n_expected in [((0, 2), 1), ((1, 1), 1), ((0, 0), 2), ((2, 2), 2)]:
+    v = F4.subs({x: q[0], y: q[1], h: 1})
+    sols = set(sp.solve(F4.subs({x: q[0], y: q[1]}) - v, h))
+    check(f"04 Ledger: probe {q} leaves {n_expected} candidate(s)", len(sols) == n_expected, f"{sols}")
+# thesis mode: dependence examples
+rows22 = lambda P: [row(mons22, q) for q in P]
+check("thesis: five probes on y = 0 are dependent", rank(rows22([(0, 0), (1, 0), (-1, 0), (2, 0), (-2, 0)])) < 5)
+# four probes with collinear (s,p) plus one more: (s,p) = (1,0),(2,0),(3,0),(4,0) on p = 0, plus (1,1) -> (2,1)
+check("thesis: four collinear (s,p) plus one are dependent", rank(rows22([(1, 0), (2, 0), (3, 0), (4, 0), (1, 1)])) < 5)
+# two with the same s and three collinear: (0,3),(1,2) have s=3; (1,0),(2,0),(3,0) on p = 0
+check("thesis: two with equal s and three collinear are dependent", rank(rows22([(0, 3), (1, 2), (1, 0), (2, 0), (3, 0)])) < 5)
+# the criterion: dependent iff the (s,p) lie on a*sp + b*s^2 + c*p + d*s + e = 0 (checked on random sets)
+import random
+random.seed(1)
+ok = True
+for _ in range(300):
+    P = [(random.randint(-5, 5), random.randint(-5, 5)) for _ in range(5)]
+    M = sp.Matrix([[ (a+b)*(a*b), (a+b)**2, a*b, a+b, 1] for a, b in P])
+    ok &= (rank(rows22(P)) < 5) == (M.rank() < 5)
+check("thesis: Ledger rows dependent iff (s,p) on a conic with no p^2 term (300 random sets)", ok)
+# Buzz with Fizz
+def buzz(n):
+    b = n % 7 == 0 or "7" in str(n)
+    f = n % 5 == 0
+    return "Fizz-Buzz" if (b and f) else "Buzz" if b else "Fizz" if f else str(n)
+seq = [buzz(n) for n in range(1, 23)]
+check("Buzz example sequence 1..22",
+      seq == "1 2 3 4 Fizz 6 Buzz 8 9 Fizz 11 12 13 Buzz Fizz 16 Buzz 18 19 Fizz Buzz 22".split(), " ".join(seq))
+check("Buzz: 35, 70, 75 are Fizz-Buzz", all(buzz(n) == "Fizz-Buzz" for n in (35, 70, 75)))
+# magic square example and the center argument
+M3 = [[8, 1, 6], [3, 5, 7], [4, 9, 2]]
+lines = M3 + [list(c) for c in zip(*M3)] + [[M3[i][i] for i in range(3)], [M3[i][2 - i] for i in range(3)]]
+check("magic square 8 1 6 / 3 5 7 / 4 9 2 has all lines 15", all(sum(L) == 15 for L in lines))
+check("center argument: 45 + 3*center = 60 gives 5", (60 - 45) % 3 == 0 and (60 - 45) // 3 == 5)
+check("binary cards: 13 is on cards 1, 4, 8 only", [c for c in (1, 2, 4, 8, 16) if 13 & c] == [1, 4, 8])
+check("Nim example: 3^4^5 = 2 and 1^4^5 = 0", 3 ^ 4 ^ 5 == 2 and 1 ^ 4 ^ 5 == 0)
+# open envelope: square ABCD (A,B bottom), diagonals meeting at O, roof apex E on top side DC
+E_env = [("A","B"),("B","C"),("C","D"),("D","A"),("A","O"),("O","C"),("B","O"),("O","D"),("D","E"),("E","C")]
+deg = {}
+for u, v in E_env:
+    deg[u] = deg.get(u, 0) + 1; deg[v] = deg.get(v, 0) + 1
+odd = sorted(k for k, d in deg.items() if d % 2)
+check("open envelope: odd points are exactly the bottom corners A, B (degree 3)", odd == ["A", "B"] and deg["A"] == deg["B"] == 3)
+kb = {"A": 5, "B": 3, "C": 3, "D": 3}
+check("Konigsberg: 7 bridges, four land areas all odd", sum(kb.values()) == 14 and all(d % 2 for d in kb.values()))
+
 print("\n" + ("All checks passed." if not FAILS else f"{len(FAILS)} check(s) FAILED: {FAILS}"))
 sys.exit(1 if FAILS else 0)
