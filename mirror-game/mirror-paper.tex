@@ -5,7 +5,7 @@
 \usepackage[hidelinks]{hyperref}
 \definecolor{sea}{HTML}{016663}
 \definecolor{ink}{HTML}{153556}
-\newcommand{\edition}{Draft 2 \enspace / \enspace December 12, 2026}
+\newcommand{\edition}{Draft 3 \enspace / \enspace December 12, 2026}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{corollary}[theorem]{Corollary}
 \numberwithin{equation}{section}
@@ -18,7 +18,7 @@
 \begin{abstract}
 This AI-aided paper develops a classroom game inspired by Euphemia Lofton Haynes.
 A player sees two dots on a board. When do they give just one equation?
-We give a rank test for six families, handle two families with unordered roots separately, and relate the cost of finding a proof to vertex covers. A sixteen-case audit separates the size of a proof from the effort of finding it.
+We give a rank test for six families, handle two families with unordered roots separately, and relate the cost of finding a proof to vertex covers. We also determine a symmetric bilinear equation up to scale from any two distinct mirror orbits. A sixteen-case audit separates the size of a proof from the effort of finding it.
 \end{abstract}
 \maketitle
 \begin{center}\textit{Edited by David Joyner}\end{center}
@@ -162,6 +162,42 @@ For the cross $(x-h)(y-h)=0$ a hit gives $h\in\{x,y\}$. Intersect these sets. A 
 For $(s-c_1)(s-c_2)=0$ require $c_1<c_2$. One sum leaves infinitely many choices of a second. Two distinct sums give the ordered roots. Equivalently fit the monic quadratic $s^2+vs+w=0$ by two rows $(s,1)$. The hits $(1,1)$ and $(-2,-2)$ give roots $2,-4$, hence $s^2+2s-8=0$.
 
 
+\section{The general symmetric bilinear correspondence}\label{sec:projective}
+Suppose the teacher leaves the coefficient of $xy$ open. The announced equation becomes
+\[
+ axy+b(x+y)+c=0,\qquad (a,b,c)\ne(0,0,0).
+\]
+Every nonzero scalar multiple gives the same condition. A \emph{projective point} $[a:b:c]$ is the class of all these proportional triples. The set of such points is the real projective plane. We seek this class. The choice $[0:0:1]$ gives no hits and is ineligible for play.
+
+\begin{theorem}\label{th:bilinear}
+For consistent hits, the general bilinear class is unique exactly when the matrix with rows $(p,s,1)$ has rank two. This occurs precisely when at least two distinct mirror orbits have been observed.
+\end{theorem}
+\begin{proof}
+Consistency puts a nonzero vector in the kernel. The kernel represents one projective point exactly when it has dimension one. By rank and nullity this requires rank two. Two rows are proportional only when equal, since both end in one. Equality of $s,p$ means equality of the unordered pairs by the quadratic formula.
+\end{proof}
+
+Geometrically the equation is the line $ap+bs+c=0$ through two distinct plotted points. Taking the cross product of the rows gives
+\[
+ [a:b:c]=[s_1-s_2:p_2-p_1:p_1s_2-s_1p_2].
+\]
+For $(2,4)$ and $(0,-2)$ this yields $[8:-8:-16]=[1:-1:-2]$. For $(1,3)$ and $(2,2)$ the sums coincide but the products differ. The answer is $[0:1:-4]$, the vertical line $s=4$. Dividing by $a$ at the outset would lose this solution.
+
+The same row in the conic problem has a different role. There the right side is $-q$ and all three coefficients must be found exactly. Here the right side is zero and one scalar factor is immaterial.
+
+\subsection{Crosses, coincidences and involutions}
+Put $\Delta=b^2-ac$. Rescaling multiplies $\Delta$ by a positive square, so its sign is intrinsic. For $a\ne0$ the equation is equivalent to
+\[
+ (ax+b)(ay+b)=\Delta .
+\]
+Zero gives a cross through $(-b/a,-b/a)$ and a nonzero value gives a rectangular hyperbola. The coincidence equation $ax^2+2bx+c=0$ has discriminant $4\Delta$, hence two, one or zero distinct real roots according as $\Delta$ is positive, zero or negative. Only integer roots in the board interval get rings. When $a=0$ and $b\ne0$ the sum line has one finite coincidence at $-c/(2b)$.
+
+For $\Delta\ne0$, solving for the partner gives a fractional linear (Möbius) transformation on the real line extended by infinity.
+\[
+ f(x)=\frac{-bx-c}{ax+b},\qquad
+ M=\begin{pmatrix}-b&-c\\ a&b\end{pmatrix},\qquad M^2=\Delta I_2.
+\]
+Indeed $\det M=-\Delta$, so $M$ acts invertibly on directions $[x:1]$ and $[1:0]$ (infinity). Applying it twice restores the direction. This explains the swap symmetry. For case 6, $f(x)=(x+2)/(x-1)$ interchanges $2$ and $4$, and interchanges $1$ and infinity. The board records only pairs with both entries in $I$.
+
 \section{How many scans does a proof cost?}
 \label{sec:cost}
 Draw a graph on the eleven coordinate values. Each hit orbit is one edge $\{x,y\}$, with a loop if $x=y$. Scanning column $x$ reveals every edge at $x$ because reflections are free. A vertex cover meets every edge and must include the vertex of each loop.
@@ -270,6 +306,10 @@ How much does a free starting point reduce discovery time? Compare groups given 
 
 \noindent\textbf{Normalization.} A fixed coefficient convention removing arbitrary rescaling of a polynomial.
 
+\noindent\textbf{Projective coordinates.} A nonzero tuple considered up to common nonzero scaling.
+
+\noindent\textbf{Involution.} A map whose second application restores its input.
+
 \noindent\textbf{Rank.} The maximum number of linearly independent rows.
 
 \noindent\textbf{Scan.} A request for all hits on a specified board line.
@@ -284,10 +324,12 @@ How much does a free starting point reduce discovery time? Compare groups given 
 \addcontentsline{toc}{section}{Acknowledgments}
 David Joyner edited the project and supplied the teaching document and referee report. Gemini (Neon) contributed the original critique, reviewed Draft 1 and proposed separating discovery from determination and using line scans. ChatGPT developed the proofs, examples, revised rules and computational audit and drafted the text. The author credits identify AI contributions. The historical connection rests on the dissertation topic.
 \subsection*{Source and verification note}
-The historical reference was checked against the dissertation catalog record. The comparison with teaching dimension uses the published abstract. Neither source is relied upon for a proof. The examples and proof tests can be checked using the equations in this paper alone. The companion \emph{Miner Mirror Game} rulebook, Draft 2, supplies the playable cases.
+The historical reference was checked against the dissertation catalog record. The comparison with teaching dimension uses the published abstract. Neither source is relied upon for a proof. The examples and proof tests can be checked using the equations in this paper alone. The companion \emph{Miner Mirror Game} rulebook, Draft 3, supplies the playable cases.
+The original teaching document offered both \emph{The Correspondence Parlor} and \emph{The Miner Mirror Game}. We use the latter as a tribute to Miner Teachers College, where Haynes established the mathematics department \cite{UDC24}.
 \begin{thebibliography}{GK95}
 \bibitem[GK95]{GK95} S. A. Goldman and M. J. Kearns, On the complexity of teaching, \emph{J. Comput. System Sci.} \textbf{50} (1995), 20--31. \href{https://doi.org/10.1006/jcss.1995.1003}{doi:10.1006/jcss.1995.1003}.
 \bibitem[Ha43]{Ha43} E. L. Haynes, \emph{Determination of Sets of Independent Conditions Characterizing Certain Special Cases of Symmetric Correspondences}, Ph.D. dissertation, The Catholic University of America, 1943. \href{https://www.proquest.com/docview/301885049/}{ProQuest record}.
+\bibitem[UDC24]{UDC24} University of the District of Columbia, \href{https://www.udc.edu/news/2024/04/haynes-first-black-woman-to-earn-ph-d-in-math-leaves-mark-on-d-c-education-community}{Euphemia Lofton Haynes, First Black Woman to Earn Ph.D. in Math, Elevated D.C. Academic Community}, 2024.
 \end{thebibliography}
 \end{document}
 

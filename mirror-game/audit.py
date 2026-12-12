@@ -78,3 +78,17 @@ if __name__=='__main__':
         (6,4,2,2,1,1),(4,2,0,2,2,1),(12,6,0,1,1,1),(8,4,0,1,1,1),
         (12,6,0,2,2,1),(6,4,2,2,2,1),(16,9,2,1,1,1),(12,6,0,2,2,1),
         (4,2,0,2,2,1),(8,4,0,1,1,1),(6,4,2,3,2,2),(16,8,0,2,2,1)]
+
+    # General Bilinear variation. Check every pair of distinct mirror orbits.
+    keys = {1:(0,1,-4), 2:(0,1,0), 4:(1,-1,1),
+            5:(1,0,-4), 6:(1,-1,-2), 13:(1,0,-6)}
+    checked = 0
+    for case,(a,b,c) in keys.items():
+        H = inspect(case-1)[0]
+        assert len(H) >= 2
+        assert H == [(x,y) for x in I for y in I if x<=y and a*x*y+b*(x+y)+c==0]
+        for (s,p),(t,r) in combinations([(x+y,x*y) for x,y in H],2):
+            u,v,w = s-t,r-p,p*t-s*r
+            assert any((u,v,w)) and u*b==v*a and v*c==w*b and w*a==u*c
+            checked += 1
+    print("General Bilinear proofs checked:",checked)

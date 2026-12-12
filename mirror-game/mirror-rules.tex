@@ -6,7 +6,7 @@
 \definecolor{sea}{HTML}{016663}
 \definecolor{ink}{HTML}{153556}
 \newcommand{\credits}{ChatGPT (OpenAI) and Gemini (Neon, Google)}
-\newcommand{\edition}{Draft 2 \enspace / \enspace December 12, 2026}
+\newcommand{\edition}{Draft 3 \enspace / \enspace December 12, 2026}
 \newcommand{\board}[2]{\begin{tikzpicture}[scale=#1]
 \draw[gray!45,thin] (-5,-5) grid (5,5);
 \draw[ink] (-5,0)--(5,0) (0,-5)--(0,5);
@@ -30,7 +30,7 @@
 \newcommand{\boxit}[1]{\par\smallskip\noindent\fcolorbox{sea}{teal!5}{\parbox{.96\linewidth}{#1}}\par}
 \begin{document}
 {\huge\color{ink}\bfseries The Miner Mirror Game\par}
-{\large A cooperative rulebook and printable kit \hfill Draft 2\par}
+{\large A cooperative rulebook and printable kit \hfill Draft 3\par}
 \credits\\Edited by David Joyner \hfill December 12, 2026
 \medskip\hrule
 \sub{Try a round before reading the rules}
@@ -43,7 +43,7 @@ The total is four. The mirror is $(5,-1)$. Only $(2,2)$ sits on the mirror line.
 \sub{What to print}
 Keep the turn sheet and family guide in view. Copy the board and ledger. Cut apart the sixteen secret cases on the last four sheets and give them to the Geometer. Use pencils, an eraser and scrap paper to cover unused answers. Optional counters can replace pencil dots.
 
-This modern game takes inspiration from Euphemia Lofton Haynes's 1943 dissertation on independent conditions for symmetric correspondences. No knowledge of the dissertation is needed.
+This modern game takes inspiration from Euphemia Lofton Haynes's 1943 dissertation on independent conditions for symmetric correspondences. Miner honors Miner Teachers College, where Haynes founded the mathematics department. Mirror describes the free reflection across the diagonal.
 
 \page{Turn sheet \hfill Keep on the table}
 \sub{Set up}
@@ -76,7 +76,7 @@ Use cases 1--4. Announce the rule in words. Ask for a fixed sum, a fixed distanc
 \sub{The Geometer's Challenge \hfill Algebra}
 Use any family. State the hidden equation in the announced form and show that the selected hits force its coefficients. The group wins at Silver. Award Gold if its submitted proof uses as few confirmed hits as possible from the current evidence. Award Bronze as partial credit if the group ends the game with the correct complete board but no proof.
 \sub{Haynes's Challenge \hfill Advanced game}
-Use cases 5--16 or a new case. To win, earn Gold and explain why fewer hits cannot suffice from the observed dots. Award the Geometer's Distinction. A row count and a nonzero determinant work for the conics. For two sums explain why one known sum leaves another free.
+Use cases 5--16, a new case or the General Bilinear option. To win, earn Gold and explain why fewer hits cannot suffice from the observed dots. Award the Geometer's Distinction. A row count and a nonzero determinant work for the conics. For two sums explain why one known sum leaves another free.
 \sub{How to compare rounds}
 Record the award first, then $D$. Compare turns only for the same case, difficulty and mode played by independent teams. Replay with a new secret and rotate the Geometer. There is no clock. A team may concede and request a demonstration.
 \sub{Which evidence counts?}
@@ -85,7 +85,7 @@ A proof must work for all parameters permitted by the family. Recognition, misse
 \textbf{Derived hits count.} Mirror both hits and misses. In Step also negate both coordinates together. In Biquadratic flip either sign independently. A yes to the origin question lets you negate both coordinates together for all earlier and future marks. Repeat these operations for free until no new marks appear. Each resulting dot is confirmed and eligible for proof. Test independence in the original family. A count or a yes by itself supplies no equation.
 
 \page{Public family guide \hfill What proves the rule?}
-Use $s=x+y$, $p=xy$, and $q=x^2+y^2$. Announce the bold name and formula. Unknowns may be any real numbers subject to the stated restrictions. The board limits the observations.
+Use $s=x+y$, $p=xy$, and $q=x^2+y^2$. Announce the bold name and formula. Unknowns may be any real numbers subject to the stated restrictions. For General Bilinear, use the separate guide on page~\pageref{general}.
 \sub{One unknown}
 \textbf{Sum}\quad $s=c$. One hit gives $c$. Add the coordinates.
 
@@ -168,6 +168,21 @@ Subtract to get $8b=0$, hence $b=0$ and $c=-4$. Nora earns Gold at $D=1$. One do
 \boxit{Asking for the number of diagonal hits gives the answer two. That count alone does not locate the second dot. A mirror scan would locate both, even on a blank board.}
 \sub{Standard Conic \hfill A scan that does two jobs}
 Try case 15 privately before reading on. A mirror scan reveals $(-4,-4)$ and $(4,4)$. Both give $p=16$. Scan $x=3$ for $(3,5)$, giving $p=15$. The transformed triangle has corners $(-8,16)$, $(8,16)$ and $(8,15)$. Subtract the first two equations to get $16b=0$. The others give $32+16a+c=0$ and $34+15a+c=0$, so $a=2$ and $c=-64$. The team earns Distinction at $D=2$ if it explains why two rows cannot settle three unknowns.
+
+\page{General Bilinear \hfill Two dots make a line}\label{general}
+\sub{A new way to use six cards}
+Choose case 1, 2, 4, 5, 6 or 13. Announce only \textbf{General Symmetric Bilinear} and the formula
+\[
+ axy+b(x+y)+c=0.
+\]
+At least one coefficient must be nonzero. Multiplying all three by the same nonzero number changes nothing. Accept any proportional answer. Use the usual board, seed policy and menu. Replace the printed family and proof with this sheet.
+\sub{The shortest proof}
+Collect two hits from different mirror pairs. A diagonal dot is a pair by itself. Plot $(s,p)=(x+y,xy)$ for each hit. Draw the line through them and write it as $ap+bs+c=0$. One plotted dot admits many lines, while two different dots force just one. This explains why two hits suffice for Gold and why one cannot earn it.
+\sub{Standard round \hfill What if the sums match?}
+Scan $x=1$ and receive $(1,3)$. Its mirror $(3,1)$ repeats the plotted dot $(4,3)$. Scan the mirror and receive $(2,2)$, plotted at $(4,4)$. Both sums are four. The line is vertical, so the team declares $x+y-4=0$ with $(a,b,c)=(0,1,-4)$. Explaining why one dot leaves many lines earns Distinction at $D=2$ in advanced play.
+\sub{Guided round \hfill A sloping line}
+Start with $(2,4)$ and scan $x=0$ to find $(0,-2)$. The plotted dots are $(6,8)$ and $(-2,0)$. Their slope is one, so $p=s+2$. The team gives $xy-x-y-2=0$ at $D=1$.
+\boxit{\textbf{Geometer's key.} Cases 1 and 2 have triples $(0,1,-4)$ and $(0,1,0)$. Case 4 has $(1,-1,1)$. Cases 5, 6 and 13 have $(1,0,-4)$, $(1,-1,-2)$ and $(1,0,-6)$. For Expert play choose two different plotted dots and use their line.}
 
 \page{Geometer's desk \hfill Keep private}
 \sub{Read a card}
