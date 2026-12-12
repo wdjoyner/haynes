@@ -6,12 +6,12 @@
 \definecolor{sea}{HTML}{016663}
 \definecolor{ink}{HTML}{153556}
 \newcommand{\credits}{ChatGPT (OpenAI) and Gemini (Neon, Google)}
-\newcommand{\edition}{Draft 3 \enspace / \enspace December 12, 2026}
+\newcommand{\edition}{Draft 4 / December 12, 2026}
 \newcommand{\board}[2]{\begin{tikzpicture}[scale=#1]
 \draw[gray!45,thin] (-5,-5) grid (5,5);
 \draw[ink] (-5,0)--(5,0) (0,-5)--(0,5);
 \draw[sea,very thick] (-5,-5)--(5,5);
-\foreach \i in {-5,...,5}{
+\foreach \i in {-5,-3,-1,0,1,3,5}{
 \node[below,font=\small] at (\i,-5.1){$\i$};
 \node[left,font=\small] at (-5.1,\i){$\i$};}
 \node at (5.5,0){$x$};\node at (0,5.5){$y$};
@@ -32,93 +32,109 @@
 {\huge\color{ink}\bfseries The Mirror Correspondence Game\par}
 {\Large\color{ink}Determining Symmetric Curves from Lattice Points\par}
 \textit{Inspired by the 1943 doctoral dissertation of Euphemia Lofton Haynes.}\par
-{\large A cooperative rulebook and printable kit \hfill Draft 3\par}
-\credits\\Edited by David Joyner \hfill December 12, 2026
+{\large A cooperative rulebook and printable kit \hfill \edition\par}
+\credits\\Edited by David Joyner
 \medskip\hrule
 \sub{Try a round before reading the rules}
-One player, the \textbf{Geometer}, knows a secret rule. One to four \textbf{Investigators} work together to find it. Every dot has a mirror across the green line. The dot $(1,3)$ automatically gives you $(3,1)$.
+One player, the \textbf{Geometer}, knows a secret rule. One to four \textbf{Investigators} work together to find it. The diagonal from bottom left to top right is the mirror line. Every dot has a partner across it. The dot $(1,3)$ automatically gives you $(3,1)$.
 
 For this puzzle the rule says that the two numbers always add to the same total. What is the total? Where does the mirror of $(-1,5)$ go? Which dot is its own mirror?
 \pairboards{\hits{1/3,3/1}}{Start with the two dots.}{\hits{1/3,3/1,-1/5,5/-1,0/4,4/0,2/2}\draw[sea,thick](2,2) circle (6pt);}{Check your finished board.}
 The total is four. The mirror is $(5,-1)$. Only $(2,2)$ sits on the mirror line. Fill in the whole pattern by choosing $x$ and calculating $4-x$. Skip answers outside the board.
 \boxit{\textbf{The challenge.} Can you explain the whole pattern with just one dot? Either starting dot gives the total. Its mirror repeats the same addition in reverse order.}
-\sub{What to print}
-Keep the turn sheet and family guide in view. Copy the board and ledger. Cut apart the sixteen secret cases on the last four sheets and give them to the Geometer. Use pencils, an eraser and scrap paper to cover unused answers. Optional counters can replace pencil dots.
 
-Mirror refers to the free reflection across the diagonal.
+\sub{Ready for a secret rule?}
+For a first game, give the team a pencil and a copy of the board on page~\pageref{board}. Give the Geometer the beginner cards starting on page~\pageref{begin}. Keep the faces hidden. Read the next two pages together. You can play without algebra.
+\boxit{The starting puzzle gave you the kind of rule. In the next game even that is a secret.}
 
-\page{Turn sheet \hfill Keep on the table}
-\sub{Set up}
-Pick a mode from the next sheet and a difficulty below. The Geometer secretly picks a case and announces only its family and public formula. Start at $D=0$ and choose a lead.
+\page{Your first game \hfill Read this together}
+The Geometer holds a card showing every correct dot, called a \textbf{hit}. Read the first number across and the second up. A \textbf{scan} tells you all the hits on one line. The line from bottom left to top right is the \textbf{mirror line}. Every point on it has two equal numbers.
 
-\textbf{Guided.} Give the printed seed and its mirror for free. Cases 1--3 are warm-ups solved at $D=0$. All worked rounds use Guided unless stated otherwise.
+The Geometer picks a beginner card. It has one of three rules. The numbers add to a secret total, their distance apart is fixed, or one of them always equals a fixed number. The team must discover which rule and which number.
+\sub{Play along with Adam and Eve}
+\textbf{Geometer.} My card is hidden. You have a blank board. Try to solve it in two turns.
 
-\textbf{Standard (default).} Start with a blank board. Ignore the seed.
+\textbf{Adam.} Please scan column 1. What dots have first number 1?
 
-\textbf{Expert.} The Geometer makes a fresh solvable case. Start with a blank board.
-\sub{Take one action}
-Discuss freely. The lead makes the final choice. Pass the lead clockwise after each charged action. A lone investigator keeps the lead.
+\textbf{Geometer.} Only $(1,3)$. Put its mirror dot at $(3,1)$ for free.
+\pairboards{\scan{1}\hits{1/3,3/1}}{Turn 1. Only one hit in column 1.}{\hits{1/3,3/1,2/2}\draw[ink,thick](2,2)circle(6pt);}{Turn 2. Circle the mirror-line hit.}
+\textbf{Eve.} A distance of two would also give $(1,-1)$. That dot was missing. It could still be a total of four or a rule that one number must be three. Let's scan the mirror line.
 
-\textbf{Scan a column or row} for one turn. Name an integer from $-5$ through $5$ and say $x$ or $y$. The Geometer gives every hit on that line, including known hits. Report empty lines too. A row gives the same information as its matching column.
+\textbf{Geometer.} Just $(2,2)$.
 
-\textbf{Scan the mirror} for one turn. Ask for every hit with $x=y$.
+\textbf{Adam.} Neither number is three. The total must be four!
 
-\textbf{Probe a point} for one turn. Name a board point. The Geometer answers hit or miss.
+\textbf{Geometer.} Correct. You ruled out both alternatives. Two scans, two turns. A correct answer is free.
 
-\textbf{Ask a property question} for one turn. Choose one. How many board hits lie on the mirror? How many lie on the horizontal axis? Does every board hit $(x,y)$ have a partner $(-x,-y)$? Record the answer. A count alone supplies no proof dots.
+\page{Level 1 \hfill The hidden rule}
+\sub{Choose a card}
+One Geometer privately draws one of the 36 beginner cards. One to four Investigators share a blank board. Everyone knows the three possible kinds of rule, called \textbf{families}. All secret numbers are integers.
+\begin{itemize}
+\item \textbf{Sum.} Add the numbers. The total is fixed, from $-8$ through $8$. For example, $(-1,5)$ has total four.
+\item \textbf{Step.} Subtract the smaller number from the larger. The distance is fixed, from 1 through 8. For example, $(-1,5)$ has step six.
+\item \textbf{Cross.} At least one number must equal the secret number, from $-5$ through $5$. A cross at 3 contains every dot in column 3 and every dot in row 3.
+\end{itemize}
+\sub{Take turns}
+Choose a speaker. Discuss each move together, then have the speaker choose one action. Pass that job clockwise after each turn.
+\begin{enumerate}
+\item \textbf{Scan a column.} Say a number from $-5$ to $5$. The Geometer reads every hit in that column, including any you already know. An empty column is an answer too.
+\item \textbf{Scan the mirror line.} Ask for every hit with equal numbers.
+\item \textbf{Make a claim.} Give the rule and its number. Explain why every other possibility fails. Missing dots count as evidence.
+\end{enumerate}
+Mark hits with dots and misses with small crosses. Mirror both marks for free. A scan costs one turn even if you repeat it. A correct proof wins immediately. An incorrect or incomplete claim costs a turn. The Geometer asks you to try again without giving a new clue.
+\boxit{\textbf{Count discovery turns.} Write $D$ for the number of scans and unsuccessful claims so far. Start at zero. Aim for two turns, called par. If you go over, keep playing until you can explain your answer.}
 
-\textbf{Declare a solution.} Give the result and the evidence required by your mode. Success ends play for free. An incorrect or incomplete claim costs one turn. The Geometer identifies one error or missing justification. If the claimed equation or pattern disagrees with the secret on the board, reveal one such point and its true status. Continue playing.
-\sub{Record the answer}
-Add one to $D$ for each charged action. Mark hits with solid dots and misses with small crosses. Cross out all other positions on a scanned line. Mirror both marks for free. Ring diagonal hits. Record repeats at their ordinary cost with no extra penalty.
-\boxit{Use only confirmed dots in a proof. Draw predictions on separate paper. A lucky guess still needs evidence. If stuck, scan each remaining column. Every printed case can be proved from the full board.}
+\page{Level 1 \hfill When nothing is something}
+\sub{A practice round with a known family}
+The Geometer announces that the numbers add to a secret total. This time the players need only find the number.
 
-\page{Modes, scoring and fair play}
-\sub{Mirror Detective \hfill First games}
-Use cases 1--4. Announce the rule in words. Ask for a fixed sum, a fixed distance between the two numbers, or a cross where one number always equals the secret number. To win, mark exactly the complete pattern on a fresh board and describe how to make it. A correct pattern and description earn Bronze. For Silver explain why the clues force the rule. For Gold use a shortest proof among your confirmed hits.
-\sub{The Geometer's Challenge \hfill Algebra}
-Use any family. State the hidden equation in the announced form and show that the selected hits force its coefficients. The group wins at Silver. Award Gold if its submitted proof uses as few confirmed hits as possible from the current evidence. Award Bronze as partial credit if the group ends the game with the correct complete board but no proof.
-\sub{Haynes's Challenge \hfill Advanced game}
-Use cases 5--16, a new case or the General Bilinear option. To win, earn Gold and explain why fewer hits cannot suffice from the observed dots. Award the Geometer's Distinction. A row count and a nonzero determinant work for the conics. For two sums explain why one known sum leaves another free.
-\sub{How to compare rounds}
-Record the award first, then $D$. Compare turns only for the same case, difficulty and mode played by independent teams. Replay with a new secret and rotate the Geometer. There is no clock. A team may concede and request a demonstration.
-\sub{Which evidence counts?}
-A proof must work for all parameters permitted by the family. Recognition, misses, scan completeness and property answers may guide discovery. Only individual confirmed hits count in the proof. Discard extra dots without penalty.
+\textbf{Adam.} Try column $-3$.
 
-\textbf{Derived hits count.} Mirror both hits and misses. In Step also negate both coordinates together. In Biquadratic flip either sign independently. A yes to the origin question lets you negate both coordinates together for all earlier and future marks. Repeat these operations for free until no new marks appear. Each resulting dot is confirmed and eligible for proof. Test independence in the original family. A count or a yes by itself supplies no equation.
+\textbf{Geometer.} Empty.
 
-\page{Public family guide \hfill What proves the rule?}
-Use $s=x+y$, $p=xy$, and $q=x^2+y^2$. Announce the bold name and formula. Unknowns may be any real numbers subject to the stated restrictions. For General Bilinear, use the separate guide on page~\pageref{general}.
-\sub{One unknown}
-\textbf{Sum}\quad $s=c$. One hit gives $c$. Add the coordinates.
+\textbf{Eve.} Even the top dot gives only $-3+5=2$. A total of four is still possible. Let's try zero. Then the second number is the total.
+\pairboards{\scan{-3}\foreach \j in {-5,...,5}{\node at (-3,\j){$\times$};}}{Turn 1. No hits.}{\scan{0}\hits{0/4,4/0}}{Turn 2. The total is visible.}
+\textbf{Geometer.} Column zero contains just $(0,4)$.
 
-\textbf{Step}\quad $|x-y|=d$, $d\ge0$. One hit gives $d$. Subtract the smaller number from the larger one.
+\textbf{Eve.} The total is four, because $0+4=4$. We have solved it in two turns.
+\sub{Can a missing dot prove an answer?}
+Suppose the Geometer announces Cross and gives $(1,3)$ for free. Could the secret number be 1 or 3? Scan the mirror line. If it contains only $(1,1)$, mark a cross at $(3,3)$.
+\begin{center}
+\begin{tikzpicture}[scale=.55]
+\draw[gray!60](0,0)grid(4,4);\draw[sea,thick](0,0)--(4,4);
+\hits{1/3,3/1,1/1}\node at(3,3){$\times$};
+\node[right]at(4.2,3){$(3,3)$ is missing.};
+\node[right]at(4.2,1){$(1,1)$ is a hit.};
+\end{tikzpicture}
+\end{center}
+A cross at 3 would include $(3,3)$. The missing dot rules it out. No further turn is needed.
 
-\textbf{Cross}\quad $(x-h)(y-h)=0$. For each dot write the two possible numbers for $h$. Keep only numbers common to every list. A diagonal dot proves the answer alone. Otherwise two different unordered pairs with one common number suffice.
-\sub{Two unknowns}
-\textbf{Bilinear}\quad $p+bs+c=0$. Use two hits with different sums. Subtract their equations to find $b$, then substitute to find $c$.
+\page{Level 2 \hfill Finding two numbers}
+\sub{What changes now?}
+Choose an algebra card numbered 5--8, 11, 13 or 14. Start with 7. The Geometer names the family and reads its equation below. Give the printed starting hit for free on a first play. Later, try a blank board. Keep the secret coefficients hidden.
 
-\textbf{Circle}\quad $q+vs+w=0$. Use two hits with different sums. Subtract to find $v$, then recover $w$. The center is $(h,h)$ with $h=-v/2$. The radius squared is $2h^2-w$.
+Use the same turns and add one optional question for one turn. \emph{Does every hit $(x,y)$ have a hit at $(-x,-y)$?} This is called origin symmetry. If yes, mark those partners for all past and future hits and misses for free. They are confirmed evidence.
 
-\textbf{Two sums}\quad $(s-c_1)(s-c_2)=0$, $c_1<c_2$. Find two different sums and list them in increasing order.
-
-\textbf{Biquadratic}\quad $p^2+aq+c=0$. Find two hits with different $q$ values. Subtract to find $a$, then recover $c$.
-\sub{Three unknowns}
-\textbf{Conic}\quad $q+ap+bs+c=0$. Find three dots whose $(s,p)$ images form a triangle. Solve the three equations for $a,b,c$. A straight line through all three images means the proof needs a different dot.
-\boxit{\textbf{Why these tests work.} Each hit in a linear coefficient model supplies one equation. Fewer independent equations than unknowns leave a free choice. Two distinct sums, two distinct $q$ values or a nonzero triangle area, as appropriate, remove that freedom.}
-
-\page{Worked round \hfill A tempting wrong answer}
-The Geometer announces Cross and gives $(1,3)$ and its mirror. Alice says the secret number must be three. Ben thinks it is one. Both guesses fit.
-\pairboards{\hits{1/3,3/1}}{Both crosses still fit.}{\scan{4}\hits{1/3,3/1,4/1,1/4}}{A new column settles the dispute.}
-\textbf{Turn 1.} Alice declares $h=3$. The Geometer points out that $(3,3)$ would have to be a hit. It is a miss. Alice marks a cross there. The tally is now $D=1$.
-
-\textbf{Turn 2.} Ben knows the answer but wants a proof using hits. He scans $x=4$ and gets $(4,1)$. Its mirror is $(1,4)$. Now $D=2$. The drawings show hits only.
+Now the challenge is to prove the equation from confirmed hits, even if you recognize the card. Think of the teacher making up a new equation with any real coefficients. An empty scan may guide the search. For the proof, point to dots that force a unique answer in the announced family. In the linear models, finitely many misses alone cannot remove a free coefficient.
+\sub{Choose just one family today}
+\textbf{Bilinear.} Balance the product against the sum.
 \[
- \{1,3\}\cap\{4,1\}=\{1\}.
+ xy+b(x+y)+c=0.
 \]
-\textbf{Declaration.} Ben names $(x-1)(y-1)=0$. As an optional check the team draws the row $y=1$ and the column $x=1$. There are $11+11-1=21$ dots because the two lines share their pivot.
-\boxit{\textbf{Gold in the algebra game.} Neither off-diagonal pair alone settles the question. Two hits are shortest with this evidence. A scan of the mirror would instead have supplied a one-dot proof at $(1,1)$.}
-\sub{A question for the table}
-Why did the failed guess help? The miss ruled out three. The scoring convention asks for a separate proof by hits so teams can compare their arguments under the same rule.
+Use two hits with different sums. Subtract the equations to find $b$, then substitute to find $c$.
+
+\textbf{Circle.} Balance the sum of squares against the sum.
+\[
+ x^2+y^2+v(x+y)+w=0.
+\]
+Again use two different sums. Solve for $v,w$. The center is $(h,h)$ with $h=-v/2$. The squared radius is $2h^2-w$.
+
+\textbf{Two sums.} Each hit has one of two different totals.
+\[
+ (x+y-c_1)(x+y-c_2)=0,\qquad c_1<c_2.
+\]
+Report two observed totals in increasing order. For example, $(-2,-2)$ and $(1,1)$ give $-4$ and $2$. One total leaves the other unknown.
+\boxit{From here on we write $s=x+y$, $p=xy$ and $q=x^2+y^2$ to save space. For $(2,4)$ these are $6,8,20$.}
 
 \page{Worked rounds \hfill Two equations}
 \sub{A hyperbola with an empty column}
@@ -128,17 +144,40 @@ The empty column costs a turn. It does not spoil the proof. At $x=0$ the Geomete
 \[
  6b+c=-8,\qquad -2b+c=0.
 \]
-Subtracting gives $8b=-8$, so $b=-1$ and $c=-2$. The team earns Gold with $D=2$. Check the empty column by putting $x=1$ in $xy-x-y-2$. The result is always $-3$.
+Subtracting gives $8b=-8$, so $b=-1$ and $c=-2$. The team solves the puzzle with $D=2$. Check the empty column by putting $x=1$ in $xy-x-y-2$. The result is always $-3$.
 \sub{A circle with two answers in one column}
 Start instead with $(5,0)$ in the family $q+vs+w=0$. Ask for $x=-4$. The Geometer gives $(-4,-3)$ and $(-4,3)$. Their sums are $-7$ and $-1$. Both have $q=25$. Use only these two hits.
 \[
  25-7v+w=0,\qquad 25-v+w=0.
 \]
-Subtract to get $v=0$. Then $w=-25$. The center is the origin and the radius is five. The team earns Gold with $D=1$.
+Subtract to get $v=0$. Then $w=-25$. The center is the origin and the radius is five. The team solves the puzzle with $D=1$.
 \boxit{\textbf{Try another pair.} Can the opening hit replace one of the two scan hits? Yes. Its sum is five, different from either of the other sums.}
 
+
+\page{Level 3 \hfill A triangle or two groups of dots}
+Use the same turns, optional starting hit and proof rule as Level 2. Choose a Conic card (9, 10 or 15) or a Biquadratic card (12 or 16).
+\sub{Conic}
+Balance the sum of squares against the product and sum.
+\[
+ x^2+y^2+axy+b(x+y)+c=0.
+\]
+Each confirmed hit supplies an equation in $a,b,c$. How can you tell whether three hits give enough information? Plot each dot at its sum and product on the chart on page~\pageref{plot}. If the three new dots form a triangle, solve the equations. If they lie on a straight line, find another dot off that line. The next page shows how.
+\sub{Biquadratic}
+Balance the squared product against the sum of squares.
+\[
+ x^2y^2+a(x^2+y^2)+c=0.
+\]
+Either sign can be flipped for free because only squares occur. Mark every sign partner of every hit and miss. For a proof choose two hits with different sums of squares.
+\sub{Why eight dots can give only one equation}
+On card 12, $(2,5)$ gives $100+29a+c=0$. Swapping the numbers or changing either sign repeats this equation. All eight dots in that group together leave $a$ free.
+
+Scanning column zero gives $(0,3)$ and $(0,-3)$. Either one gives $9a+c=0$. Subtract this from the earlier equation to get
+\[
+ 100+20a=0,\qquad a=-5,\qquad c=45.
+\]
+\boxit{For distinction, explain why one equation cannot force two unrestricted coefficients. For example, $9a+c=0$ allows both $(0,0)$ and $(1,-9)$ as coefficient pairs.}
 \page{Worked round \hfill The triangle test}
-The Geometer announces $q+ap+bs+c=0$ and supplies $(3,2)$. Its mirror $(2,3)$ gives the same row. Mira thinks she has two equations. Her teammate plots their images and finds only one dot.
+The Geometer announces $q+ap+bs+c=0$ and supplies $(3,2)$. Its mirror $(2,3)$ gives the same equation. Mira thinks she has two equations. Her teammate plots their images and finds only one dot.
 \pairboards{\scan{3}\hits{3/2,2/3,3/1,1/3}}{Turn 1. Scan $x=3$.}{\scan{-3}\hits{3/2,2/3,3/1,1/3,-3/-1,-1/-3,-3/-2,-2/-3}}{Turn 2. Scan $x=-3$.}
 Choose three of the four pairs. The transformed points below have horizontal coordinate $s$ and vertical coordinate $p$.
 \begin{center}
@@ -159,49 +198,74 @@ Subtract the last two to get $b=0$. The first two then give $3a=-3$, so $a=-1$ a
 \boxit{\textbf{Distinction, $D=2$.} The triangle has base eight and height three. Its nonzero area proves independence. Two linear equations leave at least one of the three unknowns free.}
 
 \page{Two ways to spend a turn}
-\sub{Guided Bilinear \hfill Can a question supply a dot?}
-The Geometer gives $(2,2)$. Its mirror adds nothing. Nora asks whether every board hit has a partner with both signs reversed. The answer is yes. She marks $(-2,-2)$ and rings both dots. Her partner worries that they have only asked one question.
+\sub{Seeded Bilinear \hfill Can a question supply a dot?}
+The Geometer announces Bilinear and gives $(2,2)$. Its mirror adds nothing. Nora asks whether every board hit has a partner with both signs reversed. The answer is yes. She marks $(-2,-2)$ and rings both dots. Her partner worries that they have only asked one question.
 \pairboards{\hits{2/2}\draw[sea](2,2) circle (6pt);}{Before the question}{\hits{2/2,-2/-2}\draw[sea](2,2) circle (6pt) (-2,-2) circle (6pt);}{After the answer}
 The pair gives two equations in the announced family $p+bs+c=0$.
 \[
  4+4b+c=0,\qquad 4-4b+c=0.
 \]
-Subtract to get $8b=0$, hence $b=0$ and $c=-4$. Nora earns Gold at $D=1$. One dot alone leaves $c=-4-4b$ with $b$ free.
-\boxit{Asking for the number of diagonal hits gives the answer two. That count alone does not locate the second dot. A mirror scan would locate both, even on a blank board.}
-\sub{Standard Conic \hfill A scan that does two jobs}
-Try case 15 privately before reading on. A mirror scan reveals $(-4,-4)$ and $(4,4)$. Both give $p=16$. Scan $x=3$ for $(3,5)$, giving $p=15$. The transformed triangle has corners $(-8,16)$, $(8,16)$ and $(8,15)$. Subtract the first two equations to get $16b=0$. The others give $32+16a+c=0$ and $34+15a+c=0$, so $a=2$ and $c=-64$. The team earns Distinction at $D=2$ if it explains why two rows cannot settle three unknowns.
+Subtract to get $8b=0$, hence $b=0$ and $c=-4$. Nora solves the puzzle at $D=1$. One dot alone leaves $c=-4-4b$ with $b$ free.
+\boxit{Knowing there are two diagonal hits alone would not locate the second dot. A mirror scan would locate both, even on a blank board.}
+\sub{Blank Conic \hfill A scan that does two jobs}
+Try Conic case 15 privately before reading on. A mirror scan reveals $(-4,-4)$ and $(4,4)$. Both give $p=16$. Scan $x=3$ for $(3,5)$, giving $p=15$. The transformed triangle has corners $(-8,16)$, $(8,16)$ and $(8,15)$. Subtract the first two equations to get $16b=0$. The others give $32+16a+c=0$ and $34+15a+c=0$, so $a=2$ and $c=-64$. The team earns distinction at $D=2$ if it explains why two equations cannot settle three unknowns.
 
-\page{General Bilinear \hfill Two dots make a line}\label{general}
+
+\page{For the Geometer \hfill Keep private}
+\sub{Get the table ready}
+Print a blank board for the team. Cut out one deck on opaque paper. Keep the faces hidden. For Level 1 use the lettered B cards and conceal both the family and number. For Levels 2 and 3 use numbered cases and announce the family. Numbered cases 1--4 are optional known-family demonstrations using the Level 1 rules. A starting hit solves the first three immediately, so start them blank unless demonstrating.
+
+Read a column from bottom to top on the small board. For a mirror scan follow the diagonal. Give every hit and no other clues. If a claim lacks a proof, ask what rules out the remaining possibilities. Keep the same secret until the team solves it or asks to see the answer.
+\sub{Score the explanation}
+\textbf{Solved} means the team gave the right answer and proved it. Allow any logically complete elimination at Level 1. For algebra, check the selected hits against the test on the card. Accept any working set.
+
+\textbf{Solved with distinction} adds an explanation of why fewer hits could not prove the equation in the announced family. Use this extension for algebra play only. For example, one circle hit leaves the center free. The shortest proof can still take many turns to find.
+
+Count each paid origin question in $D$ too. Announce par only after the round for algebra cases to avoid revealing the card. Each pair of targets is for blank and seeded starts respectively. We round the mean random scan count up, with a minimum of one. These are provisional practice goals. A team can solve the puzzle even when it misses par.
+\sub{Teaching suggestions}
+Begin with addition and subtraction at Level 1. Move to Level 2 when the group can solve two simultaneous equations, then to Level 3 for graphing and elimination with three unknowns. Rough trial ages are 11+, 14+ and 16+. Try a round without adult coaching. Record the first unclear instruction, empty scans, starting hit, $D$ and explanation. Compare like starts on the same card.
+
+\page{Teacher's strategy key \hfill Spoilers}
+\sub{Can you always solve the beginner game in two scans?}
+Yes. Ask for column $-2$. Read the complete reply before deciding what to do next. Here are all the possibilities.
+
+\textbf{Every dot.} Only the cross at $-2$ fills the column.
+
+\textbf{Two dots.} Measure how far either second number is from $-2$. That gives the step, which is 1, 2 or 3.
+
+\textbf{Just $(-2,-2)$.} The total is $-4$. A cross at $-2$ would fill the column and Step never has a diagonal dot.
+
+\textbf{Empty.} Now scan column 3. If empty again, the total is $-8$. If the second number is $-5$, the step is 8. Otherwise add 3 to the second number to find the total, from 4 to 8.
+
+\textbf{One other dot $(-2,y)$.} Scan column $-5$. Test these predictions.
+\begin{itemize}
+\item Sum $y-2$ predicts second number $y+3$, or no hit if it exceeds 5.
+\item Cross $y$ predicts second number $y$, or a full column if $y=-5$.
+\item A step is possible only for $y=2,3,4,5$. It predicts second number $y-3$.
+\end{itemize}
+For example, $(-2,4)$ leaves total 2, cross 4 and step 6. In column $-5$ these predict no hit, a hit at 4 and a hit at 1 respectively. Only one prediction fits.
+\boxit{Five of the 36 cards finish on the first scan. The rest need one more. After the group discovers this strategy, ask them to find an equally good opening on the other side of zero.}
+\sub{Making new algebra cards}
+Choose proof dots using a family test. Solve for the coefficients. Use the board generator described in the README to find the complete pattern. For example $(1,2)$ and $(2,3)$ force $xy-2(x+y)+4=0$. Although the picture is a cross, the announced Bilinear family still requires two different sums.
+\page{Optional variation \hfill General Bilinear}\label{general}
 \sub{A new way to use six cards}
 Choose case 1, 2, 4, 5, 6 or 13. Announce only \textbf{General Symmetric Bilinear} and the formula
 \[
  axy+b(x+y)+c=0.
 \]
-At least one coefficient must be nonzero. Multiplying all three by the same nonzero number changes nothing. Accept any proportional answer. Use the usual board, seed policy and menu. Replace the printed family and proof with this sheet.
+Balance a multiple of the product against a multiple of the sum. At least one coefficient must be nonzero. Multiplying all three by the same nonzero number changes nothing. Accept any proportional answer. Use Level 2 turns and starts. Ignore the printed par for this variation. Replace the printed family and proof with this sheet.
 \sub{The shortest proof}
-Collect two hits from different mirror pairs. A diagonal dot is a pair by itself. Plot $(s,p)=(x+y,xy)$ for each hit. Draw the line through them and write it as $ap+bs+c=0$. One plotted dot admits many lines, while two different dots force just one. This explains why two hits suffice for Gold and why one cannot earn it.
-\sub{Standard round \hfill What if the sums match?}
-Scan $x=1$ and receive $(1,3)$. Its mirror $(3,1)$ repeats the plotted dot $(4,3)$. Scan the mirror and receive $(2,2)$, plotted at $(4,4)$. Both sums are four. The line is vertical, so the team declares $x+y-4=0$ with $(a,b,c)=(0,1,-4)$. Explaining why one dot leaves many lines earns Distinction at $D=2$ in advanced play.
-\sub{Guided round \hfill A sloping line}
+Collect two hits from different mirror pairs. A diagonal dot is a pair by itself. Plot $(s,p)=(x+y,xy)$ for each hit. Draw the line through them and write it as $ap+bs+c=0$. One plotted dot admits many lines, while two different dots force just one. This explains why two hits suffice for a solution and why one cannot earn it.
+\sub{Blank round \hfill What if the sums match?}
+Scan $x=1$ and receive $(1,3)$. Its mirror $(3,1)$ repeats the plotted dot $(4,3)$. Scan the mirror and receive $(2,2)$, plotted at $(4,4)$. Both sums are four. The line is vertical, so the team declares $x+y-4=0$ with $(a,b,c)=(0,1,-4)$. The score is $D=2$. Explaining why one dot leaves many lines earns distinction.
+\sub{Seeded round \hfill A sloping line}
 Start with $(2,4)$ and scan $x=0$ to find $(0,-2)$. The plotted dots are $(6,8)$ and $(-2,0)$. Their slope is one, so $p=s+2$. The team gives $xy-x-y-2=0$ at $D=1$.
-\boxit{\textbf{Geometer's key.} Cases 1 and 2 have triples $(0,1,-4)$ and $(0,1,0)$. Case 4 has $(1,-1,1)$. Cases 5, 6 and 13 have $(1,0,-4)$, $(1,-1,-2)$ and $(1,0,-6)$. For Expert play choose two different plotted dots and use their line.}
+\boxit{\textbf{Geometer's key.} Cases 1 and 2 have triples $(0,1,-4)$ and $(0,1,0)$. Case 4 has $(1,-1,1)$. Cases 5, 6 and 13 have $(1,0,-4)$, $(1,-1,-2)$ and $(1,0,-6)$. For a fresh case choose two different plotted dots and use their line.}
 
-\page{Geometer's desk \hfill Keep private}
-\sub{Read a card}
-Each card lists one dot per mirror pair. For every listed $(u,v)$ include $(v,u)$ too. A diagonal dot counts once. For a column scan at $x=m$, find every occurrence of $m$ in either position. Report the other coordinate as $y$. For a row, reverse the roles. The three menu answers give diagonal count, horizontal-axis count and origin symmetry, in that order.
-\sub{Make a new challenge}
-Pick the family first. Choose board dots satisfying its proof test. Solve for the coefficients just as the players would. Check all pairs with $-5\le x\le y\le5$ by substitution. List each hit once, choose one as the optional Guided seed and record your proof separately. Discard any case with no proof. You may also start with an equation and check its hits against the guide.
-
-For example, choose $(1,2)$ and $(2,3)$ in Bilinear. Their equations are $3b+c=-2$ and $5b+c=-6$. Thus $b=-2$ and $c=4$. This produces $(x-2)(y-2)=0$, a cross! The announced family still matters. A single hit $(2,2)$ would prove the cross parameter in Cross, but leaves $4b+c=-4$ in Bilinear. Keep this as a discussion case or pick a new pair for a less familiar shape.
-\sub{A harder check}
-For case 12 the inner hit $(0,3)$ gives $9a+c=0$. The outer hit $(2,5)$ gives $100+29a+c=0$. Subtraction gives $a=-5$ and then $c=45$. All eight outer dots repeat the same equation. Ask the team why a dozen visible dots provide just two different rows.
-\sub{Playtest record}
-Record case, mode, difficulty, seed if any, first guess, empty scans, $D$, proof size and award. Ask which move changed the team's mind. Compare fresh teams trying the same secret with and without the seed.
-
-\page{Playing board \hfill Copy for each team}
-Difficulty \hrulefill\quad Family \hrulefill\quad Seed \hrulefill\quad Mode \hrulefill
+\page{Playing board \hfill Copy for each team}\label{board}
+Level \hrulefill\quad Starting hit \hrulefill
 \begin{center}\board{1.31}{}\end{center}
-\textbf{Use intersections.} Read $x$ across and $y$ up. Mark a hit with a dot and a miss with a cross. Ring hits on the green mirror. The axes meet at $(0,0)$.
+\textbf{Use intersections.} Read $x$ across and $y$ up. Mark a hit with a dot and a miss with a cross. Ring hits on the diagonal line. The axes meet at $(0,0)$.
 
 Columns known completely \quad $-5\quad-4\quad-3\quad-2\quad-1\quad0\quad1\quad2\quad3\quad4\quad5$
 
@@ -212,7 +276,7 @@ Proof dots \hrulefill
 Award \hrulefill\quad Discovery turns \hrulefill
 
 \page{Investigator's ledger \hfill Copy as needed}
-In Guided, record the seed at zero. Use a fresh line for each useful dot. Mark the rows you choose for the final proof.
+Record any free starting hit at zero. Use a fresh line for each useful dot. Mark the rows you choose for the final proof.
 \begin{center}
 \begin{tabular}{p{.7in}p{1.35in}p{.85in}ccc}
 \toprule $D$&Action&$(x,y)$&$s=x+y$&$p=xy$&$q=x^2+y^2$\\\midrule
@@ -229,7 +293,7 @@ In Guided, record the seed at zero. Use a fresh line for each useful dot. Mark t
 \end{tabular}
 \end{center}
 \sub{Plot each pair once}
-Each small step is one unit. Darken the faint dot for each $(s,p)$. The dashed curve shows $4p=s^2$. Swapping coordinates leaves the plotted dot unchanged. Use the separate full-size chart for pencil work.
+Swapping coordinates leaves the plotted dot unchanged. Use the separate full-size chart for pencil work.
 \boxit{Example. $(3,2)$ and $(2,3)$ both give $(5,6)$. Adding $(3,1)$ gives $(4,3)$. For Conic, look for a third dot off the line through those two.}
 
 Proposed equation \hrulefill
@@ -238,10 +302,10 @@ Why it is forced \hrulefill
 
 \hrulefill
 
-\page{Mirror pairs in the sum--product plane}
-Read $s=x+y$ horizontally and $p=xy$ vertically. Each faint dot represents one of the 66 possible unordered pairs. Shade or circle the ones you find.
+\page{Mirror pairs in the sum--product plane}\label{plot}
+Each step is one unit. The dashed curve shows $4p=s^2$. Read $s=x+y$ horizontally and $p=xy$ vertically. Each faint dot represents one of the 66 possible unordered pairs. Shade or circle the ones you find.
 \begin{center}
-\begin{tikzpicture}[x=.66cm,y=.34cm]
+\begin{tikzpicture}[x=.66cm,y=.319cm]
 \fill[teal!7] (-10,25) -- (0,-25) -- (10,25) -- plot[domain=10:-10,samples=81] (\x,{\x*\x/4}) --cycle;
 \draw[gray!32,xstep=1,ystep=1](-10,-25)grid(10,25);
 \foreach \y in {-25,-20,...,25}{\draw[gray!65](-10,\y)--(10,\y);\node[left,font=\small] at(-10,\y){$\y$};}
@@ -256,120 +320,6 @@ Read $s=x+y$ horizontally and $p=xy$ vertically. Each faint dot represents one o
 \end{center}
 The shaded area shows where real pairs from the square can land. Only the marked dots come from integer pairs. The lower boundary is $p=5|s|-25$.
 
-\page{Secret cases \hfill Cut along the rules}
-\begin{minipage}[c][1.82in]{\linewidth}
-{\large\bfseries\color{ink}1. Sum of Four}\hfill \textbf{Sum}\\[4pt]
-Warm-up only $(1,3)$\hfill Secret $s-4=0$\\[5pt]
-\textbf{Mirror representatives}\quad $(-1,5)$ $(0,4)$ $(1,3)$ $(2,2)$\\[5pt]
-7 hits \quad Menu answers \quad 1, 1, no\\[4pt]
-\textbf{One proof}\quad $(1,3)$
-\end{minipage}\par\hrule
-\begin{minipage}[c][1.82in]{\linewidth}
-{\large\bfseries\color{ink}2. Zero Balance}\hfill \textbf{Sum}\\[4pt]
-Warm-up only $(-2,2)$\hfill Secret $s=0$\\[5pt]
-\textbf{Mirror representatives}\quad $(-5,5)$ $(-4,4)$ $(-3,3)$ $(-2,2)$ $(-1,1)$ $(0,0)$\\[5pt]
-11 hits \quad Menu answers \quad 1, 1, yes\\[4pt]
-\textbf{One proof}\quad $(-2,2)$
-\end{minipage}\par\hrule
-\begin{minipage}[c][1.82in]{\linewidth}
-{\large\bfseries\color{ink}3. Step of Three}\hfill \textbf{Step}\\[4pt]
-Warm-up only $(1,4)$\hfill Secret $|x-y|=3\ \iff\ (x-y)^2-9=0$\\[5pt]
-\textbf{Mirror representatives}\quad $(-5,-2)$ $(-4,-1)$ $(-3,0)$ $(-2,1)$ $(-1,2)$ $(0,3)$ $(1,4)$ $(2,5)$\\[5pt]
-16 hits \quad Menu answers \quad 0, 2, yes\\[4pt]
-\textbf{One proof}\quad $(1,4)$
-\end{minipage}\par\hrule
-\begin{minipage}[c][1.82in]{\linewidth}
-{\large\bfseries\color{ink}4. Shifted Cross}\hfill \textbf{Cross}\\[4pt]
-Guided only $(1,3)$\hfill Secret $(x-1)(y-1)=0$\\[5pt]
-\textbf{Mirror representatives}\quad $(-5,1)$ $(-4,1)$ $(-3,1)$ $(-2,1)$ $(-1,1)$ $(0,1)$ $(1,1)$ $(1,2)$ $(1,3)$ $(1,4)$ $(1,5)$\\[5pt]
-21 hits \quad Menu answers \quad 1, 1, no\\[4pt]
-\textbf{One proof}\quad $(1,1)$
-\end{minipage}\par\hrule
-\page{Secret cases \hfill Cut along the rules}
-\begin{minipage}[c][1.82in]{\linewidth}
-{\large\bfseries\color{ink}5. Rectangular Hyperbola}\hfill \textbf{Bilinear}\\[4pt]
-Guided only $(2,2)$\hfill Secret $p-4=0$\\[5pt]
-\textbf{Mirror representatives}\quad $(-4,-1)$ $(-2,-2)$ $(1,4)$ $(2,2)$\\[5pt]
-6 hits \quad Menu answers \quad 2, 0, yes\\[4pt]
-\textbf{One proof}\quad $(2,2)$ $(-2,-2)$
-\end{minipage}\par\hrule
-\begin{minipage}[c][1.82in]{\linewidth}
-{\large\bfseries\color{ink}6. Shifted Hyperbola}\hfill \textbf{Bilinear}\\[4pt]
-Guided only $(2,4)$\hfill Secret $p-s-2=0$\\[5pt]
-\textbf{Mirror representatives}\quad $(-2,0)$ $(2,4)$\\[5pt]
-4 hits \quad Menu answers \quad 0, 1, no\\[4pt]
-\textbf{One proof}\quad $(2,4)$ $(0,-2)$
-\end{minipage}\par\hrule
-\begin{minipage}[c][1.82in]{\linewidth}
-{\large\bfseries\color{ink}7. Centered Five-Circle}\hfill \textbf{Circle}\\[4pt]
-Guided only $(5,0)$\hfill Secret $q-25=0$\\[5pt]
-\textbf{Mirror representatives}\quad $(-5,0)$ $(-4,-3)$ $(-4,3)$ $(-3,4)$ $(0,5)$ $(3,4)$\\[5pt]
-12 hits \quad Menu answers \quad 0, 2, yes\\[4pt]
-\textbf{One proof}\quad $(5,0)$ $(3,4)$
-\end{minipage}\par\hrule
-\begin{minipage}[c][1.82in]{\linewidth}
-{\large\bfseries\color{ink}8. Diagonal-Shifted Circle}\hfill \textbf{Circle}\\[4pt]
-Guided only $(0,4)$\hfill Secret $q-2s-8=0$\\[5pt]
-\textbf{Mirror representatives}\quad $(-2,0)$ $(-2,2)$ $(0,4)$ $(2,4)$\\[5pt]
-8 hits \quad Menu answers \quad 0, 2, no\\[4pt]
-\textbf{One proof}\quad $(0,4)$ $(2,-2)$
-\end{minipage}\par\hrule
-\page{Secret cases \hfill Cut along the rules}
-\begin{minipage}[c][1.82in]{\linewidth}
-{\large\bfseries\color{ink}9. Eisenstein Ellipse}\hfill \textbf{Conic}\\[4pt]
-Guided only $(3,2)$\hfill Secret $q-p-7=0$\\[5pt]
-\textbf{Mirror representatives}\quad $(-3,-2)$ $(-3,-1)$ $(-2,1)$ $(-1,2)$ $(1,3)$ $(2,3)$\\[5pt]
-12 hits \quad Menu answers \quad 0, 0, yes\\[4pt]
-\textbf{One proof}\quad $(3,2)$ $(3,1)$ $(-3,-1)$
-\end{minipage}\par\hrule
-\begin{minipage}[c][1.82in]{\linewidth}
-{\large\bfseries\color{ink}10. Origin-Passing Conic}\hfill \textbf{Conic}\\[4pt]
-Guided only $(0,0)$\hfill Secret $q+p-3s=0$\\[5pt]
-\textbf{Mirror representatives}\quad $(-1,2)$ $(0,0)$ $(0,3)$ $(2,2)$\\[5pt]
-6 hits \quad Menu answers \quad 2, 2, no\\[4pt]
-\textbf{One proof}\quad $(0,0)$ $(3,0)$ $(2,2)$
-\end{minipage}\par\hrule
-\begin{minipage}[c][1.82in]{\linewidth}
-{\large\bfseries\color{ink}11. Parallel Sum Lines}\hfill \textbf{Two sums}\\[4pt]
-Guided only $(1,1)$\hfill Secret $(s+4)(s-2)=0$\\[5pt]
-\textbf{Mirror representatives}\quad $(-5,1)$ $(-4,0)$ $(-3,-1)$ $(-3,5)$ $(-2,-2)$ $(-2,4)$ $(-1,3)$ $(0,2)$ $(1,1)$\\[5pt]
-16 hits \quad Menu answers \quad 2, 2, no\\[4pt]
-\textbf{One proof}\quad $(1,1)$ $(-2,-2)$
-\end{minipage}\par\hrule
-\begin{minipage}[c][1.82in]{\linewidth}
-{\large\bfseries\color{ink}12. Biquadratic Octave}\hfill \textbf{Biquadratic}\\[4pt]
-Guided only $(0,3)$\hfill Secret $p^2-5q+45=0$\\[5pt]
-\textbf{Mirror representatives}\quad $(-5,-2)$ $(-5,2)$ $(-3,0)$ $(-2,5)$ $(0,3)$ $(2,5)$\\[5pt]
-12 hits \quad Menu answers \quad 0, 2, yes\\[4pt]
-\textbf{One proof}\quad $(0,3)$ $(2,5)$
-\end{minipage}\par\hrule
-\page{Secret cases \hfill Cut along the rules}
-\begin{minipage}[c][1.82in]{\linewidth}
-{\large\bfseries\color{ink}13. Product Six}\hfill \textbf{Bilinear}\\[4pt]
-Guided only $(2,3)$\hfill Secret $p-6=0$\\[5pt]
-\textbf{Mirror representatives}\quad $(-3,-2)$ $(2,3)$\\[5pt]
-4 hits \quad Menu answers \quad 0, 0, yes\\[4pt]
-\textbf{One proof}\quad $(2,3)$ $(-2,-3)$
-\end{minipage}\par\hrule
-\begin{minipage}[c][1.82in]{\linewidth}
-{\large\bfseries\color{ink}14. Thirteen Circle}\hfill \textbf{Circle}\\[4pt]
-Guided only $(2,3)$\hfill Secret $q-13=0$\\[5pt]
-\textbf{Mirror representatives}\quad $(-3,-2)$ $(-3,2)$ $(-2,3)$ $(2,3)$\\[5pt]
-8 hits \quad Menu answers \quad 0, 0, yes\\[4pt]
-\textbf{One proof}\quad $(2,3)$ $(2,-3)$
-\end{minipage}\par\hrule
-\begin{minipage}[c][1.82in]{\linewidth}
-{\large\bfseries\color{ink}15. Far Corners}\hfill \textbf{Conic}\\[4pt]
-Guided only $(4,4)$\hfill Secret $q+2p-64=0$\\[5pt]
-\textbf{Mirror representatives}\quad $(-5,-3)$ $(-4,-4)$ $(3,5)$ $(4,4)$\\[5pt]
-6 hits \quad Menu answers \quad 2, 0, yes\\[4pt]
-\textbf{One proof}\quad $(4,4)$ $(3,5)$ $(-3,-5)$
-\end{minipage}\par\hrule
-\begin{minipage}[c][1.82in]{\linewidth}
-{\large\bfseries\color{ink}16. Two Rings}\hfill \textbf{Biquadratic}\\[4pt]
-Guided only $(1,2)$\hfill Secret $p^2-7q+31=0$\\[5pt]
-\textbf{Mirror representatives}\quad $(-4,-3)$ $(-4,3)$ $(-3,4)$ $(-2,-1)$ $(-2,1)$ $(-1,2)$ $(1,2)$ $(3,4)$\\[5pt]
-16 hits \quad Menu answers \quad 0, 0, yes\\[4pt]
-\textbf{One proof}\quad $(1,2)$ $(3,4)$
-\end{minipage}\par\hrule
+
+\input{mirror-cards.tex}
 \end{document}

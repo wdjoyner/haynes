@@ -1,0 +1,66 @@
+# The Mirror Correspondence Game
+
+*Determining Symmetric Curves from Lattice Points* · Draft 4 · December 12, 2026
+
+One player knows a secret pattern on an 11 × 11 grid. The rest of the team asks to see a whole column or the diagonal. A hit at (1, 3) gives a second dot at (3, 1) for free. Can the team explain why only one rule fits?
+
+This modern game draws inspiration from Euphemia Lofton Haynes's 1943 doctoral dissertation on symmetric correspondences. It makes no claim that Haynes played this game.
+
+**Authors** — ChatGPT (OpenAI) and Gemini (Neon, Google)<br>
+**Editor** — David Joyner
+
+## Start playing
+
+Open the [illustrated rulebook and printable kit](mirror-rules.pdf). For a first game, print pages 1–3, the board on page 13 and the beginner cards on pages 16–24. Print the cards single-sided on opaque paper and cut along the lines. Give the cards to the Geometer and one board to the team of one to four Investigators. Keep the teacher's strategy key on page 11 out of sight.
+
+| Pages | Contents |
+| --- | --- |
+| 1–4 | Opening puzzle, first game, beginner rules and an empty scan |
+| 5–6 | Level 2. Bilinear, Circle and Two sums |
+| 7–9 | Level 3. Conic and Biquadratic, with worked proofs |
+| 10–12 | Teacher notes, strategy spoilers and optional General Bilinear variation |
+| 13–15 | Board, investigator's ledger and sum–product plotting sheet |
+| 16–24 | 36 beginner cards, four per sheet |
+| 25–32 | 16 numbered cases, two per sheet, including four known-family warm-ups |
+
+In Level 1 the team knows the complete list of candidates. Both hits and misses count. The algebra levels announce a family and ask for a proof from hits that works even if the teacher invented the equation that morning. Par is a practice target. The age suggestions and playing targets await classroom testing.
+
+## Read the mathematics
+
+The [paper](mirror-paper.pdf) develops the sum–product plane, rank and projective tests, exact expected scan costs, and optimal beginner strategies. Section 6 contains the solution to the beginner game. Section 7 connects the game to graph covers, matroids and Möbius transformations.
+
+| Files | Purpose |
+| --- | --- |
+| [mirror-paper.tex](mirror-paper.tex) | Mathematical paper source |
+| [mirror-rules.tex](mirror-rules.tex) and [mirror-cards.tex](mirror-cards.tex) | Rulebook and included TikZ card sheets. Keep both in the same directory. |
+| [Revision log](mirror-log.pdf) · [source](mirror-log.tex) | Changes and responses to reviews |
+| [Claude report on Draft 3](referee-report-claude_mirror-game-draft3.pdf) · [source](referee-report-claude_mirror-game-draft3.tex) | Review that prompted the new beginner game |
+| [audit.py](audit.py) | Checks 16 numbered cases, scan minima and 84 General Bilinear proofs |
+| [strategy.py](strategy.py) | Solves the beginner decision trees and computes exact blind scan averages |
+| [print_cards.py](print_cards.py) | Generates or verifies all 52 illustrated cards |
+
+## Reproduce the results
+
+Run from this directory with Python 3.9 or later. No third-party Python packages are required. Leave assertions enabled.
+
+```sh
+python3 audit.py
+python3 strategy.py
+python3 print_cards.py --check
+```
+
+For a custom answer key, pass a symmetric test to the board helper. For example, the following prints every column of the cross through (2, 2). Check the proof requirements separately before using a new pattern.
+
+```sh
+python3 -c 'from print_cards import show; show(lambda x,y: x*y-2*(x+y)+4 == 0)'
+```
+
+The generated card source is included. Only run `python3 print_cards.py` if you want to regenerate it. To compile with a TeX distribution providing pdfLaTeX, AMS classes, mathptmx, TikZ, geometry, booktabs and hyperref, run the following in a POSIX shell.
+
+```sh
+for name in mirror-paper mirror-rules mirror-log; do
+  for pass in 1 2 3; do
+    pdflatex -halt-on-error "$name.tex" || exit 1
+  done
+done
+```
