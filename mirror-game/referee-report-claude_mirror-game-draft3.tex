@@ -1,0 +1,235 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb,booktabs,array,enumitem}
+\usepackage{xurl}
+\usepackage[hidelinks,pdftitle={Referee report: The Mirror Correspondence Game, Draft 3},pdfauthor={Claude (Anthropic)}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlist{itemsep=2pt,topsep=3pt}
+\newcommand{\rl}[1]{\textsf{\small [rules l.\,#1]}}
+\newcommand{\pl}[1]{\textsf{\small [paper l.\,#1]}}
+
+\title{Referee report on\\ \emph{The Mirror Correspondence Game}, Draft 3\\
+\large (\texttt{mirror-game/mirror-rules.tex} and \texttt{mirror-game/mirror-paper.tex})}
+\author{Claude (Anthropic), for David Joyner}
+\date{December 12, 2026}
+
+\begin{document}
+\maketitle
+
+\section{Summary and recommendation}
+
+\textbf{The mathematics is correct.} I found no error in any card, table entry, worked round, formula or theorem in either document (Section~\ref{sec:checked}).
+
+\textbf{Your concern about the explanation is justified.} A young adult could follow the first sheet of the rulebook and would be lost by the middle of the second. The cause is not the mathematics of the easy cases, which is grade-school arithmetic. It is how the rules are written and how much is offered at once:
+\begin{enumerate}
+\item The prose is compressed to the point of being a list of rulings. Each sentence states a rule and almost none gives a reason or an example.
+\item Key words are used before they are explained, and several words carry two meanings.
+\item Before the first real game a reader meets three modes, three difficulties, four awards, eight families, eight possible moves, and a rule about which evidence counts.
+\item No ordinary game is shown from setup to finish. Every worked round starts in the middle and features a twist.
+\end{enumerate}
+
+\textbf{The game needs trimming more than it needs additions.} Three of the moves on the menu are never worth taking, the award ladder has a rung that is automatic, there is no way to lose, and on the sparse cards most turns return nothing the team can use.
+
+\textbf{Recommendation.} Rulebook: major revision, meaning a rewrite of sheets 1--4 and a shorter menu, with no new mathematics. Paper: minor revision. Sections~\ref{sec:read}--\ref{sec:fix} give the details, and Section~\ref{sec:order} gives a suggested order of work.
+
+\section{What was checked}\label{sec:checked}
+
+\begin{itemize}
+\item \textbf{The repository audit.} \texttt{audit.py} runs without error and reproduces the census table.
+\item \textbf{An independent audit.} I wrote a second script that reads the sixteen cards directly out of \texttt{mirror-rules.tex} and recomputes, for each card, the full set of hits on the board, the mirror representatives, the hit count, the three menu answers, whether the seed is a hit, and whether the printed proof is valid and of the shortest possible length. All sixteen cards agree. The script also recomputes columns A, B, C and the ``Choice'' column of the paper's census for all sixteen rows. All agree.
+\item \textbf{By hand, rulebook.} The opening puzzle; the Cross round; the hyperbola and circle rounds; the triangle test (the three equations, the solution $a=-1$, $b=0$, $c=-7$, base 8, height 3); the Guided Bilinear round; the case~15 round; both General Bilinear rounds and the Geometer's key; the ``make a new challenge'' example; the case~12 check.
+\item \textbf{By hand, paper.} The opening example; the image region in \S2.3 and its converse; Theorem~3.1 and its proof; Corollary~3.2 and the determinant 24; the cross-product formula and both examples; the identity $(ax+b)(ay+b)=\Delta$; $M^2=\Delta I_2$ and the case~6 involution; Theorems~5.1 and 5.2; the closed-deck claim in \S6.1; the value $134/3$; the ten-column bound; the depth-two example for cases 5 and 6.
+\item \textbf{Compilation.} Both files compile with \texttt{pdflatex} with no errors and no overfull boxes (17 and 9 pages). Every sheet of the rulebook fits on one page, and the cards fall four to a sheet as intended.
+\end{itemize}
+Not checked: nothing here has been played by people. The playability remarks below rest on the rules and on computation, not on a playtest.
+
+\section{Readability}\label{sec:read}
+
+\subsection{What a young reader runs into}
+
+\textbf{Sheet 1 works.} ``Try a round before reading the rules'' is the best page in the kit. It asks three questions a twelve-year-old can answer and then answers them. The rest of the rulebook should be written at that level.
+
+\textbf{From sheet 2 on, the style changes.} On sheets 1--10 the median sentence has about seven words, and about 60\% of sentences have eight words or fewer. Short sentences usually help. Here they do not, because each one is a separate ruling with the reasoning removed. Examples:
+\begin{itemize}
+\item ``Record repeats at their ordinary cost with no extra penalty.'' \rl{72} Repeats of what, and why would there be a penalty?
+\item ``Test independence in the original family.'' \rl{87} Neither ``independence'' nor ``original family'' has been explained.
+\item ``Ask for a fixed sum, a fixed distance between the two numbers, or a cross where one number always equals the secret number.'' \rl{77} It is not clear who asks whom.
+\item ``A row count and a nonzero determinant work for the conics.'' \rl{81}
+\item ``Use pencils, an eraser and scrap paper to cover unused answers.'' \rl{46}
+\item ``Mirror refers to the free reflection across the diagonal.'' \rl{48} This is a definition placed after the word has been used several times, as a paragraph by itself.
+\end{itemize}
+Many of these read as the residue of earlier referee exchanges: each one closes a loophole, and a new reader does not know the loophole existed.
+
+\textbf{Words used before they are explained.} \emph{Hit} (first used in the scan rule; sheet 1 says ``dot''), $D$, \emph{lead}, \emph{charged action}, \emph{family}, \emph{public formula}, \emph{seed}, \emph{case}, \emph{confirmed}, \emph{images}, \emph{pivot}, \emph{tally}. None is hard, but there are a dozen of them on two sheets.
+
+\textbf{Words with two meanings.}
+\begin{itemize}
+\item \emph{Row} is a line on the board in ``Scan a column or row'' \rl{62} and an equation in ``gives the same row'' \rl{141}, ``two rows cannot settle three unknowns'' \rl{172} and ``two different rows'' \rl{197}. The second sense comes from the paper's matrices, which the rulebook never mentions. In the rulebook, say ``equation.''
+\item \emph{Rules} means the lines to cut along in ``Cut along the rules'' on every card sheet. In a rulebook that is a trap. Say ``Cut along the lines.''
+\item \emph{Mirror} is the diagonal line, the reflected dot, and an action. \emph{Swap}, \emph{partner}, \emph{mirror pair}, \emph{unordered pair} and \emph{mirror representative} then all name nearly the same thing. Pick ``mirror line'' for the line and ``mirror dot'' for the reflection, and use them throughout.
+\item \emph{Guided only} and \emph{Warm-up only} on the cards read as ``this card is only for Guided play.'' The intended meaning is ``this seed is used only in Guided play.'' Print ``Guided seed $(2,2)$.''
+\item $d$ is the step size in the rulebook and the number of unknowns in the paper, next to $D$ for turns.
+\end{itemize}
+
+\textbf{The formulas are in shorthand from the start.} A teenager can read $xy+b(x+y)+c=0$. The same reader will stall at $p+bs+c=0$, because it requires holding three substitutions in mind. Give each family first in words, then in $x$ and $y$, and only then, for those who want it, in $s,p,q$.
+
+\textbf{The first worked round is the hardest to accept.} In ``A tempting wrong answer'' Ben knows the answer after turn 1 and must still spend a turn. The page then asks why and answers that it is a ``scoring convention.'' A young player will hear ``because we said so.'' See Section~\ref{sec:hitsonly}.
+
+\subsection{A sample at the level I would aim for}\label{sec:sample}
+
+The following could replace most of the Turn sheet for a first game. It uses only words explained on the spot.
+
+\begin{quote}
+\textbf{The game in one minute.} The board is a grid of points $(x,y)$, with $x$ and $y$ from $-5$ to $5$. One player, the Geometer, holds a secret equation. A point that makes the equation true is called a \emph{hit}. Everyone else is on one team, the Investigators. Your job is to find the equation and to prove it using hits you have seen.
+
+Every secret is \emph{symmetric}: if $(1,3)$ is a hit, so is $(3,1)$. So each hit gives you its mirror dot across the diagonal line for free.
+
+Before play, the Geometer tells you what kind of equation it is, for example ``the two numbers add to a secret total.'' On your turn, do one of three things.
+\begin{itemize}
+\item \textbf{Scan a column.} Say a number from $-5$ to $5$. The Geometer tells you every hit in that column. There may be none.
+\item \textbf{Scan the mirror line.} The Geometer tells you every hit of the form $(n,n)$.
+\item \textbf{Make your claim.} Say the equation and point to the hits that prove it. If you are right, you win. If not, the Geometer shows you one point you got wrong, and play goes on.
+\end{itemize}
+Each scan and each wrong claim costs one turn. Win in as few turns as you can.
+
+\textbf{What is a proof?} Your hits must leave room for only one equation of the kind announced. If the equation has one secret number, one hit is enough. If it has two, you need two hits that give two different equations.
+\end{quote}
+
+Follow this with one complete first game, written as a short dialogue. For instance, Standard play of case~1: the team scans column $-3$ and gets nothing; scans column $0$ and gets $(0,4)$; claims ``the total is 4'' with proof dot $(0,4)$; wins in two turns. That shows an empty scan, a hit, a claim and a proof before any twist appears.
+
+\subsection{Suggested structure}
+
+\begin{enumerate}
+\item Try a round (keep as is).
+\item The game in one minute, then one complete first game.
+\item Level 1: Sum, Step, Cross. Arithmetic only.
+\item Level 2: Bilinear, Circle, Two sums. Two equations in two unknowns.
+\item Level 3: Conic, Biquadratic, General Bilinear. Three equations, or a line through two plotted points.
+\item For the Geometer or teacher: awards, comparing rounds, making new cards, the printable kit.
+\end{enumerate}
+State the intended school level of each tier on the page. My guesses are roughly ages 11 and up, 14 and up, and 16 and up; a playtest should set them. At present the only signal is the mode names, and ``Mirror Detective: first games'' sits beside ``a nonzero determinant.''
+
+\subsection{The paper}
+
+The paper is written for a reader who knows linear algebra, and at that level it is clear and correct. Three remarks.
+\begin{itemize}
+\item \textbf{It covers too many topics for nine pages.} The rank test, the $(s,p)$ plane and the scan-cost census are the paper. The vector matroid paragraph (\S3.2), the M\"obius involution (\S4.1) and the set-cover restatement (\S5.1) each introduce vocabulary that no later result uses. If the reader is a teacher, move these to a short ``Further directions'' section or cut them.
+\item \textbf{Theorems 5.1 and 5.2 are observations.} Each says that the fewest scans needed to reveal a proof is the size of the smallest set of scans that covers one. The proofs are two sentences because the statements are close to definitions. Calling them Propositions or Remarks would be more accurate and would let Theorems 3.1 and 4.1 stand out.
+\item \textbf{The same compressed style appears.} For example, the proof of Theorem~3.1 would be easier to follow with one sentence on why a miss is ``nonzero at zero'' (see item P1 below).
+\end{itemize}
+
+\section{Simplicity: what to cut}\label{sec:simple}
+
+\begin{enumerate}
+\item \textbf{Probe a point} \rl{66}. A column scan through the same point costs the same turn and reports that point together with ten others. A probe is never the better move. Cut it.
+\item \textbf{Row scans} \rl{62}. The rulebook itself says a row gives the same information as its matching column. Cut rows; ``column'' is then the only word needed.
+\item \textbf{Two of the three property questions} \rl{68}. ``How many hits lie on the mirror?'' is beaten by scanning the mirror, which gives the count and the dots for the same turn; the rulebook says as much in the box on sheet 8. ``How many lie on the horizontal axis?'' is beaten the same way by scanning column 0. Keep only the origin question, which nothing else replaces.
+\item \textbf{Silver versus Gold.} Extra dots may be discarded without penalty, and in every linear family a shortest proof has exactly as many hits as there are unknowns (Theorem~3.1 of the paper). So any team with a valid proof gets Gold by naming the right subset. The distinction matters only in Cross. Merge the two.
+\item \textbf{Modes and difficulties.} Three modes times three difficulties is nine ways to start. If the tiers in Section~\ref{sec:read} are adopted, the tier replaces the mode, and the only remaining choice is ``with a seed'' or ``blank board.''
+\item \textbf{Which start is the default?} Standard is labeled ``(default)'' \rl{56}, and the line before says all worked rounds use Guided. For first plays make Guided the default; it also reduces the dead turns described below.
+\item \textbf{General Bilinear.} It is a good idea and a good sheet. It is also a second proof standard (equations up to scale) laid over six cards that already have a first one. Put it after everything else, marked as a variation.
+\end{enumerate}
+After these cuts a turn is one of four things: scan a column, scan the mirror line, ask the origin question, or make a claim.
+
+\section{Playability}\label{sec:play}
+
+\subsection{There is no way to lose}
+The rulebook says there is no clock, and a team that scans every column always wins. The only measure is $D$, which may be compared only with another team on the same card. A single group playing once has nothing to play against. Give each card a turn budget, or a par, that the Geometer announces. The table in Section~\ref{sec:dead} gives the best possible score and a blind-play average for each card as a starting point for setting it.
+
+\subsection{Dead turns on the sparse cards}\label{sec:dead}
+On several cards most columns are empty, and under the present rules an empty column gives the team nothing it may use in a proof. Because the unknowns may be any real numbers, the family also gives no way to reason about where the next hit is. The table shows, for each card, the best possible number of scans (from the paper's census) and the average for a team that picks its scans in random order without repeats (my simulation, 4,000 trials per entry, mirror scan included).
+
+\begin{center}\small
+\begin{tabular}{rlrrrrrr}\toprule
+&&&Non-empty&\multicolumn{2}{c}{Blank board}&\multicolumn{2}{c}{With seed}\\
+Case&Family&Hits&columns&Best&Blind&Best&Blind\\\midrule
+1&Sum&7&7&1&1.5&0&0\\
+2&Sum&11&11&1&1.0&0&0\\
+3&Step&16&11&1&1.1&0&0\\
+4&Cross&21&11&1&1.8&1&1.1\\
+5&Bilinear&6&6&1&3.1&1&1.9\\
+6&Bilinear&4&4&2&6.0&1&4.3\\
+7&Circle&12&7&1&2.1&1&1.9\\
+8&Circle&8&4&1&2.6&1&2.6\\
+9&Conic&12&6&2&3.7&1&2.5\\
+10&Conic&6&4&2&5.0&1&4.1\\
+11&Two sums&16&11&1&1.6&1&1.4\\
+12&Biquadratic&12&7&2&4.2&1&2.6\\
+13&Bilinear&4&4&2&6.1&1&4.3\\
+14&Circle&8&4&1&2.6&1&2.6\\
+15&Conic&6&6&2&5.0&2&4.1\\
+16&Biquadratic&16&8&2&3.7&1&2.7\\
+\bottomrule\end{tabular}
+\end{center}
+
+On cases 6, 8, 10, 13 and 14, seven of the eleven columns are empty. On cases 6 and 13, even after the free seed, a team needs about four scans on average, and most of them return nothing new. The worked round for case~6 shows one empty column followed by a hit; in practice two or three empty columns in a row will be common. Options, from least to most change:
+\begin{itemize}
+\item Mark the four-hit and six-hit cards (5, 6, 10, 13, 15) as ``hard to find'' and keep them out of first games.
+\item Have the Geometer announce the number of hits on the board at the start. It is already printed on each card.
+\item For classroom play, offer a variant in which all secret numbers are whole numbers in a stated range. Then misses carry information, players can reason by elimination, and choosing a column becomes a matter of skill. This departs from the paper's proof standard, so it should be labeled as a separate variant.
+\end{itemize}
+
+\subsection{The beginner game is too short}
+In Guided play cases 1--3 are solved in zero turns, as the rulebook says. Mirror Detective uses cases 1--4, so three of its four cards involve no play at all. From a blank board the same cards take one or two scans. A simple change gives beginners a real puzzle: in Level~1, do not announce the family. The team must work out whether the rule is a sum, a step or a cross, and which number. For example, if the secret total is 4 and the team scans column 1, it sees $(1,3)$ alone. A step of 2 would have shown two hits in that column and a cross at 1 would have shown eleven, so the rule is either ``total 4'' or ``cross at 3,'' and a mirror scan decides it. That is two turns of deduction a twelve-year-old can do. It uses misses and complete scans as evidence, which leads to the next point.
+
+\subsection{The hits-only rule}\label{sec:hitsonly}
+The rule that only hits count in a proof is the hardest one to explain to a young player, and the paper shows it is needed in fewer places than the rulebook suggests. By Theorem~3.1, in the six linear families a finite set of misses can never settle the coefficients, so there the rule forbids nothing a team could have used. The same argument covers Two sums and General Bilinear. Misses can complete a proof in only one family, Cross, which is the family beginners meet and the one where the worked round shows Ben paying a turn for an answer he already knows. I recommend allowing any airtight argument in Level~1, misses included, and keeping ``proof by hits'' as the standard in Levels~2 and~3, where the sentence ``misses can never finish the job here'' is a theorem the teacher can state.
+
+\subsection{The Geometer's workload}
+\begin{itemize}
+\item To answer a scan the Geometer must search the list of representatives for a number in either position \rl{191}. One slip silently ruins the game. Print a small board with the hits on each card (the \verb|\board| macro already exists), or a line listing the hits in each column.
+\item The Geometer must judge any proof the team offers, and the card gives only one. Print the test for the family on the card as well, for example ``any two hits with different sums.''
+\item ``Check all pairs with $-5\le x\le y\le5$ by substitution'' \rl{193} is 66 substitutions by hand. Point the Geometer to \texttt{audit.py}, or give a shorter recipe.
+\item The proof dots and seeds on the cards are often written in the other order from the representatives (for example case~6 lists $(-2,0)$ and proves with $(0,-2)$; cases 7, 8, 9, 10, 13, 14, 15 are similar). Print them in the same order.
+\end{itemize}
+
+\section{Corrections and inconsistencies}\label{sec:fix}
+
+None of these is a mathematical error.
+
+\textbf{Rulebook}
+\begin{enumerate}[label=R\arabic*.]
+\item \textbf{Ledger sheet} \rl{232}. ``Each small step is one unit. Darken the faint dot\ldots\ The dashed curve shows $4p=s^2$'' describes a chart that is not on this sheet; it is on the next one. Move the text to the chart sheet.
+\item \textbf{``Across the green line''} (sheet 1) and ``the green mirror'' (board sheet). The board is meant to be photocopied, and most copies will be black and white. Say ``the diagonal line.''
+\item \textbf{Small boards.} The axis labels $-5$ to $-1$ run together at this scale. Label every second tick or enlarge slightly.
+\item \textbf{``The drawings show hits only''} \rl{114}. The text has just told Alice to mark a cross at $(3,3)$. Show the cross; it is the point of the round.
+\item \textbf{``Explaining why one dot leaves many lines earns Distinction at $D=2$''} \rl{184}. Reads as if the explanation fixes $D$. Split into two sentences.
+\item \textbf{$D$} is never defined in words. ``Discovery turns'' appears only on the board sheet.
+\item \textbf{The macro \texttt{\textbackslash edition}} is defined and not used.
+\end{enumerate}
+
+\textbf{Paper}
+\begin{enumerate}[label=P\arabic*.]
+\item \textbf{Proof of Theorem 3.1} \pl{128}. ``Fix one solution $\theta_0$'' should say that $\theta_0$ fits the misses as well as the hits; that is what makes each miss ``nonzero at zero.''
+\item \textbf{Theorem 5.2} \pl{231}. The display ends with a comma and the next sentence starts with a capital.
+\item \textbf{\S2.3} \pl{98}. ``The printed ledger marks the 66 integral-pair images.'' They are on the separate sum--product sheet, not the ledger (compare R1).
+\item \textbf{\S6.1} \pl{276}. The one-question shortcut is stated for ``the original twelve cards,'' a phrase that refers to an earlier draft. With all sixteen cards the statement changes: one menu question still names the card in Sum and Biquadratic, and two are needed in Bilinear, Circle and Conic. Either state that or say ``cases 1--12.''
+\item \textbf{\S7} \pl{291}. The set $\{-4,-2,1,2,4,-1\}$ should be in order.
+\item \textbf{Numbering.} Theorem numbers and subsection numbers collide: there is a Theorem~3.1 and a \S3.1, a Corollary~3.2 and a \S3.2, and likewise 4.1, 5.1 and 5.2. A shared counter or unnumbered subsections would remove the ambiguity.
+\item \textbf{Sign convention.} The family table writes Sum as $c-s=0$; the census and the cards write $s-4$.
+\item \textbf{Glossary.} ``Certificate'' is defined and never used in the text. The entries are one sentence each; your style sheet asks for two or three sentences with a short example.
+\item \textbf{Abstract.} Your style sheet asks the first sentence to name the AI models and your role, and the second to point to the Acknowledgments. The abstract says only ``AI-aided.''
+\item \textbf{Acknowledgments} \pl{329}. ``Earlier drafts used the latter title'' refers to earlier drafts of the paper, which your style sheet asks papers to avoid.
+\end{enumerate}
+
+\textbf{Revision log}
+\begin{enumerate}[label=L\arabic*.]
+\item \texttt{mirror-log.tex} is still headed \emph{The Miner Mirror Game}, and its Draft~3 entry says the title ``is retained.'' Both documents are now titled \emph{The Mirror Correspondence Game}. Update the log and record the change of title there.
+\end{enumerate}
+
+\section{Suggested order of work}\label{sec:order}
+
+\begin{enumerate}
+\item Cut the menu to four actions and merge Silver with Gold (Section~\ref{sec:simple}, items 1--4).
+\item Rewrite sheets 1--4 along the lines of Section~\ref{sec:sample}, with one complete first game and the families in three tiers.
+\item Decide the evidence rule for Level~1 (Section~\ref{sec:hitsonly}) and whether Level~1 hides the family.
+\item Add a turn budget to each card and a mini-board for the Geometer.
+\item Apply the corrections in Section~\ref{sec:fix}.
+\item Playtest with two or three teenagers who have not seen the game, with no adult explaining. Record where they first stop and ask a question. That is the test of the rewrite.
+\end{enumerate}
+
+\end{document}
