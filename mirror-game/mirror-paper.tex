@@ -1,0 +1,261 @@
+\documentclass[12pt,letterpaper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx,amsmath,amssymb,amsthm,booktabs,tikz}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\definecolor{sea}{HTML}{016663}
+\definecolor{ink}{HTML}{153556}
+\newcommand{\credits}{ChatGPT (OpenAI) and Gemini (Neon, Google)}
+\newcommand{\edition}{Draft 1 \enspace / \enspace December 12, 2026}
+\newcommand{\board}[2]{\begin{tikzpicture}[scale=#1]
+\draw[gray!45,thin] (-5,-5) grid (5,5);
+\draw[ink] (-5,0)--(5,0) (0,-5)--(0,5);
+\draw[sea,very thick] (-5,-5)--(5,5);
+\foreach \i in {-5,...,5}{
+\node[below,font=\small] at (\i,-5.1){$\i$};
+\node[left,font=\small] at (-5.1,\i){$\i$};}
+\node at (5.5,0){$x$};\node at (0,5.5){$y$};
+#2\end{tikzpicture}}
+\newcommand{\hits}[1]{\foreach \x/\y in {#1}{\fill[ink] (\x,\y) circle (3pt);}}
+\newcommand{\scan}[1]{\draw[sea,dashed,thick] (#1,-5)--(#1,5);}
+\newcommand{\pairboards}[4]{\begin{center}\begin{tabular}{cc}
+\board{.56}{#1}&\board{.56}{#3}\\
+\small #2&\small #4
+\end{tabular}\end{center}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\rank}{rank}
+\title[The Miner Mirror Game]{The Miner Mirror Game\\Determining symmetric curves from lattice points}
+\author{ChatGPT (OpenAI)}
+\author{Gemini (Neon, Google)}
+\date{\edition}
+\begin{document}
+\begin{abstract}
+This AI-aided paper develops a classroom game inspired by Euphemia Lofton Haynes.
+A player sees two dots on a board. When do they give just one equation?
+We give a rank test for six families, handle two families with unordered roots separately, and relate the cost of finding a proof to vertex covers. A twelve-case audit separates the size of a proof from the effort of finding it.
+\end{abstract}
+\maketitle
+\begin{center}\textit{Edited by David Joyner}\end{center}
+\tableofcontents
+\section{Introduction}
+Put a dot at $(2,4)$ and another at $(4,2)$. A student proposes
+$xy=8$. Another proposes $x+y=6$. Both rules work. Even if the teacher
+specifies the family $xy+b(x+y)+c=0$, both dots together give only
+\[
+ 6b+c=-8.
+\]
+Which point should the class look for next?
+
+In the Miner Mirror Game a Geometer answers questions about a hidden equation.
+Investigators can ask for every dot in a column. The vertical line $x=0$,
+for instance, meets $xy-x-y-2=0$ at $(0,-2)$. This gives $-2b+c=0$.
+Subtracting gives $8b=-8$, hence $b=-1$ and $c=-2$.
+Two dots were duplicates, while a third settled the problem.
+
+\subsection{Literature review}
+The title of Haynes's dissertation \cite{Ha43} asks which independent conditions characterize special symmetric correspondences. We borrow that question for finite observations of real plane curves. The board, scores and tests below are modern constructions. We make no claim that Haynes played this game or proved these game-specific results.
+
+Goldman and Kearns \cite{GK95} study how a teacher can choose labeled examples to identify a concept. Here the investigators usually choose the requests, and one answer may reveal several examples. Moreover, two equations can agree everywhere on a finite board. Our proof standard therefore asks for uniqueness of coefficients within a declared model. The rank calculation below is elementary linear algebra. The game supplies a reason to care which rows of a matrix we collect.
+
+\subsection{Notation and conventions}
+Write $I=\{-5,-4,\ldots,5\}$ and $B=I^2$. All coefficients are real unless stated otherwise. Secret cards are examples, never an exhaustive candidate list.
+\begin{center}
+\begin{tabular}{ll}\toprule
+Symbol&Meaning\\\midrule
+$F$&Polynomial in the specified normalized form\\
+$Z_B(F)$&Board points where $F=0$\\
+$s,p,q$&$x+y$, $xy$, $x^2+y^2$, respectively\\
+$d$&Number of unknown coefficients in the chosen model\\
+$H$&Observed hits, including free reflections\\
+$A_H$&Matrix with one coefficient row per hit\\
+$D$&Number of discovery turns, including failed claims\\
+\bottomrule\end{tabular}
+\end{center}
+\subsection{Results and scope}
+Theorem~\ref{th:rank} gives the exact length of a shortest proof by hits in linear coefficient models. Corollary~\ref{co:three} explains when three dots determine a symmetric conic. Theorem~\ref{th:scan} counts scans for a known target. None predicts how long children will take to discover the right moves.
+
+\section{Background}
+\subsection{Symmetry and the board}
+A correspondence here is a relation between two copies of the same coordinate set. A column can have several partners. For example, $x^2+y^2=25$ pairs $3$ with both $4$ and $-4$.
+Swapping the coordinates preserves all our equations. Its orbits are the eleven singleton diagonal points and $(121-11)/2=55$ pairs. A coincidence point has $x=y$.
+For the circle above, $2x^2=25$ has real solutions but no integral ones.
+
+\subsection{From two dots to one}
+Both $s$ and $p$ survive a swap. Conversely, $x$ and $y$ are the roots, counted with multiplicity, of
+\[
+ t^2-st+p=0.
+\]
+Thus $(s,p)$ identifies an unordered pair exactly. For example, $(6,8)$ recovers $2,4$. A board pair exists precisely when $s,p$ are integers, $s^2-4p=m^2$ for a nonnegative integer $m$, and both $(s\pm m)/2$ belong to $I$. The diagonal becomes $4p=s^2$.
+\begin{center}
+\begin{tikzpicture}[scale=.53]
+\draw[->] (-6,0)--(7.4,0) node[right]{$s$};
+\draw[->] (0,-4)--(0,10.6) node[above]{$p$};
+\draw[sea,thick,domain=-6:6.3,samples=60] plot (\x,{\x*\x/4});
+\node[sea,left] at (-5.2,5.8){$4p=s^2$};
+\draw[ink,very thick] (-5,-3)--(7,9) node[right]{$p=s+2$};
+\fill (-2,0) circle (4pt) node[below left,xshift=-5pt]{$(-2,0)$};
+\fill (6,8) circle (4pt) node[right]{$(6,8)$};
+\end{tikzpicture}
+
+\small The two observations in the introduction determine a line. Each marked point represents a whole mirror pair.
+\end{center}
+\subsection{Rows and rank}
+The rank of a matrix is the dimension of the space spanned by its rows. In the opening problem the rows $(6,1)$ and $(-2,1)$ have determinant $8$. A duplicate $(6,1)$ adds no dimension. In general a new row is dependent when it is a linear combination of earlier rows. Consistency ensures that the same combination works on their right sides.
+
+\section{What a collection of hits proves}
+\label{sec:test}
+Use a fixed leading term and write
+\[
+ F_\theta(z)=g(z)+\sum_{j=1}^d\theta_j f_j(z),\qquad z=(x,y).
+\]
+A hit contributes the row $(f_1(z),\ldots,f_d(z))$ with right side $-g(z)$. The table gives all six unrestricted linear models. For the step family we fit $u$ first and then recover the nonnegative step $\sqrt u$. For circles we fit $v,w$ first.
+\begin{center}\small
+\begin{tabular}{llll}\toprule
+Family&Equation&Unknowns&Row\\\midrule
+Sum&$s=c$&$c$&$(1)$\\
+Step&$(x-y)^2=u$&$u$&$(1)$\\
+Bilinear&$p+bs+c=0$&$b,c$&$(s,1)$\\
+Circle&$q+vs+w=0$&$v,w$&$(s,1)$\\
+Conic&$q+ap+bs+c=0$&$a,b,c$&$(p,s,1)$\\
+Biquadratic&$p^2+aq+c=0$&$a,c$&$(q,1)$\\
+\bottomrule\end{tabular}
+\end{center}
+Completing squares gives center $(h,h)$ with $h=-v/2$ and squared radius $2h^2-w$. A hit guarantees a nonnegative squared radius.
+
+\begin{theorem}\label{th:rank}
+For consistent hits in a model with $\theta\in\mathbb R^d$, the coefficients are unique exactly when $\rank A_H=d$. In that case a shortest proof using hits has length $d$. Adding finitely many consistent misses cannot restore uniqueness to a deficient matrix.
+\end{theorem}
+\begin{proof}
+Fix one solution $\theta_0$. The solutions are $\theta_0+\ker A_H$. The kernel vanishes exactly at full column rank. A row basis then supplies $d$ hits and fewer rows cannot span. Otherwise choose a nonzero kernel vector $v$. Along $\theta_0+tv$ each known miss excludes at most one real $t$, since its value is affine in $t$ and nonzero at zero. Infinitely many choices remain.
+\end{proof}
+A scan gives hits and misses. The theorem concerns these observations only. A promise that coefficients come from a short list would invalidate the last argument. For instance, if $c$ is either zero or four, missing $(0,0)$ settles $s=c$.
+
+\begin{corollary}\label{co:three}
+Three hits determine the conic in the table exactly when their images in the $(s,p)$ plane are noncollinear.
+\end{corollary}
+\begin{proof}
+The determinant of the three rows $(p,s,1)$ is, up to sign, twice the area of their triangle. Apply Theorem~\ref{th:rank}.
+\end{proof}
+Since $q=s^2-2p$, the transformed equation is
+\[
+ s^2+(a-2)p+bs+c=0.
+\]
+For $a=2$ this constrains only $s$. It can give two vertical lines in the transformed plane. Calling every transformed conic a parabola would miss this case.
+
+\subsection{A worked conic}
+For $q-p=7$ use $(3,2),(3,1),(-3,-1)$ in that order. They give
+\[
+ \begin{pmatrix}6&5&1\\3&4&1\\3&-4&1\end{pmatrix}
+ \begin{pmatrix}a\\b\\c\end{pmatrix}
+ =\begin{pmatrix}-13\\-10\\-10\end{pmatrix}.
+\]
+The determinant is $24$. The last two rows force $8b=0$, then the first two give $3a=-3$ and $c=-7$. If $b=0$ were given in advance, the last two rows would convey the same equation. The rules reserve structural answers for discovery so that every proof uses the same standard.
+
+\subsection{Two root problems}
+For the cross $(x-h)(y-h)=0$ a hit gives $h\in\{x,y\}$. Intersect these sets. A diagonal hit suffices alone. Otherwise a singleton intersection needs just two distinct pairs, since each contains the true $h$. For example, $(1,3)$ and $(4,1)$ establish $h=1$. A diagonal miss at $(3,3)$ would also disambiguate the first hit if negative evidence were allowed. Theorem~\ref{th:rank} does not apply to this parametrization.
+
+For $(s-c_1)(s-c_2)=0$ require $c_1<c_2$. One sum leaves infinitely many choices of a second. Two distinct sums give the ordered roots. Equivalently fit the monic quadratic $s^2+vs+w=0$ by two rows $(s,1)$. The hits $(1,1)$ and $(-2,-2)$ give roots $2,-4$, hence $s^2+2s-8=0$.
+
+
+\section{How many scans does a proof cost?}
+\label{sec:cost}
+Draw a graph on the eleven coordinate values. Each hit orbit is one edge $\{x,y\}$, with a loop if $x=y$. Scanning column $x$ reveals every edge at $x$ because reflections are free. A vertex cover meets every edge and must include the vertex of each loop.
+\begin{theorem}\label{th:scan}
+Fix the target and a set of already revealed hits. Among all determining sets of hit orbits, delete the already revealed orbits from each set and take the smallest vertex cover size of the resulting graphs. This minimum equals the fewest additional column scans that could reveal a proof, assuming the planner knows the target and can use only columns.
+\end{theorem}
+\begin{proof}
+A successful sequence of columns meets every previously unseen edge of some proof. Its distinct columns form a cover of those edges. Conversely, scanning every vertex of such a cover supplies all missing edges of that proof. Both bounds hold with zero scans when the public hits already suffice.
+\end{proof}
+
+For the shifted hyperbola the edges are disjoint. For the centered circle two useful edges share a vertex.
+\begin{center}
+\begin{tikzpicture}[every node/.style={circle,draw=ink,minimum size=8mm}]
+\node[fill=teal!15](a) at (0,0){$-2$};\node(b) at (1.6,0){$0$};
+\node[fill=teal!15](c) at (2.9,0){$2$};\node(d) at (4.5,0){$4$};
+\node(e) at (7,0){$-3$};\node[fill=teal!15](f) at (8.6,0){$-4$};\node(g) at (10.2,0){$3$};
+\draw[thick] (a)--(b) (c)--(d) (e)--(f)--(g);
+\end{tikzpicture}
+
+\small Shaded columns suffice. On the right the sums are $-7$ and $-1$.
+\end{center}
+The left graph needs two scans from scratch. On the right one scan supplies two independent rows. This distinction survives even when every proof has the same length.
+
+\subsection{A reproducible census}
+The following table starts with an empty board, omits the free opening hit and excludes diagonal scans. It measures an informed planner's lower bound for this restricted experiment. It is not a recommended score for a player who cannot see the target.
+\begin{center}\small
+\begin{tabular}{clrrrrl}\toprule
+Case&$F$&Hits&Orbits&Diagonal&Scans&One choice\\\midrule
+1&$s-4$&7&4&1&1&$-1$\\
+2&$s$&11&6&1&1&$-5$\\
+3&$(x-y)^2-9$&16&8&0&1&$-5$\\
+4&$(x-1)(y-1)$&21&11&1&1&$1$\\
+5&$p-4$&6&4&2&2&$-4,-2$\\
+6&$p-s-2$&4&2&0&2&$-2,2$\\
+7&$q-25$&12&6&0&1&$-4$\\
+8&$q-2s-8$&8&4&0&1&$-2$\\
+9&$q-p-7$&12&6&0&2&$-3,-2$\\
+10&$q+p-3s$&6&4&2&2&$-1,0$\\
+11&$(s-2)(s+4)$&16&9&2&1&$-3$\\
+12&$p^2-5q+45$&12&6&0&2&$-5,-3$\\
+\bottomrule\end{tabular}
+\end{center}
+The accompanying Python program \emph{audit.py} evaluates every equation on $B$, checks reflection, verifies the proposed proof points and enumerates subsets of columns in increasing size. At most $2^{11}$ subsets per case are needed. It tests distinct sums, distinct values of $q$, the cross intersection, or a nonzero triangle area as appropriate. For case 12 the factorization
+\[
+ (x^2-5)(y^2-5)=-20
+\]
+rules out even real diagonal points. The twelve hits yield only two values of $q$, namely $9$ and $29$. All eight sign changes and swaps of $(2,5)$ together contribute just one row.
+
+\section{From a classroom deck to a mathematical game}
+\subsection{A shortcut that spoils a mystery}
+Four families appear once in the sample deck. The other four appear twice. For each pair, exactly one board is invariant under simultaneous negation. Thus a player who knows the closed deck can name the card in at most one question after hearing the family. This proves nothing about the unknown coefficients in a larger model. We therefore ask for a proof that would work even if the Geometer had invented the case this morning.
+
+\subsection{Why random discovery can be slow}
+Before a free seed, the two useful orbits of case 6 occupy two random positions among 66 under uniform sampling without replacement. The probability of collecting both in two draws is $1/\binom{66}{2}=1/2145$. There are 64 failures spread among three gaps, before, between and after the successes. Every triple of nonnegative gap sizes summing to 64 corresponds to exactly one pair of positions. By symmetry the expected time to the second hit is
+\[
+ 2+2(64/3)=134/3.
+\]
+This is a benchmark for blind play. Choosing columns strategically changes the experiment.
+
+\subsection{A finite guarantee}
+A legal target must have a determining set on the board. Reveal one hit for free and allow all eleven columns. Even with no strategic insight the team can exhibit a proof after at most eleven column requests if it never repeats one and uses no other moves. A generator should reject targets that fail the proof test. For example, $q=0$ has one board point and leaves the center of an unknown symmetric circle undetermined.
+
+\section{Summary and questions for playtesting}
+A proof by hits in a linear model has length equal to the number of unknowns whenever it exists. A scan can deliver several rows, and symmetry can turn several dots into one row. Counting turns and counting rows answer different questions.
+
+How much does a free starting point reduce discovery time? Compare groups given the same hidden equation and different seeds. Record turns, repeats and the first proposed proof. Can an adaptive strategy minimize the worst-case number of columns for a specified finite practice set? The informed bound in Section~\ref{sec:cost} gives a baseline. No classroom timing or learning outcome is asserted here.
+
+\section{Glossary}
+\noindent\textbf{Certificate.} A collection of observed hits together with a demonstration that only one allowed parameter choice fits them.
+
+\noindent\textbf{Coincidence.} A solution with equal coordinates.
+
+\noindent\textbf{Determining set.} Hits that uniquely specify the parameters within the announced model.
+
+\noindent\textbf{Discovery turn.} A charged request or unsuccessful declaration in the game.
+
+\noindent\textbf{Kernel.} Vectors sent to zero by a linear transformation.
+
+\noindent\textbf{Mirror orbit.} A point and its swap, counted once if equal.
+
+\noindent\textbf{Normalization.} A fixed coefficient convention removing arbitrary rescaling of a polynomial.
+
+\noindent\textbf{Rank.} The maximum number of linearly independent rows.
+
+\noindent\textbf{Scan.} A request for all hits on a specified board line.
+
+\noindent\textbf{Vertex cover.} Vertices meeting every edge of a graph.
+
+\clearpage\section*{Acknowledgments}
+\addcontentsline{toc}{section}{Acknowledgments}
+David Joyner edited the project and supplied the teaching document and referee report. Gemini (Neon) contributed the critique and proposed separating discovery from determination and using line scans. ChatGPT developed the proofs, examples, revised rules and computational audit and drafted the text. The author credits identify AI contributions. The historical connection rests on the dissertation topic.
+\subsection*{Source and verification note}
+The historical reference was checked against the dissertation catalog record. The comparison with teaching dimension uses the published abstract. Neither source is relied upon for a proof. The examples and proof tests can be checked using the equations in this paper alone. The companion \emph{Miner Mirror Game} rulebook, Draft 1, supplies the playable cases.
+\begin{thebibliography}{GK95}
+\bibitem[GK95]{GK95} S. A. Goldman and M. J. Kearns, On the complexity of teaching, \emph{J. Comput. System Sci.} \textbf{50} (1995), 20--31. \href{https://doi.org/10.1006/jcss.1995.1003}{doi:10.1006/jcss.1995.1003}.
+\bibitem[Ha43]{Ha43} E. L. Haynes, \emph{Determination of Sets of Independent Conditions Characterizing Certain Special Cases of Symmetric Correspondences}, Ph.D. dissertation, The Catholic University of America, 1943. \href{https://www.proquest.com/docview/301885049/}{ProQuest record}.
+\end{thebibliography}
+\end{document}
+
