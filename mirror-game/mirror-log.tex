@@ -1,7 +1,27 @@
 \documentclass[12pt,letterpaper]{article}
 \usepackage{mathptmx}
+\usepackage{microtype}
 \usepackage[margin=1in]{geometry}
 \begin{document}
+\setlength{\emergencystretch}{1em}\lefthyphenmin=3\righthyphenmin=3
+\section*{The Mirror Correspondence Game \hfill Paper Draft 5}
+December 12, 2026. ChatGPT (OpenAI) and Gemini (Neon, Google). Edited by David Joyner. The rulebook remains at Draft 4.
+
+\subsection*{Scope and provenance}
+This revision applies David Joyner's November 11, 2026 style guide (Draft 2) to the current manuscript. It is not a republication of an older article. The title, author order, editor role, theorem labels and result numbering are unchanged. The README distinguishes the two draft numbers.
+
+\subsection*{Mathematics and verification}
+The rank, projective, scan and decision results were already in Draft 4. ChatGPT added a direct lower bound for the optimal mean in Theorem 6.1. The proof counts cards settled immediately and the extra scans forced on the empty branch. The optimal mean no longer depends on the exhaustive search. The detailed first-move table and census remain exact computational results.
+
+ChatGPT reran the audit, decision search and card consistency checks from commit 92b5164. It checked the one-scan counts separately and expanded the proof for negative observations. No new classroom data or claims of priority are involved.
+
+\subsection*{Presentation and sources}
+ChatGPT added section introductions, examples, symbol definitions, numbered key displays, linked references, the editor's contact, explicit AI disclosures and a reproducibility note. It removed a duplicate contents entry. The paper keeps the existing AMS article class and uses the Times fallback when newtx is unavailable. The glossary precedes the acknowledgments.
+
+The ProQuest index confirms the dissertation title and year. The publisher index supplied the Goldman--Kearns abstract and publication details. The complete dissertation and article were not consulted. The UDC account of the Miner department was checked directly. No result depends on an unseen theorem. The original AI contributions and referee roles are recorded below. AI review is not independent certification.
+
+The BSD 2-Clause license remains in place. The guide's MIT and CC BY 4.0 preferences require a separate licensing decision.
+\newpage
 \section*{The Mirror Correspondence Game \hfill Draft 4}
 December 12, 2026. ChatGPT (OpenAI) and Gemini (Neon, Google). Edited by David Joyner.
 \subsection*{Response to the Claude referee report on Draft 3}
