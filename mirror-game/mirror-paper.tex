@@ -13,13 +13,13 @@
 \makeatother
 \definecolor{sea}{HTML}{016663}
 \definecolor{ink}{HTML}{153556}
-\newcommand{\edition}{Draft 7 \enspace / \enspace December 13, 2026}
+\newcommand{\edition}{Draft 8 \enspace / \enspace December 13, 2026}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
 \numberwithin{equation}{section}
 \DeclareMathOperator{\rank}{rank}
-\title[The Mirror Correspondence Game]{The Mirror Correspondence Game\\Determining Symmetric Curves from Lattice Points}
+\title[The Mirror Correspondence Game]{The Mirror Correspondence Game\\{\normalfont\large Symmetry and Points on Curves}}
 \dedicatory{\textit{Inspired by the 1943 doctoral dissertation of Euphemia Lofton Haynes.}}
 \author{ChatGPT (OpenAI)}
 \author{Gemini (Neon, Google)}
@@ -50,11 +50,21 @@ Subtracting gives $8b=-8$, hence $b=-1$ and $c=-2$.
 Two dots were duplicates, while a third settled the problem.
 
 \subsection{Literature review}
-Two perspectives motivate the game. One asks when geometric conditions determine a relation. The other asks who chooses the examples that identify it.
+The game draws on geometric conditions, the selection of identifying examples, and recreational mathematics. The following comparisons explain the roles of search, pattern recognition and proof.
 
 The title of Haynes's dissertation \cite[title record]{Ha43} asks which independent conditions characterize special symmetric correspondences. We borrow that question for finite observations of real plane curves. The Google Books catalog and indexed terms \cite[catalog and indexed terms]{Ha43} include binary forms, apolarity and invariants. We have not checked the full text and do not identify its independent conditions with our lattice rows. The board, scores and tests below are modern constructions. We make no claim that Haynes played this game or proved these game-specific results.
 
 Goldman and Kearns \cite[abstract, p.~20]{GK95} study how a teacher can choose labeled examples to identify a concept. Here the investigators usually choose the requests, and one answer may reveal several examples. Moreover, two equations can agree everywhere on a finite board. Our algebra proof standard therefore asks for uniqueness of coefficients within a declared model. The rank calculation below is elementary linear algebra. The game supplies a reason to care which rows of a matrix we collect.
+
+The games of Salvo and SET offer two complementary precedents. Salvo \cite[scan p.~3, rules 2--5]{SN31}, published in 1931 by Starex Novelty Company, uses a ten-by-ten array of squares. Players choose groups of addresses and receive hit counts for the affected ships. These reports constrain the possible locations of a hidden fleet without necessarily identifying the successful individual guesses. Our game instead returns the exact hits on a selected column or diagonal of a lattice. The hidden object is a mathematical rule rather than a fleet. Salvo is thus a precedent for the discovery component of the game, not for the algebraic proof of uniqueness. The companion rulebook uses it as an introductory classroom activity.
+
+The card game SET, devised by Marsha Jean Falco, illustrates how a simple game can encode substantial geometry. Its 81 cards represent the four coordinates of the affine space $\mathbb F_3^4$, where $\mathbb F_3=\mathbb Z/3\mathbb Z$ is the field of three elements. Davis and Maclagan \cite[affine collinearity rule, author manuscript p.~3]{DM03} explain that three distinct cards with vectors $u,v,w$ form a SET exactly when
+\[
+ u+v+w=0.
+\]
+Equivalently the three vectors are the points of an affine line. Indeed, for distinct $u,v$ the unique completing card is $w=-u-v$. For example, $(0,0,0,0)$ and $(1,0,0,0)$ are completed by $(2,0,0,0)$. Tucker \cite[abstract]{Tu07} develops additional geometric models, including conics in an affine plane over a field with nine elements.
+
+SET and Mirror Correspondence both turn elementary pattern recognition into a geometric question. Their proof tasks differ. In SET the defining rule is public and players seek a collinear triple in a displayed collection. In our monic Conic family the curve is unknown. Three transformed points in the real sum--product plane determine its coefficients exactly when they are \emph{not} collinear. Thus collinearity certifies a legal triple in SET but detects a dependent triple in the Conic game. This contrast also motivates the companion Rival Curves Game, which asks whether information is essential. The two settings use different fields and different geometric objects. The comparison is pedagogical and mathematical, not a claim of historical descent or a transfer of results between the games.
 
 \subsection{Notation and conventions}
 We first fix the board and the meaning of an observation. A \emph{hit} is a point satisfying the secret equation. Every other board point is a \emph{miss}. For example, $(2,4)$ is a hit for $xy=8$, while $(2,3)$ is a miss.
@@ -458,40 +468,155 @@ For a concrete adaptive problem, give the planner a finite practice pool. A deci
 How much does a free starting point reduce discovery time? Compare groups given the same hidden equation and different seeds. Record turns, repeats and the first proposed proof. For larger pools, when does adapting later scans to earlier answers save a turn? The informed bound in Section~\ref{sec:cost} gives a baseline. No classroom timing or learning outcome is asserted here.
 
 \section{Glossary}
-The entries distinguish the geometry of the board from the information collected during play. For example, one scan can reveal several dots but only one independent equation.
-\noindent\textbf{Certificate.} A collection of observed hits together with a demonstration that only one allowed parameter choice fits them. For example, two hits with different sums and the resulting solution certify a circle.
+The entries below connect the terminology of algebra, geometry, combinatorics, and the rules of play. Each definition is followed, where helpful, by an example from the games. Board observations and polynomial conditions are distinguished throughout.
 
-\noindent\textbf{Circuit.} A dependent subset whose every proper subset is independent. Three distinct transformed points on one vertical line give an example.
+\noindent\textbf{Affine line} A translate of a one-dimensional vector subspace. In $\mathbb F_3^4$ a line through distinct points $u,v$ contains precisely $u$, $v$ and $-u-v$. In $\mathbb R^2$ a line contains infinitely many points.
 
-\noindent\textbf{Coincidence.} A solution with equal coordinates. For example, $(2,2)$ lies on the mirror line.
+\noindent\textbf{Affine solution space} The set $\theta_0+\ker A$ of all solutions of a consistent linear system $A\theta=b$, where $\theta_0$ is one solution. For example, $6b+c=-8$ describes a line of coefficient pairs.
 
-\noindent\textbf{Determining set.} Hits that uniquely specify the parameters within the announced model. Two distinct sum values determine the two roots in Two sums.
+\noindent\textbf{Algebraic curve} A locus defined by a polynomial equation $F(x,y)=0$. The real zero set of $xy-4$ is a hyperbola. Its board zero set is only a finite sample.
 
-\noindent\textbf{Discovery turn.} A charged request or unsuccessful declaration in the game. Scanning an empty column costs one turn.
+\noindent\textbf{Apolarity} A classical algebraic relation on forms expressed by the vanishing of an associated pairing or differential contraction. For example, in the differential convention $X$ and $Y$ are apolar linear forms since $\partial_X Y=0$. The term appears in the indexed dissertation material. No apolarity test is used in this game.
 
-\noindent\textbf{Kernel.} Vectors sent to zero by a linear transformation. In the homogeneous bilinear problem a one-dimensional kernel fixes a projective point.
+\noindent\textbf{Basis} A maximal independent subset of the ground set of a matroid. In a vector matroid it spans all the listed rows. If the rows have full column rank, a basis determines every coefficient in the linear model.
 
-\noindent\textbf{Mirror orbit.} A point and its swap, counted once if equal. For instance $(1,3)$ and $(3,1)$ share an orbit.
+\noindent\textbf{Bilinear family} The game family $p+bs+c=0$, where $p=xy$ and $s=x+y$. Its polynomial has degree at most one in each coordinate separately. The example $xy-x-y-2=0$ has coefficients $b=-1,c=-2$. The general symmetric bilinear family also allows the coefficient of $p$ to vary.
 
-\noindent\textbf{Normalization.} A fixed coefficient convention removing arbitrary rescaling of a polynomial. The ordinary bilinear family fixes the coefficient of $xy$ at one.
+\noindent\textbf{Biquadratic family} The game family $p^2+aq+c=0$, where $q=x^2+y^2$. It has degree at most two in each variable and is unchanged by sign changes of either coordinate. For example, $p^2-5q+45=0$ is case 12.
 
-\noindent\textbf{Projective coordinates.} A nonzero tuple considered up to common nonzero scaling. For instance $[1:0:-4]=[2:0:-8]$.
+\noindent\textbf{Board zero set} The subset $Z_B(F)=\{z\in B:F(z)=0\}$ of the board on which the polynomial vanishes. It need not determine the polynomial. For instance, $q=0$ and $q+s/2=0$ have the same singleton board zero set.
 
-\noindent\textbf{Involution.} A map whose second application restores its input. Swapping $x$ and $y$ is one example.
+\noindent\textbf{Candidate} An allowed model not yet ruled out by the recorded evidence. In the beginner game the candidates initially consist of the 36 cards.
 
-\noindent\textbf{Rank.} The maximum number of linearly independent rows. Repeating a row leaves the rank unchanged.
+\noindent\textbf{Certificate} Evidence accompanied by an argument proving a stated conclusion. A determining certificate for a circle may consist of two hits with different sums and the unique coefficient solution they force.
 
-\noindent\textbf{Scan.} A request for all hits on a specified board line. Column zero reports all partners of zero.
+\noindent\textbf{Circle family} The model $q+vs+w=0$. Its center is $(h,h)$, where $h=-v/2$, and its squared radius is $2h^2-w$. A radius of zero gives a single real point rather than an ordinary circle.
 
-\noindent\textbf{Set cover.} A selection of sets whose union contains all required elements. A mirror scan covers every diagonal dot.
+\noindent\textbf{Circuit} An inclusion-minimal dependent subset of a matroid. Three distinct transformed points on the same vertical line give a circuit in the Conic row matroid.
 
-\noindent\textbf{Rival.} A different allowed model satisfying the kept conditions. A rival violating a removed clue certifies that clue's necessity.
+\noindent\textbf{Coefficient} A scalar multiplying a term of a polynomial. In $q+ap+bs+c$, the unknown coefficients are $a,b,c$.
 
-\noindent\textbf{Uniform matroid.} A matroid in which every subset of size at most the rank is independent. For example, any two distinct mirror orbits on a Bilinear target are independent.
+\noindent\textbf{Coefficient row} The vector of multipliers of the unknown parameters in a linear observation equation. A Conic hit supplies the row $(p,s,1)$ and the right side $-q$.
 
-\noindent\textbf{Vector matroid.} A collection of indexed vectors with independence defined by linear independence. Two copies of a nonzero row form a dependent pair.
+\noindent\textbf{Coincidence} A solution of a correspondence with equal coordinates. The point $(2,2)$ is a coincidence for $xy=4$.
 
-\noindent\textbf{Vertex cover.} Vertices meeting every edge of a graph. A loop at 2 forces vertex 2 into every cover.
+\noindent\textbf{Collinear} Lying on a common straight line. The transformed points $(4,-5),(4,0),(4,3)$ lie on $s=4$, so their Conic rows are dependent.
+
+\noindent\textbf{Conic family} The monic symmetric quadratic model $q+ap+bs+c=0$. It includes ellipses, hyperbolas and degenerate examples. For example, $q-p-7=0$ is an ellipse and $s^2-16=0$ is a pair of lines.
+
+\noindent\textbf{Consistency} Existence of at least one allowed model satisfying all stated observations. For instance, the hits $(1,3)$ and $(2,2)$ are consistent with Sum 4.
+
+\noindent\textbf{Correspondence} A relation between two sets, not necessarily a function. For example, the circle $q=25$ relates $3$ to both $4$ and $-4$.
+
+\noindent\textbf{Cross family} The relations $(x-h)(y-h)=0$, equivalently $x=h$ or $y=h$. An off-diagonal hit restricts $h$ to one of two values. A diagonal hit determines it.
+
+\noindent\textbf{Decision tree} A rooted tree whose internal nodes specify questions and whose outgoing branches represent possible replies. A leaf identifies a final candidate. Depth counts the questions along a path.
+
+\noindent\textbf{Degenerate conic} A conic whose projective homogeneous quadratic has a singular coefficient matrix. It factors into lines over the complex numbers, allowing repeated lines. For example, $s^2-16=(s-4)(s+4)$. Degeneracy does not by itself imply a nonuniform observation matroid.
+
+\noindent\textbf{Dependent rows} Rows admitting a linear combination equal to zero with at least one nonzero coefficient. Two identical nonzero rows are dependent.
+
+\noindent\textbf{Determinant} A scalar associated with a square matrix, nonzero exactly when the matrix is invertible. For rows $(s_1,1)$ and $(s_2,1)$ the determinant is $s_1-s_2$.
+
+\noindent\textbf{Determining set} A collection of observations consistent with exactly one allowed model. In a full-rank linear model, a row basis supplies a minimal determining set.
+
+\noindent\textbf{Discovery turn} A charged request or unsuccessful declaration in the game. Scanning an empty column costs one turn.
+
+\noindent\textbf{Discriminant} For a quadratic $At^2+Bt+C$ with $A\ne0$, the number $B^2-4AC$. The discriminant $s^2-4p$ of $t^2-st+p$ equals $(x-y)^2$.
+
+\noindent\textbf{Elementary symmetric polynomials} For two variables, $x+y$ and $xy$. They are invariant under interchange of the variables. The identities $q=s^2-2p$ and $t^2-st+p=(t-x)(t-y)$ explain their usefulness.
+
+\noindent\textbf{Exchange property} The matroid axiom that if $U,V$ are independent and $|U|<|V|$, some element of $V\setminus U$ can be added to $U$ without losing independence.
+
+\noindent\textbf{Expected value} The probability-weighted average of a random quantity. The mean number of scans under a uniform choice of the 36 beginner cards is the sum of the 36 scan counts divided by 36.
+
+\noindent\textbf{False basis} In the Rival Curves Game, a proposed packet with the expected number of conditions but deficient rank. Three collinear Conic hit images supply an example.
+
+\noindent\textbf{Finite field} A field with finitely many elements. In $\mathbb F_3$ arithmetic is modulo three, so $1+2=0$. In contrast, the coefficients of the algebra games lie in $\mathbb R$.
+
+\noindent\textbf{Graph} A set of vertices together with edges joining vertices. In the scan graph the coordinates are vertices and a hit orbit $\{x,y\}$ gives an edge. A coincidence gives a loop.
+
+\noindent\textbf{Hit} A board point satisfying the target equation. For example, $(2,4)$ is a hit for $xy=8$. A confirmed hit is one known to the players.
+
+\noindent\textbf{Independent rows} Rows whose only linear combination equal to zero has every coefficient zero. The rows $(6,1)$ and $(-2,1)$ are independent.
+
+\noindent\textbf{Invariance} Preservation under a specified transformation. Polynomial swap invariance means the identity $F(x,y)=F(y,x)$. Invariance of a finite zero set is a weaker requirement.
+
+\noindent\textbf{Involution} A map whose second application is the identity. Swapping the two coordinates is an involution.
+
+\noindent\textbf{Kernel} The set of vectors sent to zero by a linear map. The kernel of $A$ is $\{v:Av=0\}$. A nonzero kernel direction in a consistent linear system permits a different coefficient solution.
+
+\noindent\textbf{Lattice point} A point having integer coordinates. The playing board contains 121 lattice points, with coordinates from $-5$ through $5$.
+
+\noindent\textbf{Linear coefficient model} A model of the form $F_\theta(z)=g(z)+\sum_j\theta_j f_j(z)$, linear in the unknown parameters apart from the fixed term $g$. It need not be linear in $x,y$.
+
+\noindent\textbf{Loop} An edge of a graph joining a vertex to itself. A diagonal hit $(2,2)$ supplies a loop at vertex 2.
+
+\noindent\textbf{Matroid} A finite ground set with a collection of independent subsets containing the empty set, closed under taking subsets and satisfying the exchange property. Matroids generalize the independence structure of lists of vectors.
+
+\noindent\textbf{Minimal determining set} A determining set for which deletion of any single observation destroys uniqueness. Minimal refers to inclusion, not necessarily minimum cardinality. In unrestricted consistent full-rank linear models all minimal determining row sets have the same cardinality.
+
+\noindent\textbf{Mirror line} The diagonal $y=x$, whose points are fixed by coordinate swap.
+
+\noindent\textbf{Mirror orbit} The set $\{(x,y),(y,x)\}$, a singleton when $x=y$. There are 66 mirror orbits on the board.
+
+\noindent\textbf{Miss} A board point not satisfying the target equation. A confirmed miss eliminates candidates that predict a hit there. An unexamined point is not automatically a miss.
+
+\noindent\textbf{Möbius transformation} A map on the real or complex projective line represented by $t\mapsto(At+B)/(Ct+D)$ with $AD-BC\ne0$. For case 6 the partner map is $(t+2)/(t-1)$.
+
+\noindent\textbf{Monic model} A coefficient model normalized by fixing the coefficient of a designated polynomial term at one. The monic Conic model fixes the coefficient of $q$ at one.
+
+\noindent\textbf{Necessity witness} A rival model satisfying every other retained clue but violating the clue under test. It demonstrates that the tested clue cannot be removed from that packet without losing uniqueness.
+
+\noindent\textbf{Normalization} A convention choosing a coefficient representative rather than allowing arbitrary common scaling. For example, the ordinary Bilinear model fixes the coefficient of $xy$ at one.
+
+\noindent\textbf{Nullity} The dimension of a linear map's kernel. For a matrix with $d$ columns it equals $d-\rank A$.
+
+\noindent\textbf{Orbit} The set of images of an object under a specified group of transformations. A mirror orbit uses only identity and coordinate swap.
+
+\noindent\textbf{Origin symmetry} Invariance under $(x,y)\mapsto(-x,-y)$. A polynomial satisfying $F(-x,-y)=F(x,y)$ has an origin-symmetric zero set. The converse need not hold for a finite board.
+
+\noindent\textbf{Parameter} An adjustable quantity specifying a model within a family. The Circle family has parameters $v,w$.
+
+\noindent\textbf{Projective coordinates} A nonzero tuple considered up to multiplication by a common nonzero scalar. For example, $[1:0:-4]=[2:0:-8]$.
+
+\noindent\textbf{Rank} The dimension of the span of the rows of a matrix, equivalently the dimension of the span of its columns. The number of observations may exceed their rank.
+
+\noindent\textbf{Redundancy} The property of a condition that is implied by the other conditions under consideration. A redundant linear row in a consistent system is in the span of the other rows.
+
+\noindent\textbf{Reflection} A geometric transformation fixing a line and interchanging opposite points at equal perpendicular distances from it. Reflection in the mirror line swaps $x$ and $y$.
+
+\noindent\textbf{Rival} A different allowed model satisfying the retained evidence. If a rival fits a proposed determining packet, the packet fails to determine the target.
+
+\noindent\textbf{Row span} The vector space consisting of all linear combinations of the rows of a matrix. A new row in this span does not increase rank.
+
+\noindent\textbf{Scan} A request for the complete hit list on a specified board line. Every unreported point on that line is a confirmed miss.
+
+\noindent\textbf{SET} A card game whose 81 cards encode the points of $\mathbb F_3^4$. A valid triple corresponds to three distinct collinear points in that affine space.
+
+\noindent\textbf{Set cover} A selection from a collection of sets whose union contains every required element. In the game each scan covers a set of hit orbits.
+
+\noindent\textbf{Step family} The beginner patterns $|x-y|=k$ for a positive integer $k$. The linear algebra version uses $(x-y)^2-u=0$ with $u=k^2$.
+
+\noindent\textbf{Structural condition} A constraint on the model itself rather than a single point observation. The polynomial-level condition $b=0$ contributes the Conic coefficient row $(0,1,0)$.
+
+\noindent\textbf{Sum family} The lines $s=c$, with $s=x+y$. For Sum 4 the points $(1,3)$ and $(2,2)$ both satisfy the rule.
+
+\noindent\textbf{Sum--product plane} The plane with coordinates $(s,p)=(x+y,xy)$. Each mirror orbit maps to exactly one point. In this plane Conic independence is a triangle-area test.
+
+\noindent\textbf{Symmetric correspondence} A relation $R$ such that $(x,y)\in R$ implies $(y,x)\in R$. For instance, the relation $xy=4$ is symmetric.
+
+\noindent\textbf{Symmetric polynomial} A polynomial invariant under interchange of its variables. For example, $x^2+y^2-xy$ is symmetric. A symmetric finite zero set does not necessarily require a symmetric defining polynomial.
+
+\noindent\textbf{Two sums family} The model $(s-c_1)(s-c_2)=0$ with $c_1<c_2$. Two different observed sums determine both roots.
+
+\noindent\textbf{Uniform matroid} The matroid $U_{r,n}$ on $n$ elements whose independent subsets are exactly those of size at most $r$. For example, the four Case 15 mirror orbits give $U_{3,4}$.
+
+\noindent\textbf{Vector matroid} A matroid on an indexed collection of vectors, whose independent subsets are precisely the linearly independent subcollections. Two distinct indices carrying the same nonzero vector form a circuit.
+
+\noindent\textbf{Vertex cover} A set of vertices meeting every edge of a graph. A loop at vertex 2 forces that vertex into every cover.
+
+\noindent\textbf{Zero set} The set of points in a specified domain where a function vanishes. The real zero set of $F$ and its board zero set may have very different sizes.
 
 \section{Acknowledgments}
 
@@ -505,9 +630,12 @@ AI review is not independent certification of the results. The separate revision
 Haynes founded the mathematics department at Miner Teachers College \cite[paragraph on Miner Teachers College]{UDC24}. The classroom game is a modern interpretation of the question in her dissertation title.
 
 The companion \href{https://github.com/wdjoyner/haynes/blob/92b5164a68a7247afe2fae7bdfc44513d592c86b/mirror-game/mirror-rules.pdf}{\emph{Mirror Correspondence Game} rulebook} (Draft 4, archived edition) gives the cards. The current companion sources (Mirror Draft 6 and Rival Curves Draft 1) and rival audit are in the same repository directory. For example, its case 6 is the shifted hyperbola in the introduction. The files \emph{audit.py} and \emph{strategy.py} at \href{https://github.com/wdjoyner/haynes/tree/92b5164a68a7247afe2fae7bdfc44513d592c86b/mirror-game}{commit 92b5164} reproduce the scan counts and decision calculations with Python 3.9 or later.
-\begin{thebibliography}{GK95}
+\begin{thebibliography}{UDC24}
+\bibitem[DM03]{DM03} B. L. Davis and D. Maclagan, The card game SET, \emph{Math. Intelligencer} \textbf{25} (2003), no.~3, 33--40. \href{https://doi.org/10.1007/BF02984846}{DOI}; \href{https://lsgm.uni-leipzig.de/lsgm/Bibliothek/Davis_Maclagan-CardGameSet.pdf}{author manuscript}.
 \bibitem[GK95]{GK95} S. A. Goldman and M. J. Kearns, On the complexity of teaching, \emph{J. Comput. System Sci.} \textbf{50} (1995), 20--31. \href{https://doi.org/10.1006/jcss.1995.1003}{doi:10.1006/jcss.1995.1003}.
 \bibitem[Ha43]{Ha43} E. L. Haynes, \emph{Determination of Sets of Independent Conditions Characterizing Certain Special Cases of Symmetric Correspondences}, Ph.D. dissertation, The Catholic University of America, 1943. \href{https://www.proquest.com/docview/301885049/}{ProQuest record}; \href{https://books.google.com/books?id=TFc7AQAAIAAJ}{Google Books catalog and indexed terms}.
+\bibitem[SN31]{SN31} Starex Novelty Company, Inc., \emph{Salvo}, game rules and charts, 1931. \href{https://gamecatalog.org/rules/StarexNoveltyCo_Salvo.pdf}{AGPI Game Catalog scan}, pp.~3--5.
+\bibitem[Tu07]{Tu07} C. Tucker, Geometric models of the card game SET, \emph{Rose-Hulman Undergraduate Mathematics Journal} \textbf{8} (2007), no.~1, article~10. \href{https://scholar.rose-hulman.edu/rhumj/vol8/iss1/10/}{Journal record and abstract}.
 \bibitem[UDC24]{UDC24} University of the District of Columbia, \href{https://www.udc.edu/news/2024/04/haynes-first-black-woman-to-earn-ph-d-in-math-leaves-mark-on-d-c-education-community}{Euphemia Lofton Haynes, First Black Woman to Earn Ph.D. in Math, Elevated D.C. Academic Community}, 2024.
 \end{thebibliography}
 \end{document}
