@@ -1,6 +1,6 @@
 # The Mirror Correspondence Game
 
-*Determining Symmetric Curves from Lattice Points* · Paper Draft 5 · Rulebook Draft 4 · December 12, 2026
+*Determining Symmetric Curves from Lattice Points* · Paper Draft 5 · Rulebook Draft 5 · December 13, 2026
 
 One player knows a secret pattern on an 11 × 11 grid. The rest of the team asks to see a whole column or the diagonal. A hit at (1, 3) gives a second dot at (3, 1) for free. Can the team explain why only one rule fits?
 
@@ -11,17 +11,17 @@ This modern game draws inspiration from Euphemia Lofton Haynes's 1943 doctoral d
 
 ## Start playing
 
-Open the [illustrated rulebook and printable kit](mirror-rules.pdf). For a first game, print pages 1–3, the board on page 13 and the beginner cards on pages 16–24. Print the cards single-sided on opaque paper and cut along the lines. Give the cards to the Geometer and one board to the team of one to four Investigators. Keep the teacher's strategy key on page 11 out of sight.
+Open the [rulebook source](mirror-rules.tex) and the [illustrated rulebook and printable kit](mirror-rules.pdf). **The PDF needs to be rebuilt for Rulebook Draft 5**; the source is the revised edition.
 
-| Pages | Contents |
-| --- | --- |
-| 1–4 | Opening puzzle, first game, beginner rules and an empty scan |
-| 5–6 | Level 2. Bilinear, Circle and Two sums |
-| 7–9 | Level 3. Conic and Biquadratic, with worked proofs |
-| 10–12 | Teacher notes, strategy spoilers and optional General Bilinear variation |
-| 13–15 | Board, investigator's ledger and sum–product plotting sheet |
-| 16–24 | 36 beginner cards, four per sheet |
-| 25–32 | 16 numbered cases, two per sheet, including four known-family warm-ups |
+The new teacher-first sequence introduces the objective, equipment, historical Salvo comparison, coordinate board, and three rule families before a complete modeled round with Adam and Eve. A suggested 45-minute lesson, common student mistakes, and a separate beginner score sheet support grades 6–8. The algebra levels remain optional.
+
+For a first lesson, print the quick-start rules, playing board, beginner score sheet, and the 36 beginner cards (four per sheet). The rulebook gives page references after compilation; print the cards single-sided on opaque paper and cut along the lines. Keep the teacher's strategy key and card faces hidden from Investigators. Do not use the algebra ledger for beginner play.
+
+### Similar games
+
+- [Salvo (Starex Novelty Company, 1931), original rules and playing sheets](https://gamecatalog.org/rules/StarexNoveltyCo_Salvo.pdf), preserved by the AGPI Game Catalog.
+- [Battleship, historical overview](https://www.museumofplay.org/toys/battleship/), The Strong National Museum of Play.
+- [Public Domain Day 2027](https://cspd.law.duke.edu/publicdomainday/2027), Duke Law. The 1931 U.S. publication is in the U.S. public domain no later than January 1, 2027. The rulebook uses an independently written description and new TikZ drawings, not copied artwork.
 
 In Level 1 the team knows the complete list of candidates. Both hits and misses count. The algebra levels announce a family and ask for a proof from hits that works even if the teacher invented the equation that morning. Par is a practice target. The age suggestions and playing targets await classroom testing.
 
