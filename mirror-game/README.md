@@ -35,6 +35,10 @@ For a first lesson, print the quick-start rules, playing board, beginner score s
 
 In Level 1 the team knows the complete list of candidates. Both hits and misses count. The algebra levels announce a family and ask for a proof from hits that works even if the teacher invented the equation that morning. Par is a practice target. The age suggestions and playing targets await classroom testing.
 
+## Animation project: Mirror Play
+
+[Mirror Play](https://github.com/wdjoyner/pam/tree/main/projects/mirror-play) is the companion educational film project in the PAM repository. Its [technical design (Draft 1)](https://github.com/wdjoyner/pam/blob/main/projects/mirror-play/docs/design.tex) plans two narrated demonstrations: Sum 4 and the shifted hyperbola with an empty column. The Haynes repository remains the mathematical source of truth and will own the renderer-independent game engine and mathematical trace contract. PAM will own choreography, audio timing, tablet displays and film rendering. The planning source is available; implementation and visual testing are pending.
+
 ## Read the mathematics
 
 The [paper](mirror-paper.pdf) develops the sum–product plane, rank and projective tests, exact expected scan costs, and optimal beginner strategies. Section 6 contains the solution to the beginner game. Section 7 connects the game to graph covers, matroids and Möbius transformations, including uniform matroids, degenerate conics, and mixed evidence. The existing PDFs precede the new sources and need rebuilding.
