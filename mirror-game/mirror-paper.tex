@@ -7,7 +7,7 @@
 \usepackage[hidelinks]{hyperref}
 \definecolor{sea}{HTML}{016663}
 \definecolor{ink}{HTML}{153556}
-\newcommand{\edition}{Draft 5 \enspace / \enspace December 12, 2026}
+\newcommand{\edition}{Draft 6 \enspace / \enspace December 13, 2026}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
@@ -21,7 +21,7 @@
 \begin{document}
 \begin{abstract}
 ChatGPT (OpenAI) and Gemini (Neon, Google) wrote this AI-aided paper with David Joyner as editor. The Acknowledgments describe their contributions.
-How many observations determine a symmetric curve? We separate the number of points in a proof from the number of scans needed to find them. We give rank tests, compute exact scan averages for sixteen examples and solve a game with 36 possible patterns. Two scans suffice in the worst case. For a uniform draw the optimal mean is $67/36$.
+How many observations determine a symmetric curve? We separate the number of points in a proof from the number of scans needed to find them. We give rank tests, compute exact scan averages for sixteen examples and solve a game with 36 possible patterns. Two scans suffice in the worst case. For a uniform draw the optimal mean is $67/36$. We prove uniformity of several observation matroids and develop rival certificates for mixed and degenerate cases.
 \end{abstract}
 \maketitle
 \begin{center}\textit{Edited by David Joyner} \quad \href{mailto:wdjoyner@gmail.com}{wdjoyner@gmail.com}\end{center}
@@ -46,7 +46,7 @@ Two dots were duplicates, while a third settled the problem.
 \subsection*{Literature review}
 Two perspectives motivate the game. One asks when geometric conditions determine a relation. The other asks who chooses the examples that identify it.
 
-The title of Haynes's dissertation \cite[title record]{Ha43} asks which independent conditions characterize special symmetric correspondences. We borrow that question for finite observations of real plane curves. The board, scores and tests below are modern constructions. We make no claim that Haynes played this game or proved these game-specific results.
+The title of Haynes's dissertation \cite[title record]{Ha43} asks which independent conditions characterize special symmetric correspondences. We borrow that question for finite observations of real plane curves. The Google Books catalog and indexed terms \cite[catalog and indexed terms]{Ha43} include binary forms, apolarity and invariants. We have not checked the full text and do not identify its independent conditions with our lattice rows. The board, scores and tests below are modern constructions. We make no claim that Haynes played this game or proved these game-specific results.
 
 Goldman and Kearns \cite[abstract, p.~20]{GK95} study how a teacher can choose labeled examples to identify a concept. Here the investigators usually choose the requests, and one answer may reveal several examples. Moreover, two equations can agree everywhere on a finite board. Our algebra proof standard therefore asks for uniqueness of coefficients within a declared model. The rank calculation below is elementary linear algebra. The game supplies a reason to care which rows of a matrix we collect.
 
@@ -397,6 +397,43 @@ Several proofs may be equally short because a redundant collection of equations 
 
 A basis is a maximal independent subset. By Theorem~\ref{th:rank}, when full rank is attained, the bases are precisely the inclusion-minimal determining sets. For the circle $q=25$, hits $(5,0)$, $(-4,3)$ and $(-4,-3)$ have sums $5,-1,-7$. Any two are a basis. Choosing a short proof from known hits is therefore easy. Finding a scan that supplies useful rows is a different problem.
 
+\subsection*{Uniform and nonuniform observation matroids}
+Gemini (Neon) observed that independence is automatic up to the parameter count for several pure-point families. A uniform matroid $U_{r,n}$ on $n$ elements has as independent sets exactly the subsets of size at most $r$.
+
+\begin{proposition}\label{prop:uniform}
+Fix a target and let $H$ contain $n$ distinct mirror orbits of its hits. In the monic Bilinear and Circle models the row matroid on $H$ is $U_{\min(2,n),n}$. In the monic symmetric Conic model with $a\ne2$ it is $U_{\min(3,n),n}$. In particular, this conclusion holds for every geometrically nondegenerate conic in this model.
+\end{proposition}
+\begin{proof}
+The unordered pair is uniquely encoded by $(s,p)$. For Bilinear, $p=-bs-c$, so different orbits have different sums. For Circle, $q=-vs-w$ and $2p=s^2+vs+w$, again making $p$ a function of $s$. Each row $(s,1)$ is nonzero, and two such rows with distinct sums have nonzero determinant.
+
+For Conic the target satisfies
+\[
+ p=-\frac{s^2+bs+c}{a-2}.
+\]
+Distinct orbits again have distinct sums. Every row $(p,s,1)$ is nonzero, and distinct rows cannot be proportional because their final coordinates are one. A vertical line meets the graph at most once. Any nonvertical line has equation $p=ms+k$. Substitution yields a quadratic in $s$ with leading coefficient one, so there are at most two distinct roots. No three distinct points are collinear. Corollary~\ref{co:three} implies every triple is independent. Larger subsets are dependent by dimension. These arguments cover small or empty $H$ as well.
+
+If $a=2$, the polynomial is $s^2+bs+c$ and factors over the complex numbers into two parallel lines (possibly repeated). Its projective homogenization is singular. Thus geometric nondegeneracy implies $a\ne2$. The converse is false: $(x-y)^2-9$ has $a=-2$ and also splits.
+\end{proof}
+
+When $a=2$, transformed hits lie on at most two vertical lines. Distinct points still give independent pairs. A triple is dependent exactly when all three points lie on one vertical line. A \emph{circuit} is an inclusion-minimal dependent subset. Three orbits on one vertical line form a circuit. Four orbits form a circuit when every triple is independent.
+
+For a nonuniform example take $s^2-16=0$ in the full Conic family. The orbits represented by $(-1,5),(0,4),(1,3)$ give $(s,p)=(4,-5),(4,0),(4,3)$. The rows span a two-dimensional space. Add the hit $(-2,-2)$, giving $(-4,4)$ off that line. The full set has rank three, but its first three rows do not determine the target. The equation $s^2+s-20=0$ is a rival fitting the first three but not the fourth. Case 11 also has repeated sums if considered in the full Conic family rather than its printed Two sums family.
+
+Case 15, $s^2-64=0$, illustrates the opposite possibility. Its four orbits give $(8,15),(8,16),(-8,15),(-8,16)$. Every triple forms a triangle, so its matroid is $U_{3,4}$ despite geometric degeneracy. All four rows form a circuit. Degeneracy permits nonuniformity but does not force it.
+
+\subsection*{Mixed evidence and necessity witnesses}
+A linear structural condition $L\theta=d_0$ contributes a row $L$ with right side $d_0$. Consistent mixed rows have the same rank test as hits. For example, in the Conic family a guarantee that the polynomial is invariant under $(x,y)\mapsto(-x,-y)$ gives $b=0$. This adds the row $(0,1,0)$ in coefficient order $(a,b,c)$. For the target $q-p-7=0$, the hits $(2,3),(1,3)$ together with that row determine the coefficients. The hit $(-3,-1)$ adds a row already in their span. With $b=0$ known, the hits $(1,3)$ and $(-3,-1)$ have the same product and give dependent restrictions after eliminating $b$.
+
+Board symmetry is weaker than polynomial invariance. For example
+\[
+ F=q+\tfrac12s
+\]
+has only $(0,0)$ as an integer-board zero: each summand $x^2+x/2$ or $y^2+y/2$ is nonnegative and vanishes on integers only at zero. The board zero set is origin-symmetric although $b=1/2$. A positive answer to the origin-symmetry question in the Mirror game justifies reflecting board marks but not adding the coefficient row $b=0$. Likewise, swap symmetry of a finite zero set does not imply that an arbitrary defining polynomial is symmetric. The equation $x^2+2y^2=0$ has the same singleton board but is not a symmetric polynomial.
+
+If consistent rows determine $\theta_0$, a subset is a minimal determining set precisely when it is a basis of size $d$. Remove any row of such a basis. The remaining rows have rank $d-1$. Choose a nonzero vector $v$ in their kernel. The removed row has nonzero value on $v$, since otherwise the original full-rank matrix would annihilate $v$. Thus $\theta_0+v$ is a rival satisfying all other kept conditions but violating the removed one. Conversely a redundant row cannot have such a witness. This is the algebraic rule used in the companion \emph{Rival Curves Game}.
+
+In finite candidate play, a packet is determining if exactly one allowed card fits it. A necessity witness is a surviving rival when a kept clue is removed. These logical dependencies need not define a vector matroid. Even the Cross-only family has minimal determining packets of different sizes: for $h=1$, the diagonal hit $(1,1)$ suffices alone, while the pair $(1,3),(1,4)$ determines $h$ and neither does so alone. Over this ground set, bases of a vector matroid would all have equal cardinality. The Cross test is an intersection of finite sets, not the linear test of Theorem~\ref{th:rank}.
+
 \subsection*{The partner map is an involution}
 Return to the general bilinear family in Section~\ref{sec:projective} with $\Delta=b^2-ac$.
 For $\Delta\ne0$, solving for the partner gives a fractional linear (Möbius) transformation on the real line extended by infinity.
@@ -408,7 +445,7 @@ Indeed $\det M=-\Delta$, so $M$ acts invertibly on directions $[x:1]$ and $[1:0]
 
 
 \section{Summary and questions for playtesting}
-The main distinction is between finding evidence and proving uniqueness. Two scans settle the beginner deck. A proof by hits in a linear model has length equal to the number of unknowns whenever it exists. A scan can deliver several rows, and symmetry can turn several dots into one row. Counting turns and counting rows answer different questions.
+Proposition~\ref{prop:uniform} distinguishes families where all small pure-point subsets are independent from the exceptional vertical-line case. Mixed rows and necessity witnesses motivate the Rival Curves Game. The main distinction is between finding evidence and proving uniqueness. Two scans settle the beginner deck. A proof by hits in a linear model has length equal to the number of unknowns whenever it exists. A scan can deliver several rows, and symmetry can turn several dots into one row. Counting turns and counting rows answer different questions.
 
 For a concrete adaptive problem, give the planner a finite practice pool. A decision tree branches on scan answers. At each leaf require a proof in the full family. What is the least possible maximum depth? In particular, can a single first scan attain all target-specific minima? For cases 5 and 6 with columns only, the useful column sets $\{-4,-2,-1,1,2,4\}$ and $\{-2,0,2,4\}$ intersect. Scanning $2$ reveals $(2,2)$ or $(2,4)$, respectively. Then $-2$ completes either proof. In this pair the optimal depth is two.
 
@@ -417,6 +454,8 @@ How much does a free starting point reduce discovery time? Compare groups given 
 \section{Glossary}
 The entries distinguish the geometry of the board from the information collected during play. For example, one scan can reveal several dots but only one independent equation.
 \noindent\textbf{Certificate.} A collection of observed hits together with a demonstration that only one allowed parameter choice fits them. For example, two hits with different sums and the resulting solution certify a circle.
+
+\noindent\textbf{Circuit.} A dependent subset whose every proper subset is independent. Three distinct transformed points on one vertical line give an example.
 
 \noindent\textbf{Coincidence.} A solution with equal coordinates. For example, $(2,2)$ lies on the mirror line.
 
@@ -440,23 +479,30 @@ The entries distinguish the geometry of the board from the information collected
 
 \noindent\textbf{Set cover.} A selection of sets whose union contains all required elements. A mirror scan covers every diagonal dot.
 
+\noindent\textbf{Rival.} A different allowed model satisfying the kept conditions. A rival violating a removed clue certifies that clue's necessity.
+
+\noindent\textbf{Uniform matroid.} A matroid in which every subset of size at most the rank is independent. For example, any two distinct mirror orbits on a Bilinear target are independent.
+
 \noindent\textbf{Vector matroid.} A collection of indexed vectors with independence defined by linear independence. Two copies of a nonzero row form a dependent pair.
 
 \noindent\textbf{Vertex cover.} Vertices meeting every edge of a graph. A loop at 2 forces vertex 2 into every cover.
 
 \section*{Acknowledgments}
+\addcontentsline{toc}{section}{Acknowledgments}
 
 David Joyner proposed the general symmetric bilinear family, supplied the teaching material and edited the paper. Gemini (Neon, Google), an AI co-author, proposed line scans and separate discovery and proof scores. It also reviewed the game. ChatGPT (OpenAI), an AI co-author, drafted and revised the exposition, supplied the proofs and implemented the computations. Claude (Anthropic) served as an AI referee. Its review motivated the beginner game and the exact expectation analysis.
+
+Neon proposed the uniform matroid observation and Redundancy Audit. ChatGPT developed the proofs, mixed evidence analysis, companion beginner game and board. Claude's earlier review is acknowledged, but review of this draft is pending.
 
 AI review is not independent certification of the results. The separate revision log gives further details of AI usage and source checks.
 
 \subsection*{Historical context and reproducibility}
 Haynes founded the mathematics department at Miner Teachers College \cite[paragraph on Miner Teachers College]{UDC24}. The classroom game is a modern interpretation of the question in her dissertation title.
 
-The companion \href{https://github.com/wdjoyner/haynes/blob/92b5164a68a7247afe2fae7bdfc44513d592c86b/mirror-game/mirror-rules.pdf}{\emph{Mirror Correspondence Game} rulebook} (Draft 4) gives the cards. For example, its case 6 is the shifted hyperbola in the introduction. The files \emph{audit.py} and \emph{strategy.py} at \href{https://github.com/wdjoyner/haynes/tree/92b5164a68a7247afe2fae7bdfc44513d592c86b/mirror-game}{commit 92b5164} reproduce the scan counts and decision calculations with Python 3.9 or later.
+The companion \href{https://github.com/wdjoyner/haynes/blob/92b5164a68a7247afe2fae7bdfc44513d592c86b/mirror-game/mirror-rules.pdf}{\emph{Mirror Correspondence Game} rulebook} (Draft 4, archived edition) gives the cards. The current companion sources (Mirror Draft 6 and Rival Curves Draft 1) and rival audit are in the same repository directory. For example, its case 6 is the shifted hyperbola in the introduction. The files \emph{audit.py} and \emph{strategy.py} at \href{https://github.com/wdjoyner/haynes/tree/92b5164a68a7247afe2fae7bdfc44513d592c86b/mirror-game}{commit 92b5164} reproduce the scan counts and decision calculations with Python 3.9 or later.
 \begin{thebibliography}{GK95}
 \bibitem[GK95]{GK95} S. A. Goldman and M. J. Kearns, On the complexity of teaching, \emph{J. Comput. System Sci.} \textbf{50} (1995), 20--31. \href{https://doi.org/10.1006/jcss.1995.1003}{doi:10.1006/jcss.1995.1003}.
-\bibitem[Ha43]{Ha43} E. L. Haynes, \emph{Determination of Sets of Independent Conditions Characterizing Certain Special Cases of Symmetric Correspondences}, Ph.D. dissertation, The Catholic University of America, 1943. \href{https://www.proquest.com/docview/301885049/}{ProQuest record}.
+\bibitem[Ha43]{Ha43} E. L. Haynes, \emph{Determination of Sets of Independent Conditions Characterizing Certain Special Cases of Symmetric Correspondences}, Ph.D. dissertation, The Catholic University of America, 1943. \href{https://www.proquest.com/docview/301885049/}{ProQuest record}; \href{https://books.google.com/books?id=TFc7AQAAIAAJ}{Google Books catalog and indexed terms}.
 \bibitem[UDC24]{UDC24} University of the District of Columbia, \href{https://www.udc.edu/news/2024/04/haynes-first-black-woman-to-earn-ph-d-in-math-leaves-mark-on-d-c-education-community}{Euphemia Lofton Haynes, First Black Woman to Earn Ph.D. in Math, Elevated D.C. Academic Community}, 2024.
 \end{thebibliography}
 \end{document}

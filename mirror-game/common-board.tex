@@ -1,0 +1,14 @@
+% Shared TikZ board: requires tikz. The argument is the grid unit in cm.
+\newcommand{\commonboard}[1]{%
+\begin{tikzpicture}[x=#1cm,y=#1cm]
+\draw[gray!65,thin] (-5,-5) grid (5,5);
+\draw[black,semithick] (-5,0)--(5,0) (0,-5)--(0,5);
+\draw[black,thick,dashed] (-5,-5)--(5,5);
+\foreach \i in {-5,...,5}{
+ \node[below,font=\small] at (\i,-5.08){$\i$};
+ \node[left,font=\small] at (-5.08,\i){$\i$};}
+\foreach \i/\l in {-5/A,-4/B,-3/C,-2/D,-1/E,0/F,1/G,2/H,3/I,4/J}{
+ \node[above,font=\small] at ({\i+.5},5.08){\l};}
+\foreach \r in {1,...,10}{
+ \node[right,font=\small] at (5.08,{5.5-\r}){\r};}
+\end{tikzpicture}}

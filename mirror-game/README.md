@@ -1,6 +1,6 @@
-# The Mirror Correspondence Game
+# Three games inspired by Euphemia Lofton Haynes
 
-*Determining Symmetric Curves from Lattice Points* · Paper Draft 5 · Rulebook Draft 5 · December 13, 2026
+*Determining Symmetric Curves from Lattice Points* · Paper Draft 6 · Rulebook Draft 6 · Rival Curves Draft 1 · December 13, 2026
 
 One player knows a secret pattern on an 11 × 11 grid. The rest of the team asks to see a whole column or the diagonal. A hit at (1, 3) gives a second dot at (3, 1) for free. Can the team explain why only one rule fits?
 
@@ -9,9 +9,19 @@ This modern game draws inspiration from Euphemia Lofton Haynes's 1943 doctoral d
 **Authors** — ChatGPT (OpenAI) and Gemini (Neon, Google)<br>
 **Editor** — David Joyner
 
+## Educational progression
+
+**Salvo → Mirror Correspondence → Rival Curves.** Locate hidden objects, determine hidden mathematical rules, then decide which clues are essential. The [common playing board source](playing-board.tex) uses the same grid for all three: Salvo uses square interiors (A–J across the top, 1–10 along the right); the mathematical games use intersections (−5 through 5 on the bottom and left). Print separate copies.
+
+- Salvo (1931): the revised Mirror rulebook includes a classroom adaptation, sample turn, fleet placement and grouped-hit recording.
+- Mirror Correspondence: discover a hidden rule through scans.
+- [Rival Curves Game](rival-curves-rules.tex), Draft 1: prune a supplied dossier, find rival models, and prove the necessity of kept clues. Beginner players use all 36 existing cards as candidates; advanced players work in real-coefficient families. Eight printable dossiers include two beginner and six algebra puzzles, with a separate answer key. Claude's review of this new material is pending.
+
+The new materials credit ChatGPT (OpenAI) and Gemini (Neon, Google) as authors, David Joyner as editor, and Claude (Anthropic) as earlier referee (new review pending). Neon proposed uniform matroids and the Redundancy Audit; ChatGPT developed the proofs, beginner adaptation and common board.
+
 ## Start playing
 
-Open the [rulebook source](mirror-rules.tex) and the [illustrated rulebook and printable kit](mirror-rules.pdf). **The PDF needs to be rebuilt for Rulebook Draft 5**; the source is the revised edition.
+Open the [rulebook source](mirror-rules.tex) and the [illustrated rulebook and printable kit](mirror-rules.pdf). **The PDF needs to be rebuilt for Rulebook Draft 6**; the source is the revised edition.
 
 The new teacher-first sequence introduces the objective, equipment, historical Salvo comparison, coordinate board, and three rule families before a complete modeled round with Adam and Eve. A suggested 45-minute lesson, common student mistakes, and a separate beginner score sheet support grades 6–8. The algebra levels remain optional.
 
@@ -27,7 +37,7 @@ In Level 1 the team knows the complete list of candidates. Both hits and misses 
 
 ## Read the mathematics
 
-The [paper](mirror-paper.pdf) develops the sum–product plane, rank and projective tests, exact expected scan costs, and optimal beginner strategies. Section 6 contains the solution to the beginner game. Section 7 connects the game to graph covers, matroids and Möbius transformations.
+The [paper](mirror-paper.pdf) develops the sum–product plane, rank and projective tests, exact expected scan costs, and optimal beginner strategies. Section 6 contains the solution to the beginner game. Section 7 connects the game to graph covers, matroids and Möbius transformations, including uniform matroids, degenerate conics, and mixed evidence. The existing PDFs precede the new sources and need rebuilding.
 
 | Files | Purpose |
 | --- | --- |
@@ -38,6 +48,9 @@ The [paper](mirror-paper.pdf) develops the sum–product plane, rank and project
 | [audit.py](audit.py) | Checks 16 numbered cases, scan minima and 84 General Bilinear proofs |
 | [strategy.py](strategy.py) | Solves the beginner decision trees and computes exact blind scan averages |
 | [print_cards.py](print_cards.py) | Generates or verifies all 52 illustrated cards |
+| [rival-curves-rules.tex](rival-curves-rules.tex) | Companion rulebook, includes dossier sheets and key |
+| [common-board.tex](common-board.tex), [playing-board.tex](playing-board.tex) | Shared TikZ macro and printable board |
+| [rival-dossiers.json](rival-dossiers.json), [rival-dossiers.tex](rival-dossiers.tex), [rival_audit.py](rival_audit.py) | Dossier data, printable cards, exact audit |
 
 ## Reproduce the results
 
@@ -47,6 +60,7 @@ Run from this directory with Python 3.9 or later. No third-party Python packages
 python3 audit.py
 python3 strategy.py
 python3 print_cards.py --check
+python3 rival_audit.py
 ```
 
 For a custom answer key, pass a symmetric test to the board helper. For example, the following prints every column of the cross through (2, 2). Check the proof requirements separately before using a new pattern.
@@ -58,7 +72,7 @@ python3 -c 'from print_cards import show; show(lambda x,y: x*y-2*(x+y)+4 == 0)'
 The generated card source is included. Only run `python3 print_cards.py` if you want to regenerate it. To compile with a TeX distribution providing pdfLaTeX, AMS classes, mathptmx, TikZ, geometry, booktabs and hyperref, run the following in a POSIX shell.
 
 ```sh
-for name in mirror-paper mirror-rules mirror-log; do
+for name in mirror-paper mirror-rules mirror-log rival-curves-rules playing-board; do
   for pass in 1 2 3; do
     pdflatex -halt-on-error "$name.tex" || exit 1
   done

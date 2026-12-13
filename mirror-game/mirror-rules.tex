@@ -6,7 +6,7 @@
 \definecolor{sea}{HTML}{016663}
 \definecolor{ink}{HTML}{153556}
 \newcommand{\credits}{ChatGPT (OpenAI) and Gemini (Neon, Google)}
-\newcommand{\edition}{Draft 5 / December 13, 2026}
+\newcommand{\edition}{Draft 6 / December 13, 2026}
 \newcommand{\board}[2]{\begin{tikzpicture}[scale=#1]
 \draw[gray!45,thin] (-5,-5) grid (5,5);
 \draw[ink] (-5,0)--(5,0) (0,-5)--(0,5);
@@ -28,6 +28,7 @@
 \newcommand{\sub}[1]{\par\smallskip{\large\color{sea}\bfseries #1}\par}
 \newcommand{\page}[1]{\newpage\heading{#1}}
 \newcommand{\boxit}[1]{\par\smallskip\noindent\fcolorbox{sea}{teal!5}{\parbox{.96\linewidth}{#1}}\par}
+\input{common-board.tex}
 \begin{document}
 {\huge\color{ink}\bfseries The Mirror Correspondence Game\par}
 {\Large\color{ink}Determining Symmetric Curves from Lattice Points\par}
@@ -91,6 +92,17 @@ These are independently drawn examples of the two kinds of chart.
 \sub{Historical source and reuse}
 Starex Novelty Company, Inc., \emph{Salvo} (1931), rules and charts, pp.~3--5 of the \href{https://gamecatalog.org/rules/StarexNoveltyCo_Salvo.pdf}{AGPI Game Catalog scan}. The \href{https://www.museumofplay.org/toys/battleship/}{Strong National Museum of Play} documents the connection to Battleship (1967).
 The 1931 U.S. publication enters the U.S. public domain no later than January 1, 2027; see \href{https://cspd.law.duke.edu/publicdomainday/2027}{Duke Law, Public Domain Day 2027}. The description and drawings here are newly written, not reproductions of the original text or artwork.
+
+\page{Salvo: a classroom activity}
+\sub{Objective, materials and setup}
+Find and sink the opposing fleet before yours is sunk. Work in pairs or two teams. Each team needs two copies of the common board (one for its private fleet, one for its guesses), a pencil and a screen or folder for privacy. Use the square interiors, not the intersections. Read A--J along the top and 1--10 down the right. A1 is upper left. Ignore the Cartesian labels and mirror line.
+Draw and label four ships: battleship B (4 squares), cruiser C (3), destroyers D1 and D2 (2 each). Use straight horizontal, vertical or diagonal runs of adjacent squares. Ships may touch but cannot overlap or extend off the board. Toss a coin for first move.
+\sub{Classroom rules and scoring}
+A round is one full game. On a turn announce distinct square addresses simultaneously, initially six. Do not reuse addresses previously called by your team. The defending team checks its private grid and reports the number of newly hit squares for each ship, without telling which individual guesses hit. Both teams record the salvo number; the defender marks damaged squares privately. A ship sinks when all its squares have been hit. On later turns subtract two shots for each lost battleship or cruiser and one for each lost destroyer from six. If fewer unused squares remain than the allowed salvo, call all remaining squares. Alternate turns until a fleet is sunk. The team with the surviving fleet wins; optionally record turns to victory. No stakes. These classroom conventions make record keeping explicit.
+\sub{A sample turn}
+Team Blue has B at B2--E2, C at G4--I6 diagonally, D1 at A8--A9 and D2 at F10--G10. Team Red calls B2, C2, A8, D5, H5, J9. Blue reports B: two, C: one, D1: one, D2: zero. Red records the six addresses and those counts, not individual hits. No ship has sunk, so Blue gets six shots next. If B later sinks, Blue's allowance drops to four on its following turn.
+\sub{Debrief}
+Ask which clues locate a square exactly and which merely restrict possibilities. For a short introductory lesson allow ten minutes, then compare clues even if neither fleet is sunk. Use a separate clean board for the Mirror game.
 
 \page{From Salvo to the Mirror game}
 \begin{center}\begin{tabular}{@{}p{.22\linewidth}p{.35\linewidth}p{.35\linewidth}@{}}
@@ -206,7 +218,7 @@ A cross at 3 would include $(3,3)$. The missing dot rules it out. No further tur
 \sub{Discussion and extension}
 Ask which scan students would choose next and why, whether empty scans can be informative, and whether a mirror partner supplies new arithmetic information. Ask them to invent a rule unchanged by swapping the coordinates.
 \sub{Where the mathematics comes from}
-Euphemia Lofton Haynes's 1943 doctoral dissertation concerned symmetric correspondences. This modern game is inspired by that subject, not a historical game attributed to Haynes. The following algebra levels show how a few lattice points can force an equation. See the companion mathematical paper for proofs and further connections.
+Euphemia Lofton Haynes's 1943 doctoral dissertation concerned symmetric correspondences. This modern game is inspired by that subject, not a historical game attributed to Haynes. The companion \href{https://github.com/wdjoyner/haynes/blob/main/mirror-game/rival-curves-rules.tex}{Rival Curves Game} begins after discovery: prune clues and certify that each kept clue is needed. The progression is Salvo (locate objects), Mirror Correspondence (identify rules), then Rival Curves (audit redundancy). The following algebra levels show how a few lattice points can force an equation. See the companion mathematical paper for proofs and further connections.
 \boxit{\textbf{Stop here for Level 1.} The following levels are optional. Copy the board and beginner score sheet on pages~\pageref{board} and~\pageref{beginledger}; the beginner deck begins on page~\pageref{begin}.}
 \page{Level 2 \hfill Finding two numbers}\label{advanced}
 \sub{What changes now?}
@@ -363,7 +375,7 @@ Start with $(2,4)$ and scan $x=0$ to find $(0,-2)$. The plotted dots are $(6,8)$
 
 \page{Playing board \hfill Copy for each team}\label{board}
 Level \hrulefill\quad Starting hit \hrulefill
-\begin{center}\board{1.31}{}\end{center}
+\begin{center}\commonboard{1.31}\end{center}
 \textbf{Use intersections.} Read $x$ across and $y$ up. Mark a hit with a dot and a miss with a cross. Ring hits on the diagonal line. The axes meet at $(0,0)$.
 
 Columns known completely \quad $-5\quad-4\quad-3\quad-2\quad-1\quad0\quad1\quad2\quad3\quad4\quad5$
