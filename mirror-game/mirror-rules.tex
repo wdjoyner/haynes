@@ -6,12 +6,12 @@
 \definecolor{sea}{HTML}{016663}
 \definecolor{ink}{HTML}{153556}
 \newcommand{\credits}{ChatGPT (OpenAI) and Gemini (Neon, Google)}
-\newcommand{\edition}{Draft 4 / December 12, 2026}
+\newcommand{\edition}{Draft 5 / December 13, 2026}
 \newcommand{\board}[2]{\begin{tikzpicture}[scale=#1]
 \draw[gray!45,thin] (-5,-5) grid (5,5);
 \draw[ink] (-5,0)--(5,0) (0,-5)--(0,5);
 \draw[sea,very thick] (-5,-5)--(5,5);
-\foreach \i in {-5,-3,-1,0,1,3,5}{
+\foreach \i in {-5,...,5}{
 \node[below,font=\small] at (\i,-5.1){$\i$};
 \node[left,font=\small] at (-5.1,\i){$\i$};}
 \node at (5.5,0){$x$};\node at (0,5.5){$y$};
@@ -35,38 +35,101 @@
 {\large A cooperative rulebook and printable kit \hfill \edition\par}
 \credits\\Edited by David Joyner
 \medskip\hrule
-\sub{Try a round before reading the rules}
-One player, the \textbf{Geometer}, knows a secret rule. One to four \textbf{Investigators} work together to find it. The diagonal from bottom left to top right is the mirror line. Every dot has a partner across it. The dot $(1,3)$ automatically gives you $(3,1)$.
+\sub{What is the game?}
+Imagine a detective mystery on a coordinate grid. One person hides a pattern of dots. Everyone else asks questions to discover the mathematical rule that creates those dots. If you know Battleship, you already know the idea of searching for hidden things on a grid. Here you are looking for a rule, not a fleet.
 
-For this puzzle the rule says that the two numbers always add to the same total. What is the total? Where does the mirror of $(-1,5)$ go? Which dot is its own mirror?
-\pairboards{\hits{1/3,3/1}}{Start with the two dots.}{\hits{1/3,3/1,-1/5,5/-1,0/4,4/0,2/2}\draw[sea,thick](2,2) circle (6pt);}{Check your finished board.}
-The total is four. The mirror is $(5,-1)$. Only $(2,2)$ sits on the mirror line. Fill in the whole pattern by choosing $x$ and calculating $4-x$. Skip answers outside the board.
-\boxit{\textbf{The challenge.} Can you explain the whole pattern with just one dot? Either starting dot gives the total. Its mirror repeats the same addition in reverse order.}
+\textbf{Objective.} Identify the hidden rule and its secret number, and explain why no other allowed rule fits. Try to do this in as few turns as possible.
 
-\sub{Ready for a secret rule?}
-For a first game, give the team a pencil and a copy of the board on page~\pageref{board}. Give the Geometer the beginner cards starting on page~\pageref{begin}. Keep the faces hidden. Read the next two pages together. You can play without algebra.
-\boxit{The starting puzzle gave you the kind of rule. In the next game even that is a secret.}
+\textbf{Players.} Two to five people. One is the Geometer, who holds the secret card and answers questions accurately. The other one to four are Investigators, who cooperate. The Geometer is not an opponent.
 
-\page{Your first game \hfill Read this together}
-The Geometer holds a card showing every correct dot, called a \textbf{hit}. Read the first number across and the second up. A \textbf{scan} tells you all the hits on one line. The line from bottom left to top right is the \textbf{mirror line}. Every point on it has two equal numbers.
+\sub{What you need}
+One playing board (page~\pageref{board}), a pencil, a beginner score sheet (page~\pageref{beginledger}), and the 36 beginner cards (starting on page~\pageref{begin}). Each card contains the secret rule and a picture of all its dots. No dice, calculator or computer is required.
+\pairboards{\hits{-1/5,0/4,1/3,2/2,3/1,4/0,5/-1}}{Example secret card: Sum 4.}{}{Investigators' blank board.}
+\boxit{\textbf{Start here.} Teachers: see page~\pageref{teacherstart}. Students: learn the board, read the quick-start rules on page~\pageref{quick}, and watch a whole game on page~\pageref{demo}. Level 1 is all you need for a middle school lesson. The algebra levels are optional.}
 
-The Geometer picks a beginner card. It has one of three rules. The numbers add to a secret total, their distance apart is fixed, or one of them always equals a fixed number. The team must discover which rule and which number.
-\sub{Play along with Adam and Eve}
-\textbf{Geometer.} My card is hidden. You have a blank board. Try to solve it in two turns.
+\page{Teacher's guide: before class}\label{teacherstart}
+\sub{Learning goals}
+Level 1 is intended for grades 6--8. Students practice signed coordinates, integer arithmetic, reflection, reasoning from positive and negative evidence, and explaining a conclusion by elimination. Review negative numbers as needed. No equation solving is required.
+\sub{Prepare the equipment}
+For 30 students, plan six groups of five. Print six complete beginner decks on opaque paper, cut apart the cards, and provide several copies of the board and beginner ledger (pages~\pageref{board} and~\pageref{beginledger}) per group. Alternatively, use dry-erase sleeves. Keep cards and the strategy key (page~\pageref{strategy}) hidden from Investigators. Select B13 for the demonstration, with a blank grid on a whiteboard or screen.
+\sub{A suggested 45-minute lesson}
+\begin{center}\begin{tabular}{@{}lp{.72\linewidth}@{}}
+\toprule Minutes & Activity\\\midrule
+0--5 & Introduce objective, equipment and Salvo or Battleship.\\
+5--10 & Review coordinates and mirror partners.\\
+10--15 & Introduce the three rule families and legal moves.\\
+15--20 & Demonstrate the entire Adam and Eve round.\\
+20--35 & Groups play several rounds and rotate roles.\\
+35--40 & Compare strategies; discuss empty scans.\\
+40--45 & Exit ticket: explain a mirror pair and eliminate a rule using a missing dot.\\
+\bottomrule\end{tabular}\end{center}
+\textbf{Differentiation.} Announce Sum first if needed and ask students to find only its number. Explain that this is a practice variation; return to the full deck when ready. For a challenge, ask whether two scans always suffice. Introduce par only after students can complete a round.
 
-\textbf{Adam.} Please scan column 1. What dots have first number 1?
+\textbf{Assessment.} Look for correct plotting, complete scan records, correctly reflected marks and logical elimination. Do not grade speed. Suggested grades and timings are provisional, not classroom-tested.
 
-\textbf{Geometer.} Only $(1,3)$. Put its mirror dot at $(3,1)$ for free.
-\pairboards{\scan{1}\hits{1/3,3/1}}{Turn 1. Only one hit in column 1.}{\hits{1/3,3/1,2/2}\draw[ink,thick](2,2)circle(6pt);}{Turn 2. Circle the mirror-line hit.}
-\textbf{Eve.} A distance of two would also give $(1,-1)$. That dot was missing. It could still be a total of four or a rule that one number must be three. Let's scan the mirror line.
+\page{Similar games: Salvo (1931)}\label{salvo}
+Salvo is a historical pencil-and-paper predecessor of Battleship, published in 1931 by Starex Novelty Company. It introduces searching for hidden locations using coordinates.
+\sub{How the original game works}
+Two players or teams each have two private ten-by-ten grids, labeled A--J and 1--10. On one grid, each places four ships of lengths 4, 3, 2 and 2 squares, in straight horizontal, vertical or diagonal lines. The other grid records guesses. Toss a coin to choose the starter.
 
-\textbf{Geometer.} Just $(2,2)$.
+A player initially calls six target squares together (a salvo). The opponent reports which ships were hit and how many hits each received, without identifying the successful squares. Players alternate. A ship sinks when all its squares have been hit. Losing a battleship or cruiser reduces future salvos by two shots; losing a destroyer reduces them by one. Play ends when a fleet is sunk. For classroom use omit the original stakes and use only the win condition.
+\begin{center}
+\begin{tikzpicture}[scale=.43]
+\foreach \off in {0,14}{
+\begin{scope}[shift={(\off,0)}]
+\draw[gray] (0,0) grid (10,10);
+\foreach \i/\l in {0/A,1/B,2/C,3/D,4/E,5/F,6/G,7/H,8/I,9/J}{\node[above,font=\scriptsize] at (\i+.5,10){\l};}
+\foreach \i in {1,...,10}{\node[left,font=\scriptsize] at (0,10.5-\i){\i};}
+\end{scope}}
+\foreach \x/\y in {1/2,2/2,3/2,4/2,6/5,7/6,8/7,0/8,0/9,5/0,6/0}{\fill[sea!40] (\x+.05,\y+.05) rectangle (\x+.95,\y+.95);}
+\foreach \x/\y in {1/2,2/2,2/4,4/5,8/6,9/8}{\node[font=\small] at (14.5+\x,\y+.5){1};}
+\node[below] at (5,-.5){Private fleet};
+\node[below] at (19,-.5){Record of salvo 1};
+\end{tikzpicture}
+\end{center}
+These are independently drawn examples of the two kinds of chart.
+\sub{Historical source and reuse}
+Starex Novelty Company, Inc., \emph{Salvo} (1931), rules and charts, pp.~3--5 of the \href{https://gamecatalog.org/rules/StarexNoveltyCo_Salvo.pdf}{AGPI Game Catalog scan}. The \href{https://www.museumofplay.org/toys/battleship/}{Strong National Museum of Play} documents the connection to Battleship (1967).
+The 1931 U.S. publication enters the U.S. public domain no later than January 1, 2027; see \href{https://cspd.law.duke.edu/publicdomainday/2027}{Duke Law, Public Domain Day 2027}. The description and drawings here are newly written, not reproductions of the original text or artwork.
 
-\textbf{Adam.} Neither number is three. The total must be four!
+\page{From Salvo to the Mirror game}
+\begin{center}\begin{tabular}{@{}p{.22\linewidth}p{.35\linewidth}p{.35\linewidth}@{}}
+\toprule & Salvo & Mirror Correspondence\\\midrule
+Hidden object & Fleet of ships & Mathematical rule\\
+Board & Squares A--J, 1--10 & Intersections, $-5$ to $5$\\
+Question & Group of target squares & Whole column or mirror line\\
+Reply & Hit counts by ship & Exact locations of all hits on line\\
+Goal & Sink the fleet & Prove the secret rule\\
+Players & Competing teams & Cooperating Investigators\\
+\bottomrule
+\end{tabular}\end{center}
+\textbf{Optional bridge.} Draw a few hidden dots on a private grid. Ask a student to name a location and report whether it contains a dot. Now offer a whole column at once. This is a simplified warm-up, not the original Salvo. In the Mirror game, a whole column is a legal move, and a rule connects the dots.
+\sub{Understand the board}
+Use the intersections, not the squares. In $(1,3)$ the first number means one unit right of the origin and the second three units up. Negative numbers go left or down.
+\pairboards{\hits{1/3,3/1,2/2}\draw[gray,dashed](1,3)--(3,1);\draw[sea,thick](2,2)circle(6pt);}{Mirror pair and self-mirror hit.}{\hits{1/3,3/1}\foreach \j in {-5,...,5}{\ifnum\j=3\else\node[font=\tiny] at (1,\j){$\times$};\node[font=\tiny] at (\j,1){$\times$};\fi}\scan{1}}{Column scan and mirror marks.}
+The diagonal from lower left to upper right is the mirror line. Swap the numbers to find a mirror partner: $(1,3)$ gives $(3,1)$; $(2,2)$ is its own partner. This works for hits and misses.
 
-\textbf{Geometer.} Correct. You ruled out both alternatives. Two scans, two turns. A correct answer is free.
+A \textbf{hit} is a point known to contain a dot; mark it with a filled dot. A \textbf{miss} is known to contain no dot; mark it with a small X. Leave unknown points blank. A \textbf{scan} reveals all hits on a chosen line, so every other point on it is a miss.
 
-\page{Level 1 \hfill The hidden rule}
+\textbf{Warm-up (not a round).} Find the partners of $(2,5)$, $(-3,1)$ and $(4,4)$. Answers: $(5,2)$, $(1,-3)$ and $(4,4)$.
+
+\page{Three kinds of secret rule}
+Each beginner card uses just one of these three kinds of rule. Recognize them before playing.
+\sub{Sum: add the numbers}
+For Sum 4, both $(1,3)$ and $(-1,5)$ are hits; $(1,2)$ is a miss.
+\sub{Step: find the distance between the numbers}
+For Step 2, subtract the smaller number from the larger. Both $(1,3)$ and $(1,-1)$ are hits; $(1,1)$ is a miss.
+\sub{Cross: one number must be the secret number}
+For Cross 3, either number must be three. Both $(1,3)$ and $(3,-5)$ are hits; $(2,2)$ is a miss.
+\begin{center}\begin{tabular}{ccc}
+\board{.38}{\hits{-1/5,0/4,1/3,2/2,3/1,4/0,5/-1}}&
+\board{.38}{\foreach \j in {-5,...,3}{\fill[ink](\j,{\j+2})circle(3pt) ({\j+2},\j)circle(3pt);}}&
+\board{.38}{\foreach \j in {-5,...,5}{\fill[ink](3,\j)circle(3pt) (\j,3)circle(3pt);}}\\
+Sum 4&Step 2&Cross 3
+\end{tabular}\end{center}
+\textbf{Practice.} Which of these three rules fit $(1,3)$? All three. Which fit $(2,2)$? Only Sum 4. The goal is to find a rule that fits every clue and exclude all the alternatives.
+
+\page{Quick-start rules: Level 1}\label{quick}
 \sub{Choose a card}
 One Geometer privately draws one of the 36 beginner cards. One to four Investigators share a blank board. Everyone knows the three possible kinds of rule, called \textbf{families}. All secret numbers are integers.
 \begin{itemize}
@@ -75,14 +138,32 @@ One Geometer privately draws one of the 36 beginner cards. One to four Investiga
 \item \textbf{Cross.} At least one number must equal the secret number, from $-5$ through $5$. A cross at 3 contains every dot in column 3 and every dot in row 3.
 \end{itemize}
 \sub{Take turns}
-Choose a speaker. Discuss each move together, then have the speaker choose one action. Pass that job clockwise after each turn.
+Choose a speaker. Discuss each move together, then have the speaker choose one action. Pass that job clockwise after each paid action. A round begins with a hidden card and a blank board. Keep that card until the round ends.
 \begin{enumerate}
 \item \textbf{Scan a column.} Say a number from $-5$ to $5$. The Geometer reads every hit in that column, including any you already know. An empty column is an answer too.
 \item \textbf{Scan the mirror line.} Ask for every hit with equal numbers.
 \item \textbf{Make a claim.} Give the rule and its number. Explain why every other possibility fails. Missing dots count as evidence.
 \end{enumerate}
-Mark hits with dots and misses with small crosses. Mirror both marks for free. A scan costs one turn even if you repeat it. A correct proof wins immediately. An incorrect or incomplete claim costs a turn. The Geometer asks you to try again without giving a new clue.
-\boxit{\textbf{Count discovery turns.} Write $D$ for the number of scans and unsuccessful claims so far. Start at zero. Aim for two turns, called par. If you go over, keep playing until you can explain your answer.}
+Mark hits with dots and misses with small crosses. Every unreported point on a scanned line is a confirmed miss. Mirror both marks for free; leave all other points unknown. A scan costs one turn even if you repeat it. A correct proof wins immediately. An incorrect or incomplete claim costs a turn. The Geometer asks you to try again without giving a new clue. A round ends with a correct explanation or when the team asks to see the answer. Reveal the card, record the score, rotate roles and start with a fresh board.
+\textbf{Score.} Start at zero. Each scan or unsuccessful claim adds one to the discovery-turn count $D$. A correct explanation wins for free. Once you know how to play, aim for two turns (par). Taking longer is fine.
+
+\page{Watch Adam and Eve play}\label{demo}
+The teacher is the Geometer and privately selects B13 (Sum 4). Adam and Eve are Investigators. Start with a blank board and a score of zero. Cover later pictures while demonstrating each step.
+\begin{center}\board{.40}{}\end{center}
+\sub{Play along with Adam and Eve}
+\textbf{Geometer.} My card is hidden. You have a blank board. Try to solve it in two turns.
+
+\textbf{Adam.} Please scan column 1. What dots have first number 1?
+
+\textbf{Geometer.} Only $(1,3)$. Mark it and its mirror $(3,1)$ for free. All other points on that column and its mirror row are misses.
+\pairboards{\scan{1}\hits{1/3,3/1}\foreach \j in {-5,...,5}{\ifnum\j=3\else\node[font=\tiny] at (1,\j){$\times$};\node[font=\tiny] at (\j,1){$\times$};\fi}}{After turn 1.}{\hits{1/3,3/1,2/2}\foreach \j in {-5,...,5}{\ifnum\j=3\else\node[font=\tiny] at (1,\j){$\times$};\node[font=\tiny] at (\j,1){$\times$};\fi\ifnum\j=2\else\node[font=\tiny] at (\j,\j){$\times$};\fi}\draw[ink,thick](2,2)circle(6pt);}{After turn 2.}
+\textbf{Eve.} Step 2 would also give $(1,-1)$, and Cross 1 would fill the column. Neither happened. Sum 4 and Cross 3 are still possible. Let's scan the mirror line.
+
+\textbf{Geometer.} Just $(2,2)$.
+
+\textbf{Adam.} Neither number is three. The total must be four!
+
+\textbf{Geometer.} Correct. Reveal B13. Two scans, two turns. A correct answer is free. The round is over; Adam can be the next Geometer.
 
 \page{Level 1 \hfill When nothing is something}
 \sub{A practice round with a known family}
@@ -109,7 +190,25 @@ Suppose the Geometer announces Cross and gives $(1,3)$ for free. Could the secre
 \end{center}
 A cross at 3 would include $(3,3)$. The missing dot rules it out. No further turn is needed.
 
-\page{Level 2 \hfill Finding two numbers}
+\page{Teacher's guide: after the demonstration}
+\sub{Common mistakes}
+\textbf{A dot is drawn inside a square.} Read the two axis numbers and mark the intersection.
+
+\textbf{A mirror partner is drawn by changing both signs.} Swap coordinates instead: $(1,3)$ becomes $(3,1)$, not $(-1,-3)$.
+
+\textbf{A blank point is treated as a miss.} A miss must be confirmed by a scan or reflection of a confirmed miss. Other points remain unknown.
+
+\textbf{A guess fits one dot.} Ask what other rules fit it and which clue rules them out. In Level 1 the candidates are the 36 possible cards, not arbitrary formulas.
+
+\textbf{The team thinks it must find every dot.} Stop when the secret rule is logically forced.
+
+\textbf{Students worry about too many turns.} Explain that speed is a later challenge, not the main goal.
+\sub{Discussion and extension}
+Ask which scan students would choose next and why, whether empty scans can be informative, and whether a mirror partner supplies new arithmetic information. Ask them to invent a rule unchanged by swapping the coordinates.
+\sub{Where the mathematics comes from}
+Euphemia Lofton Haynes's 1943 doctoral dissertation concerned symmetric correspondences. This modern game is inspired by that subject, not a historical game attributed to Haynes. The following algebra levels show how a few lattice points can force an equation. See the companion mathematical paper for proofs and further connections.
+\boxit{\textbf{Stop here for Level 1.} The following levels are optional. Copy the board and beginner score sheet on pages~\pageref{board} and~\pageref{beginledger}; the beginner deck begins on page~\pageref{begin}.}
+\page{Level 2 \hfill Finding two numbers}\label{advanced}
 \sub{What changes now?}
 Choose an algebra card numbered 5--8, 11, 13 or 14. Start with 7. The Geometer names the family and reads its equation below. Give the printed starting hit for free on a first play. Later, try a blank board. Keep the secret coefficients hidden.
 
@@ -223,9 +322,9 @@ Read a column from bottom to top on the small board. For a mirror scan follow th
 
 Count each paid origin question in $D$ too. Announce par only after the round for algebra cases to avoid revealing the card. Each pair of targets is for blank and seeded starts respectively. We round the mean random scan count up, with a minimum of one. These are provisional practice goals. A team can solve the puzzle even when it misses par.
 \sub{Teaching suggestions}
-Begin with addition and subtraction at Level 1. Move to Level 2 when the group can solve two simultaneous equations, then to Level 3 for graphing and elimination with three unknowns. Rough trial ages are 11+, 14+ and 16+. Try a round without adult coaching. Record the first unclear instruction, empty scans, starting hit, $D$ and explanation. Compare like starts on the same card.
+Begin with addition and subtraction at Level 1. Move to Level 2 when the group can solve two simultaneous equations, then to Level 3 for graphing and elimination with three unknowns. Suggested grades are 6--8, 8--10 and 10--12 respectively, depending on prerequisites. These are provisional. Try a round without adult coaching. Record the first unclear instruction, empty scans, starting hit, $D$ and explanation. Compare like starts on the same card.
 
-\page{Teacher's strategy key \hfill Spoilers}
+\page{Teacher's strategy key \hfill Spoilers}\label{strategy}
 \sub{Can you always solve the beginner game in two scans?}
 Yes. Ask for column $-2$. Read the complete reply before deciding what to do next. Here are all the possibilities.
 
@@ -275,7 +374,38 @@ Proof dots \hrulefill
 
 Award \hrulefill\quad Discovery turns \hrulefill
 
-\page{Investigator's ledger \hfill Copy as needed}
+\page{Beginner score sheet \hfill Copy for each round}\label{beginledger}
+Team \hrulefill\quad Geometer \hrulefill
+
+\textbf{Possible rules:} Sum ($-8$ to $8$), Step (1 to 8), Cross ($-5$ to $5$).
+
+Start with zero turns. Add one for each scan or unsuccessful claim. Record clues on the playing board and use this sheet to track your reasoning.
+\begin{center}
+\begin{tabular}{@{}p{.43in}p{1.45in}p{1.65in}p{2.25in}@{}}
+\toprule Turn & What did we ask? & What did we learn? & What can we rule out, and why?\\\midrule
+& & & \\\\[25pt]\hline
+& & & \\\\[25pt]\hline
+& & & \\\\[25pt]\hline
+& & & \\\\[25pt]\hline
+& & & \\\\[25pt]\hline
+& & & \\\\[25pt]\hline
+\end{tabular}
+\end{center}
+Our final answer (rule and number) \hrulefill
+
+Why only this rule fits:
+
+\medskip\hrulefill
+
+\medskip\hrulefill
+
+\medskip\hrulefill
+
+Total turns \hrulefill\qquad Solved? \hrulefill
+
+\textbf{Remember:} A miss is evidence; a blank point is not. A mirror partner is free. A correct claim is free.
+
+\page{Investigator's algebra ledger \hfill Copy as needed}
 Record any free starting hit at zero. Use a fresh line for each useful dot. Mark the rows you choose for the final proof.
 \begin{center}
 \begin{tabular}{p{.7in}p{1.35in}p{.85in}ccc}
