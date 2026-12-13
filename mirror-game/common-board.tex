@@ -1,6 +1,6 @@
 % Shared TikZ board: requires tikz. The argument is the grid unit in cm.
 \newcommand{\commonboard}[1]{%
-\begin{tikzpicture}[x=#1cm,y=#1cm]
+\begin{tikzpicture}[scale=#1]
 \draw[gray!65,thin] (-5,-5) grid (5,5);
 \draw[black,semithick] (-5,0)--(5,0) (0,-5)--(0,5);
 \draw[black,thick,dashed] (-5,-5)--(5,5);

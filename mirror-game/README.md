@@ -60,7 +60,7 @@ Run from this directory with Python 3.9 or later. No third-party Python packages
 python3 audit.py
 python3 strategy.py
 python3 print_cards.py --check
-python3 rival_audit.py
+python3 rival_audit.py --check
 ```
 
 For a custom answer key, pass a symmetric test to the board helper. For example, the following prints every column of the cross through (2, 2). Check the proof requirements separately before using a new pattern.
@@ -69,7 +69,7 @@ For a custom answer key, pass a symmetric test to the board helper. For example,
 python3 -c 'from print_cards import show; show(lambda x,y: x*y-2*(x+y)+4 == 0)'
 ```
 
-The generated card source is included. Only run `python3 print_cards.py` if you want to regenerate it. To compile with a TeX distribution providing pdfLaTeX, AMS classes, mathptmx, TikZ, geometry, booktabs and hyperref, run the following in a POSIX shell.
+The generated card sources are included. To regenerate the Rival Curves dossier cards and answer key, run `python3 rival_audit.py --generate`. Only run `python3 print_cards.py` if you want to regenerate it. To compile with a TeX distribution providing pdfLaTeX, AMS classes, mathptmx, TikZ, geometry, booktabs and hyperref, run the following in a POSIX shell.
 
 ```sh
 for name in mirror-paper mirror-rules mirror-log rival-curves-rules playing-board; do

@@ -145,5 +145,11 @@ if __name__ == "__main__":
         check(d)
     uniform_checks()
     print("All eight dossiers and nine numbered-case uniformity tests passed.")
+    target = ROOT/"rival-dossiers.tex"
     if "--generate" in argv:
-        (ROOT/"rival-dossiers.tex").write_text(render(), encoding="utf8")
+        target.write_text(render(), encoding="utf8")
+    if "--check" in argv:
+        def nonblank(s):
+            return [line.strip() for line in s.splitlines() if line.strip()]
+        assert nonblank(target.read_text(encoding="utf8")) == nonblank(render())
+        print("Printable dossiers match the audited data.")
