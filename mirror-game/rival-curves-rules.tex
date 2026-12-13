@@ -1,0 +1,180 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,booktabs,tikz}
+\IfFileExists{newtxmath.sty}{\usepackage{newtxtext,newtxmath}}{\usepackage{mathptmx}}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\input{common-board.tex}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\rivalgrid}[1]{\begin{tikzpicture}[scale=.43]
+\draw[gray!65](-5,-5)grid(5,5);
+\draw[thick](-5,0)--(5,0)(0,-5)--(0,5);
+\draw[dashed,thick](-5,-5)--(5,5);
+\foreach \i in {-5,...,5}{\node[below,font=\tiny] at(\i,-5){$\i$};\node[left,font=\tiny]at(-5,\i){$\i$};}
+#1\end{tikzpicture}}
+\newcommand{\rivalhits}[1]{\foreach \x/\y in {#1}{\fill(\x,\y)circle(3pt);}}
+\title{The Rival Curves Game\\\large A Mathematical Game of Independence and Redundancy}
+\author{ChatGPT (OpenAI) and Gemini (Neon, Google)\\Edited by David Joyner\\\small Referee: Claude (Anthropic), earlier companion drafts; new review pending}
+\date{Draft 1 / December 13, 2026}
+\begin{document}
+\maketitle
+\begin{center}\emph{Inspired by Euphemia Lofton Haynes's 1943 doctoral dissertation.}\end{center}
+\section{What is the game?}
+A detective has four clues but needs only two. Another detective has three clues and still cannot solve the mystery. Your job is to tell the difference.
+A \textbf{rival} is another allowed rule that fits the clues you have kept. If you can find a rival, the mystery is not yet settled.
+
+\textbf{Objective.} Find the hidden rule, throw away unnecessary clues, and show why every remaining clue matters.
+
+\textbf{Players.} Two to five: a Curator gives a dossier (a sheet of labeled true clues), a Prover proposes a minimal packet, and a Skeptic tries to defeat it. Remaining players help. The Curator checks the key. One person can also play alone.
+
+\textbf{Equipment.} Print the common board, ledger and dossier cards and keep the answer key private. For beginner play use the 36 existing beginner cards from the \href{https://github.com/wdjoyner/haynes/tree/main/mirror-game}{Mirror Correspondence printable kit} (B01--B36), or make a list of the 36 rules below. No dice or calculator are required.
+\begin{center}
+\rivalgrid{\rivalhits{1/3,3/1,2/2}} \qquad
+\rivalgrid{\rivalhits{1/3,3/1,2/2}\draw[very thick](2,2)circle(6pt);}
+\end{center}
+The reflected dots tell the same story. The ring marks a new clue. The game begins with evidence already supplied, not with a search.
+
+\clearpage
+\section{Beginner rules (grades 6--8)}
+\subsection*{Learn the possible rules}
+Every card belongs to one of three families. The secret number is an integer.
+\begin{itemize}
+\item Sum: add the coordinates. The total is fixed, from $-8$ through $8$ (17 cards).
+\item Step: subtract the smaller coordinate from the larger. The distance is fixed, from 1 through 8 (8 cards).
+\item Cross: at least one coordinate equals the secret number, from $-5$ through $5$ (11 cards).
+\end{itemize}
+A hit belongs to a pattern. A miss does not. A blank point says nothing. Plot intersections, not squares. Swapping coordinates preserves every beginner pattern.
+\subsection*{Set up and take turns}
+Put all 36 candidate cards face up. The Curator chooses a beginner dossier and reads its clues aloud. Only the Curator reads the answer key.
+\begin{enumerate}
+\item The Prover plots the clues and crosses out cards that contradict any clue. If more than one card remains, report that the dossier is insufficient.
+\item Try removing one clue. Restore all 36 candidate cards and test only the clues still kept. If exactly the same one remains, discard the clue. Otherwise restore it and name a surviving rival.
+\item Repeat until a full pass finds no more deletions. A discarded clue is not false. It is simply not used in this proof.
+\item State the answer and read the kept packet. For every kept clue, the Skeptic challenges its necessity by covering it. Find a rival fitting every other kept clue but contradicting the covered one. Write it on the ledger.
+\item The Curator checks the proof, rivals and score. Reveal the key, rotate roles and start a fresh dossier.
+\end{enumerate}
+\textbf{Scoring.} Earn two points for a correct unique answer, one for each discarded clue in a determining packet, and one for each valid necessity witness. No points are awarded for an invalid packet until corrected. Never score a clue twice. If every kept clue is necessary, the packet is inclusion-minimal. In an optional shortest-packet contest, the smallest valid packet wins ties. No time limit.
+
+\subsection*{Three ways to play}
+Cooperative: Prover and Skeptic share the score and help each other.
+Solitaire: cover the key and alternate the roles yourself.
+Competitive: the Prover submits a packet and a claim of minimality. The Skeptic gets one point for a valid rival refuting uniqueness, or one point for a valid proof that a claimed necessary clue can actually be removed. Award at most one point per challenged claim. A rival fitting all the other clues is evidence \emph{for} necessity, not against it. The Prover receives the ordinary score for a correct final packet after at most one repair. Swap roles for the next dossier; after two rounds the larger total wins. Use matched dossiers of the same difficulty when possible.
+
+\clearpage
+\section{Watch Adam and Eve play}
+The teacher hands them dossier B1. A: hit $(1,3)$; B: hit $(2,2)$; C: hit $(3,1)$. The full packet fits only Sum 4.
+
+\textbf{Adam.} A fits Sum 4, Step 2, Cross 1 and Cross 3. B fits Sum 4 and Cross 2. Only Sum 4 fits both.
+
+\textbf{Eve.} Then C is just the mirror of A. Let's cross it out.
+\begin{center}
+\begin{tabular}{cc}
+\rivalgrid{\rivalhits{1/3,3/1,2/2}}&
+\rivalgrid{\foreach \i in {-5,...,5}{\fill(2,\i)circle(2pt) (\i,2)circle(2pt);}}\\
+Packet A, B, C & Rival: Cross 2
+\end{tabular}
+\end{center}
+\textbf{Eve.} Cover A. Cross 2 fits B but not A. So A must stay.
+
+\textbf{Adam.} Cover B. Step 2 fits A but misses $(2,2)$. So B must stay.
+
+\textbf{Teacher.} Correct: AB is minimal. Two points for the answer, one for discarding C, and two for necessity witnesses. Score five.
+
+\textbf{Try B2 next.} Its missing dots can eliminate rivals. A is the hit $(1,3)$; B is the miss $(1,-1)$; C is the miss $(3,3)$; D is the miss $(1,1)$. A leaves four candidates. B removes Step 2 and Cross 1; C removes Cross 3. Keep ABC and discard D. Without A, Sum $-8$ fits both misses. Without B, Step 2 fits A and C. Without C, Cross 3 fits A and B. All three kept clues are necessary.
+
+\clearpage
+\section{Advanced rules: the Redundancy Audit}
+\subsection*{The announced model}
+The Curator names the family printed on the dossier. A rival may use any real coefficients in that family, not merely coefficients from the numbered cards. Use the same roles, deletion rule, scoring and ledger. Instead of eliminating finite cards, solve the equations contributed by the kept clues.
+
+Let $s=x+y$, $p=xy$, and $q=x^2+y^2$.
+\begin{center}
+\begin{tabular}{lll}\toprule
+Family&Equation&Coefficient order\\\midrule
+Bilinear&$p+bs+c=0$&$(b,c)$\\
+Circle&$q+vs+w=0$&$(v,w)$\\
+Conic&$q+ap+bs+c=0$&$(a,b,c)$\\
+\bottomrule\end{tabular}
+\end{center}
+The six algebra dossiers use hits and, in A6, a confirmed linear structural condition. A structural condition describes a coefficient of the polynomial, not merely the visible board.
+
+\subsection*{A round}
+Solve the entire dossier first. If it leaves a free parameter, exhibit two solutions and report that the dossier is insufficient. Otherwise propose a smaller packet. Check whether it still forces the same coefficients.
+For a necessity challenge, cover one kept clue only. The rival must satisfy every other kept condition and violate the covered one. It need not fit discarded clues. A false basis is a packet with the expected number of rows but deficient rank. To challenge a false basis, exhibit another model satisfying every clue in it. Failure to find a rival is not proof of uniqueness. Use elimination or rank.
+For a dependency challenge, give a linear relation between the rows or equivalent elimination showing that an equation follows from others.
+
+\textbf{Preparation.} Review simultaneous equations before A1 and A2. Review plotting and determinants or row reduction before A3--A6. A1 and A2 are gentle practice; A3 tests ordinary conics; A4 is a false basis; A5 contrasts degenerate conics; A6 mixes evidence types.
+
+\clearpage
+\section{Worked advanced rounds}
+\subsection*{A1: product four}
+A $(1,4)$, B $(2,2)$ and C $(-2,-2)$ give respectively
+\[
+5b+c=-4,\quad 4b+c=-4,\quad -4b+c=-4.
+\]
+The first two give $b=0$, $c=-4$. Discard C. With A covered, $(b,c)=(1,-8)$ fits B but not A. With B covered, $(1,-9)$ fits A but not B. Thus AB is a minimal packet. Score five. Any of the three pairs would work equally well.
+
+\subsection*{A4: three clues that fail}
+A $(-1,5)$, B $(0,4)$ and C $(1,3)$ all have sum 4. Their products are $-5,0,3$. D $(-2,-2)$ has sum $-4$ and product 4.
+\begin{center}
+\begin{tikzpicture}[x=.52cm,y=.42cm]
+\draw[->](-5.6,0)--(5.7,0)node[right]{$s$};
+\draw[->](0,-6)--(0,5.3)node[above]{$p$};
+\draw[thick,dashed](4,-5.6)--(4,4);
+\draw[thick] (4,-5)--(4,0)--(-4,4)--cycle;
+\foreach \x/\y/\l in {4/-5/A,4/0/B,4/3/C,-4/4/D}{\fill(\x,\y)circle(3pt)node[above right]{\l};}
+\end{tikzpicture}
+\end{center}
+ABC are collinear. Substitution in $s^2+(a-2)p+bs+c=0$ gives $a=2$ and $4b+c=-16$. Both $s^2-16=0$ and $s^2+s-20=0$ fit ABC. The latter fails D. Thus ABC is a false basis.
+
+Keeping ABD fixes $a=2$, then $4b+c=-16$ and $-4b+c=-16$. Thus $b=0$, $c=-16$. C is redundant. Cover A: $(4,1,-20)$ fits BD. Cover B: $(10,9,-12)$ fits AD. Cover D: $(2,1,-20)$ fits AB. Each rival violates the covered clue. Score six. ABC form a circuit: three dependent rows, every pair independent.
+
+\subsection*{A6: a structural shortcut}
+A and B give $6a+5b+c=-13$ and $3a+4b+c=-10$. Clue D is $b=0$. Subtract to obtain $3a=-3$, then $a=-1$ and $c=-7$. Keep ABD and discard C.
+If D is covered, $(0,-3,2)$ fits A and B but has $b\ne0$. If A is covered, $(-2,0,-4)$ fits BD. If B is covered, $(-2,0,-1)$ fits AD. These three witnesses certify minimality. Score six.
+
+\clearpage
+\section{Why the audit works}
+Each linear hit supplies a row of coefficients and a right side: Bilinear $(s,1)$ with $-p$, Circle $(s,1)$ with $-q$, Conic $(p,s,1)$ with $-q$. The Conic structural clue $b=0$ supplies $(0,1,0)$ with right side zero.
+For consistent evidence, full column rank means the solution is unique. Otherwise a nonzero vector in the kernel can be added to the solution to obtain another. Finitely many consistent misses cannot restore uniqueness in an unrestricted real linear model: along a kernel direction avoid the finitely many parameter values where a miss becomes a hit.
+
+A row is redundant relative to the others if it belongs to their span. Consistency ensures its right side is implied too. A \textbf{basis} is a maximal independent subset. When rank is full it is a minimal determining packet. A \textbf{circuit} is a minimally dependent subset.
+
+Distinct mirror orbits on a fixed Bilinear or Circle target have different sums. Thus any two are independent. In Conic, if $a\ne2$, the transformed points lie on a quadratic graph in $s$ and no line contains three of them. When $a=2$ the graph description fails. A4 has three points on one vertical line. A5 has two on each of two vertical lines, so every triple is independent. Degeneracy alone does not imply dependence.
+
+A finite board can be symmetric under sign reversal without the polynomial being even. For example $q+s/2=0$ has only $(0,0)$ on the integer board but $b=1/2$. Never replace a board observation by $b=0$ without a polynomial-level guarantee.
+
+Cross clues are a different logical problem. In the Cross family, $(1,3)$ leaves $h=1$ or 3; $(1,4)$ leaves $h=1$ or 4. Together they force $h=1$. A diagonal hit $(1,1)$ alone does the same. The two-hit and one-hit minimal packets have different sizes, unlike vector matroid bases. Do not apply the rank test to this parametrization.
+
+\clearpage
+\section{Teacher guide}
+\textbf{Before class.} Prepare one board and ledger per group, one copy of the 36 possible cards or rule list per beginner group, and the cut-out dossiers. Keep the key private. For 30 students use six groups of five. Review signed coordinates and the three families.
+
+\textbf{Suggested 45-minute lesson.} Spend five minutes explaining the objective and roles, five on the candidate cards, ten on B1, fifteen on B2 and role rotation, five comparing packets, and five on an exit ticket. Ask students which clue they removed and why, and which rival proves that a kept clue matters. For advanced classes, substitute A1 or A4 after the basic round. Timing and grades are suggestions, not tested outcomes.
+
+\textbf{Common errors.} A rival that fails another kept clue does not count. Two reflected hits may be two marks but never two independent rows. A minimal packet need not be the unique smallest packet in finite or nonlinear models. A miss is not a hit equation. A board pattern and its polynomial are not the same object.
+
+\textbf{Progression.} Salvo locates hidden objects. Mirror Correspondence locates enough evidence to determine a hidden rule. Rival Curves starts with evidence and tests which pieces are essential. All use the common grid, but Salvo marks squares and the mathematical games mark intersections. The classroom Salvo activity appears in the companion Mirror rulebook.
+
+\clearpage
+\section{Blank ledger (copy for each round)}
+Dossier \hrulefill\quad Family \hrulefill
+\begin{center}\commonboard{.72}\end{center}
+\begin{center}
+\begin{tabular}{@{}p{.65in}p{1.5in}p{3.2in}@{}}\toprule
+Clue&Keep or discard?&Reason or rival\\\midrule
+A&&\\[16pt]\hline B&&\\[16pt]\hline C&&\\[16pt]\hline D&&\\[16pt]\hline
+\end{tabular}
+\end{center}
+Target and proof: \hrulefill\par
+Score \hrulefill\quad Prover \hrulefill\quad Skeptic \hrulefill
+
+\clearpage
+\input{rival-dossiers.tex}
+\clearpage
+\section*{Acknowledgments and historical context}
+Gemini (Neon, Google) contributed the uniform-matroid observation and Redundancy Audit concept. ChatGPT (OpenAI) developed the proofs, beginner adaptation, dossiers, common board and audit. David Joyner directed and edited the project. Claude (Anthropic) refereed earlier Mirror drafts; review of this new rulebook is pending. AI review is not independent certification. See the revision log for details.
+
+The dissertation title, \emph{Determination of Sets of Independent Conditions Characterizing Certain Special Cases of Symmetric Correspondences} (Catholic University of America, 1943), is documented in the \href{https://books.google.com/books?id=TFc7AQAAIAAJ}{Google Books catalog}. Its indexed terms include binary quartics, apolarity and invariants. The present finite-lattice models are modern analogues of the question of independent conditions, not a reconstruction of Haynes's results or teaching methods. The full dissertation was not consulted for this draft.
+\end{document}
