@@ -1,6 +1,6 @@
 # Three games inspired by Euphemia Lofton Haynes
 
-*Determining Symmetric Curves from Lattice Points* · Paper Draft 6 · Rulebook Draft 6 · Rival Curves Draft 1 · December 13, 2026
+*Determining Symmetric Curves from Lattice Points* · Paper Draft 7 · Rulebook Draft 6 · Rival Curves Draft 1 · December 13, 2026
 
 One player knows a secret pattern on an 11 × 11 grid. The rest of the team asks to see a whole column or the diagonal. A hit at (1, 3) gives a second dot at (3, 1) for free. Can the team explain why only one rule fits?
 
