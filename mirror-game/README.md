@@ -37,7 +37,7 @@ In Level 1 the team knows the complete list of candidates. Both hits and misses 
 
 ## Animation project: Mirror Play
 
-[Mirror Play](https://github.com/wdjoyner/pam/tree/main/projects/mirror-play) is the companion educational film project in the PAM repository. Its [technical design (Draft 1)](https://github.com/wdjoyner/pam/blob/main/projects/mirror-play/docs/design.tex) plans two narrated demonstrations: Sum 4 and the shifted hyperbola with an empty column. The Haynes repository remains the mathematical source of truth and will own the renderer-independent game engine and mathematical trace contract. PAM will own choreography, audio timing, tablet displays and film rendering. The planning source is available; implementation and visual testing are pending.
+[Mirror Play](https://github.com/wdjoyner/pam/tree/main/projects/mirror-play) is the companion educational film project in the PAM repository. Its [technical design (current draft)](https://github.com/wdjoyner/pam/blob/main/projects/mirror-play/docs/design.tex) plans two narrated demonstrations: Sum 4 and the shifted hyperbola with an empty column. The Haynes repository remains the mathematical source of truth and will own the renderer-independent game engine and mathematical trace contract. PAM will own choreography, audio timing, tablet displays and film rendering. The planning source is available; implementation and visual testing are pending.
 
 ## Read the mathematics
 
