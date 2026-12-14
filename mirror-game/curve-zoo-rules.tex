@@ -26,7 +26,8 @@
 \or \zplot{0:360}{1.5*cos(3*\t)*cos(\t)}{1.5*cos(3*\t)*sin(\t)}
 \or \zplot{0:360}{1.5*cos(5*\t)*cos(\t)}{1.5*cos(5*\t)*sin(\t)}
 \or \zplot{0:360}{cos(\t)+.5*cos(2*\t)}{sin(\t)-.5*sin(2*\t)}
-\or \zplot{-1:1}{2.4*\t^2/(1+\t^2)}{2.4*\t^3/(1+\t^2)}
+% Parenthesize signed plot parameters before exponentiation in PGF math.
+\or \zplot{-1:1}{2.4*(\t)^2/(1+(\t)^2)}{2.4*(\t)^3/(1+(\t)^2)}
 \or \zpoly{3}
 \or \zpoly{4}
 \or \zpoly{5}
