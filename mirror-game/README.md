@@ -1,6 +1,6 @@
-# Three games inspired by Euphemia Lofton Haynes
+# Four games inspired by Euphemia Lofton Haynes
 
-*Symmetry and Points on Curves* · Paper Draft 8 · Rulebook Draft 6 · Rival Curves Draft 1 · December 13, 2026
+*Symmetry and Points on Curves* · Paper Draft 8 · Rulebook Draft 6 · Rival Curves Draft 1 · Curve Zoo Draft 1 · December 14, 2026
 
 One player knows a secret pattern on an 11 × 11 grid. The rest of the team asks to see a whole column or the diagonal. A hit at (1, 3) gives a second dot at (3, 1) for free. Can the team explain why only one rule fits?
 
@@ -11,9 +11,10 @@ This modern game draws inspiration from Euphemia Lofton Haynes's 1943 doctoral d
 
 ## Educational progression
 
-**Salvo → Mirror Correspondence → Rival Curves.** Locate hidden objects, determine hidden mathematical rules, then decide which clues are essential. The [common playing board source](playing-board.tex) uses the same grid for all three: Salvo uses square interiors (A–J across the top, 1–10 along the right); the mathematical games use intersections (−5 through 5 on the bottom and left). Print separate copies.
+**Salvo → Curve Zoo → Mirror Correspondence → Rival Curves.** Locate hidden objects, identify hidden drawings, determine hidden mathematical rules, then decide which clues are essential. The [common playing board source](playing-board.tex) uses the same grid for Salvo, Mirror Correspondence and Rival Curves: Salvo uses square interiors (A–J across the top, 1–10 along the right); the mathematical games use intersections (−5 through 5 on the bottom and left). Print separate copies.
 
 - Salvo (1931): the revised Mirror rulebook includes a classroom adaptation, sample turn, fleet placement and grouped-hit recording.
+- [Curve Zoo](curve-zoo-rules.tex), Draft 1: two competitive players alternate vertical and horizontal scans of a secret continuous geometric drawing. The first correct identification wins; a wrong guess forfeits the player's next scheduled turn. Three catalogs: Regular Polygon Zoo (12 entries), Curve Zoo (20 entries), and Trig Curve Zoo (16 entries). A separate continuous-coordinate board is included in the rulebook. The deltoid and cuspidal cubic arc connect the game to the Haynes curve code; lemniscate and roses are modern companion examples. The source is ready for review, not yet compiled or play-tested.
 - Mirror Correspondence: discover a hidden rule through scans.
 - [Rival Curves Game](rival-curves-rules.tex), Draft 1: prune a supplied dossier, find rival models, and prove the necessity of kept clues. Beginner players use all 36 existing cards as candidates; advanced players work in real-coefficient families. Eight printable dossiers include two beginner and six algebra puzzles, with a separate answer key. Claude's review of this new material is pending.
 
@@ -53,6 +54,7 @@ The [paper](mirror-paper.pdf) develops the sum–product plane, rank and project
 | [strategy.py](strategy.py) | Solves the beginner decision trees and computes exact blind scan averages |
 | [print_cards.py](print_cards.py) | Generates or verifies all 52 illustrated cards |
 | [rival-curves-rules.tex](rival-curves-rules.tex) | Companion rulebook, includes dossier sheets and key |
+| [curve-zoo-rules.tex](curve-zoo-rules.tex) | Curve Zoo rulebook, three illustrated catalogs, exact definitions, worked round, printable board and ledger |
 | [common-board.tex](common-board.tex), [playing-board.tex](playing-board.tex) | Shared TikZ macro and printable board |
 | [rival-dossiers.json](rival-dossiers.json), [rival-dossiers.tex](rival-dossiers.tex), [rival_audit.py](rival_audit.py) | Dossier data, printable cards, exact audit |
 
@@ -76,7 +78,7 @@ python3 -c 'from print_cards import show; show(lambda x,y: x*y-2*(x+y)+4 == 0)'
 The generated card sources are included. To regenerate the Rival Curves dossier cards and answer key, run `python3 rival_audit.py --generate`. Only run `python3 print_cards.py` if you want to regenerate it. To compile with a TeX distribution providing pdfLaTeX, AMS classes, mathptmx, TikZ, geometry, booktabs and hyperref, run the following in a POSIX shell.
 
 ```sh
-for name in mirror-paper mirror-rules mirror-log rival-curves-rules playing-board; do
+for name in mirror-paper mirror-rules mirror-log rival-curves-rules curve-zoo-rules playing-board; do
   for pass in 1 2 3; do
     pdflatex -halt-on-error "$name.tex" || exit 1
   done

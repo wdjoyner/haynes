@@ -1,0 +1,476 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{mathptmx}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{microtype,booktabs,tabularx,array,tikz}
+\usepackage[hidelinks]{hyperref}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+\definecolor{vertical}{RGB}{37,113,83}
+\definecolor{horizontal}{RGB}{45,95,165}
+\definecolor{ink}{RGB}{24,26,31}
+\definecolor{sitegray}{RGB}{110,110,110}
+\newcommand{\zplot}[3]{\draw[ink,thick] plot[domain=#1,samples=241,variable=\t] ({#2},{#3});}
+\newcommand{\zpoly}[1]{%
+  \pgfmathtruncatemacro{\lastv}{#1-1}%
+  \draw[ink,thick,line join=round] (0:1.5)
+  \foreach \j in {1,...,\lastv}{-- ({360*\j/#1}:1.5)} -- cycle;%
+}
+% Sampled artwork illustrates exact definitions; it is not an intersection oracle.
+\newcommand{\zshape}[1]{%
+\ifcase#1\relax
+\or \draw[ink,thick] (0,0) circle (1.5);
+\or \draw[ink,thick] (0,0) ellipse (1.5 and 1);
+\or \zplot{0:360}{1.5*cos(\t)/(1+sin(\t)^2)}{1.5*sin(\t)*cos(\t)/(1+sin(\t)^2)}
+\or \zplot{0:360}{1.5*cos(3*\t)*cos(\t)}{1.5*cos(3*\t)*sin(\t)}
+\or \zplot{0:360}{1.5*cos(5*\t)*cos(\t)}{1.5*cos(5*\t)*sin(\t)}
+\or \zplot{0:360}{cos(\t)+.5*cos(2*\t)}{sin(\t)-.5*sin(2*\t)}
+\or \zplot{-1:1}{2.4*\t^2/(1+\t^2)}{2.4*\t^3/(1+\t^2)}
+\or \zpoly{3}
+\or \zpoly{4}
+\or \zpoly{5}
+\or \zpoly{6}
+\or \zpoly{7}
+\or \zpoly{8}
+\or \zplot{0:360}{1.5*cos(2*\t)*cos(\t)}{1.5*cos(2*\t)*sin(\t)}
+\or \zplot{-180:180}{\t/120}{sin(\t)}
+\or \zplot{-180:180}{\t/120}{cos(\t)}
+\or \zplot{0:360}{1.5*sin(\t)}{1.5*sin(2*\t)}
+\or \zplot{0:360}{1.5*sin(2*\t)}{1.5*sin(3*\t)}
+\or \zplot{0:360}{.75*(1+cos(\t))*cos(\t)}{.75*(1+cos(\t))*sin(\t)}
+\fi
+}
+\newcommand{\zmini}[3]{%
+\begin{minipage}[t]{.235\linewidth}\centering
+\begin{tikzpicture}[scale=.61]
+\draw[gray!30,step=.5] (-1.5,-1.5) grid (1.5,1.5);
+\draw[gray!65] (-1.7,0)--(1.7,0) (0,-1.7)--(0,1.7);
+\draw[gray!55] (-1.75,-1.75) rectangle (1.75,1.75);
+\zshape{#1}
+\end{tikzpicture}\par
+{\small\textbf{#2}\par #3\par}
+\end{minipage}\hfill
+}
+\newcommand{\zooboard}{%
+\draw[gray!24,step=.5] (-5,-5) grid (5,5);
+\draw[gray!55,step=1] (-5,-5) grid (5,5);
+\draw[->] (-5.2,0)--(5.45,0) node[right] {$x$};
+\draw[->] (0,-5.2)--(0,5.45) node[above] {$y$};
+\draw[thick] (-5,-5) rectangle (5,5);
+\foreach \i in {-5,...,5}{
+  \node[font=\scriptsize,below] at (\i,-5.1) {$\i$};
+  \node[font=\scriptsize,left] at (-5.1,\i) {$\i$};
+}
+}
+\title{\textbf{Curve Zoo}\\[.3em]\large A competitive game of invisible ink and geometric discovery}
+\author{ChatGPT (OpenAI)\\ \small Editor: David Joyner}
+\date{Draft 1 --- December 14, 2026}
+\begin{document}
+\maketitle
+\begin{center}
+\emph{A modern companion to the Mirror Correspondence Game, inspired by the mathematics of Euphemia Lofton Haynes.}
+\end{center}
+\begin{abstract}
+This AI-aided rulebook develops David Joyner's proposal for a two-player geometric guessing game. Players take turns scanning a shared plane containing a secret curve or polygon drawn in invisible ink. Every geometric intersection with the chosen line becomes visible. The first correct identification wins. Three fixed zoos offer regular polygons, mixed curves including examples connected to Haynes's mathematical work, and trigonometric curves. The templates, turn rules and worked example define a prototype. The artwork is illustrative; a certified intersection atlas, software referee, strategy audit and classroom play tests remain future work.
+\end{abstract}
+\tableofcontents
+
+\section{The game in one minute}
+Imagine a drawing made with invisible ink. You and your opponent have a catalog of all possible drawings. A referee secretly selects one. You do not know which one.
+
+Player 1 is the \textbf{Column Hunter}. On a turn, choose a vertical line, such as $x=-2.5$. Every point where that line touches the drawing turns black. Player 2 is the \textbf{Row Hunter}. On a turn, choose a horizontal line, such as $y=3$. Both players see all discoveries. After your own scan, you may name a catalog entry. If you are right, you win. If you are wrong, you miss your next scheduled turn. You may also pass on guessing.
+
+You are not asked to derive the equation or prove that the answer is unique. You can take a risk and guess early. Your opponent may benefit from your scan, so choose wisely.
+
+\subsection{Which zoo should we play?}
+Choose one of the three catalogs. Each drawing has a name, a fixed size, an orientation and a location.
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}l r X@{}}
+\toprule
+Zoo & Entries & Suggested starting audience\\
+\midrule
+Regular Polygon Zoo & 12 & Students learning polygon names, coordinates and symmetry\\
+Curve Zoo & 20 & Students familiar with circles, curves and simple graphs\\
+Trig Curve Zoo & 16 & Students exploring polar and parametric curves\\
+\bottomrule
+\end{tabularx}
+\end{center}
+These are suggested progressions, not measured difficulty levels. The trigonometric zoo is more advanced in mathematical vocabulary, but it is not yet known to require more scans or give closer games under optimal play. For a first lesson, use the four-entry practice zoo in Section~\ref{sec:example}.
+
+\section{Equipment and setup}\label{sec:setup}
+For a table game, you need two players, a neutral referee, one shared coordinate board, a ruler or transparent scanning strip, two colored pencils for query lines, a black pencil for hits, a public catalog and a turn ledger. A software referee can replace the neutral referee. The referee must not be one of the competing players.
+
+\subsection{The board}
+The playing region is the continuous square
+\[
+\mathcal B=[-5,5]\times[-5,5].
+\]
+The grid is a ruler, not a restriction on the points of an object. The legal query coordinates in the standard version are
+\[
+L=\{k/2:k=-10,-9,\ldots,10\}.
+\]
+There are 21 possible vertical lines and 21 possible horizontal lines. Half-unit coordinates give a reasonable first prototype without permitting an unbounded number of scans.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.57]
+\zooboard
+\draw[sitegray,dashed,thick] (-4,1) rectangle (-1,4);
+\draw[sitegray,dashed,thick] (1,-4) rectangle (4,-1);
+\fill[sitegray] (-2.5,2.5) circle (.075) node[above left] {$A$};
+\fill[sitegray] (2.5,-2.5) circle (.075) node[below right] {$B$};
+\end{tikzpicture}
+\caption{The public board. The site boxes are guides, not parts of the secret drawing. Print an identical copy for the referee if using paper.}
+\label{fig:board}
+\end{figure}
+
+\subsection{The catalog and two sites}
+Every standard drawing is a translated copy of a local template in Sections~\ref{sec:polygon}--\ref{sec:trig}. There are two possible sites:
+\[
+A=(-5/2,5/2),\qquad B=(5/2,-5/2).
+\]
+If a template has local coordinates $(u,v)$ and its site is $(a,b)$, its board coordinates are
+\[
+(x,y)=(a+u,b+v).
+\]
+Each template lies inside $[-1.5,1.5]^2$. The two site boxes therefore have disjoint projections on both coordinate axes. A scan can encounter at most one site. This reduces the danger that a single opening scan distinguishes every candidate, although a lucky opening guess or a singleton reply can still win immediately. Sites are public, as are template sizes and orientations. No player or referee may translate, scale or rotate a selected drawing at will.
+
+A complete entry ID is its catalog prefix, template number and site letter, such as \texttt{P02-A}. Two copies of a template at different sites are different entries. If players want a shape-name-only game instead, use the one-site classroom variant in Section~\ref{sec:variants}; do not silently change what a guess means.
+
+\subsection{Choose a secret}
+Agree on the zoo before the round. Display all its entries, including both sites. Make one opaque slip for each complete ID, mix them and let the referee draw one uniformly, or use a uniform software choice. Keep the chosen ID hidden until the round ends. The referee privately prepares the exact drawing at the chosen site and a means of answering all legal lines. Do not select a fresh drawing in response to a scan.
+
+Assign the Column Hunter and Row Hunter and choose which player starts. Record these assignments. Start with no scans, no eliminated entries and no penalty flags. The referee keeps the same secret even after an incorrect guess.
+
+\section{Complete rules}\label{sec:rules}
+Here is the complete turn procedure. All information supplied by scans or incorrect guesses is public. Neither player has a private evidence board.
+
+\subsection{Scheduled turns}
+Players have alternating scheduled slots. A player owing a forfeiture skips that slot, clears the penalty and takes no other action. The opponent then gets their next scheduled slot. Thus one wrong guess can give the opponent two active turns in succession. If both owe a forfeiture, clear each on its own skipped slot and resume normal play.
+
+On an active turn:
+\begin{enumerate}
+\item \textbf{Choose a scan.} The Column Hunter selects an unused $x=a$ with $a\in L$. The Row Hunter selects an unused $y=b$ with $b\in L$. A line is used once per round; vertical and horizontal lines with the same numerical coordinate are different lines.
+\item \textbf{Reveal.} The referee announces the complete intersection of the secret drawing with that line, within the board. Mark every new point or overlapping segment in black. Keep old black marks. Record the line and its entire answer, including an empty answer or already known points.
+\item \textbf{Optionally guess.} Name exactly one complete catalog ID not previously rejected. The referee answers only \emph{correct} or \emph{incorrect}. A correct guess immediately wins the round. An incorrect guess is publicly crossed out and sets one forfeiture flag for the guessing player's next scheduled slot. The current scan is not undone. If you decline to guess, simply end your turn.
+\end{enumerate}
+No one may guess during the opponent's slot, interrupt an answer, or make a second guess on the same active turn. A wrong guess does not transfer the right to guess immediately to the opponent; it changes the candidate list and the next scheduled turns.
+
+An invalid action, such as an out-of-range scan or an already rejected ID, is corrected before proceeding. It is not a legal wrong guess and carries no additional penalty. The referee must not reveal whether an invalid input would have found the secret.
+
+\subsection{When scans run out}
+If all lines available to an active player have been used, that player takes a guess-only turn and must name an entry not previously rejected. If both directions have no unused lines, the same rule applies. Since every wrong guess removes one entry and the true one is never removed, a finite catalog ensures the game terminates. Skipped slots do not count as scans. Even if one candidate remains, an eligible player must formally identify it to win.
+
+\subsection{Geometric intersections, not lattice hits}
+The secret entry is a subset $X\subseteq\mathcal B$. The reply to a vertical scan is
+\[
+R_x(a;X)=X\cap\{(x,y):x=a\},
+\]
+and the horizontal reply is defined analogously.
+\begin{itemize}
+\item Reveal \emph{all} real intersections, including noninteger and irrational coordinates. A scan is a whole line within the board, not an individual point guess.
+\item Only the boundary of a polygon is inked. Its filled interior is not part of the object.
+\item Count a tangency, cusp, vertex or self-intersection once as a geometric point. Do not count root multiplicities or multiple parameter values.
+\item If a scan overlaps an edge or straight segment, reveal the entire overlapping closed segment. Report its endpoints and that the intervening points are included. Combine duplicate points and overlapping intervals into their set union.
+\item Empty scans are real evidence. Mark the queried line in its player's color or record it in the ledger, but do not put a black cross at every point of the line.
+\item Only the scanned portion becomes visible. No automatic reflection, rotation, interpolation, joining of isolated dots or tracing of the hidden curve is permitted. A player may infer such facts privately or explain them, but they are not additional black marks.
+\end{itemize}
+The referee's answer is exact by definition. In a computer version, intersection decisions must use exact or certified root comparisons, not visual proximity or pixel color. A paper overlay is an illustration or measurement aid, not an exact oracle. For a prototype table game the referee can consult the formulas, a graphing utility with checked roots, or prepared answers. If two replies cannot be distinguished confidently at the available drawing precision, the referee must resolve them from the definitions or declare that round void, rather than round distinct replies into equality. A certified answer atlas for every permitted line is a planned production aid, not supplied in this draft.
+
+\subsection{Winning and scoring}
+The first correct full ID wins, even if several candidates remained before that guess. No proof is required. Reveal the complete drawing and show the chosen ID after the win.
+
+For a match, play an even number of rounds. Switch directions and starting player across rounds so that both people experience each direction and each starting role. A four-round block can give each player both roles with each starting status. Award one point per win. Ties in the match may stand. Keep a secondary record of actual scans, guesses and forfeitures for discussion, not as a tiebreak unless agreed before play.
+
+\section{A complete practice round}\label{sec:example}
+Use a small teaching catalog with four entries: circle at A, ellipse at A, square at A, and circle at B. These are the templates G01, G02, G09 and G01 at the indicated sites, defined in Section~\ref{sec:mixed}. The square has vertices on the local coordinate axes (a diamond in the usual grid orientation). Adam is the Column Hunter and Eve is the Row Hunter.
+
+The referee secretly chooses G01-A, the circle
+\[
+(x+5/2)^2+(y-5/2)^2=9/4.
+\]
+Adam scans $x=-5/2$. The response is
+\[
+(-5/2,1),\qquad (-5/2,4).
+\]
+The ellipse would give $y=1.5,3.5$, and the circle at B would give no points. The circle and the square at A both fit. Adam decides not to guess.
+
+Eve scans $y=3$. The actual response is
+\[
+(-5/2-\sqrt{2},3),\qquad(-5/2+\sqrt{2},3).
+\]
+The square would give $x=-7/2,-3/2$. Eve now names G01-A and wins. No extra point at a nonqueried location changes color.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.57]
+\zooboard
+\draw[vertical,thick] (-2.5,-5)--(-2.5,5);
+\draw[horizontal,thick] (-5,3)--(5,3);
+\draw[gray,densely dotted] (-2.5,2.5) circle (1.5);
+\foreach \x/\y in {-2.5/1,-2.5/4}{\fill[ink] (\x,\y) circle (.12);}
+\fill[ink] ({-2.5-sqrt(2)},3) circle (.12);
+\fill[ink] ({-2.5+sqrt(2)},3) circle (.12);
+\end{tikzpicture}
+\caption{The practice round after two scans. The dotted circle is a teaching overlay, shown only after the reveal. During play the four black points and two colored query lines are all that appears.}
+\label{fig:round}
+\end{figure}
+Alternatively Adam could gamble on the square after his first scan. His wrong guess would remove G09-A and give Eve the next active turn. If the round continued, Adam would skip his next scheduled slot. This is a risk, not an extra way of buying a scan.
+
+\subsection{Two more examples of replies}
+For the same circle, a vertical scan $x=-1$ is tangent and reveals just $(-1,5/2)$. A scan of $x=0$ has no intersection at all. These examples show why a scan need not return two points.
+
+\section{Regular Polygon Zoo}\label{sec:polygon}
+This is the simplest catalog. A regular polygon has equal side lengths and equal angles. Every template is the boundary of a regular $m$-gon inscribed in a circle of radius $3/2$ about the local origin. Its first vertex is $(3/2,0)$. The vertices, in order, are
+\[
+\left(\frac32\cos\frac{2\pi j}{m},
+      \frac32\sin\frac{2\pi j}{m}\right),
+\qquad j=0,\ldots,m-1.
+\]
+Connect adjacent vertices by straight segments, including the last to the first. For $m=4$ this gives a square with vertices on the coordinate axes, not an axis-aligned square.
+
+\subsection{Public reference sheet}
+Each local template occurs once at A and once at B, giving 12 distinct entries. The diagrams have the same local scale. No extra orientation choices are allowed.
+
+\medskip\noindent
+\zmini{8}{P01}{Triangle}
+\zmini{9}{P02}{Square}
+\zmini{10}{P03}{Pentagon}
+\zmini{11}{P04}{Hexagon}
+\par\medskip\noindent
+\zmini{12}{P05}{Heptagon}
+\zmini{13}{P06}{Octagon}
+\par\medskip
+For example, P03-B means the pentagon translated to B. Knowing that the regular pentagon has five vertices may help a player reason about the scans, but the scan need not meet a vertex.
+
+\subsection{Teacher's note}
+A query line crosses a convex polygon boundary at zero, one or two isolated points, unless it contains an edge. A player should not identify a polygon solely by counting two intersections. Instead compare their positions, distances and the behavior of multiple lines. This teaches the difference between a useful invariant and a complete identifier. The shapes here include potentially close scan answers. A paper-only session should use the referee's checked coordinate answers as needed.
+
+\section{Curve Zoo: the mixed catalog}\label{sec:mixed}
+The main game has ten local templates, each at two sites, for 20 entries. It combines school geometry with an introduction to algebraic curves and Haynes's mathematical work.
+
+\subsection{Public reference sheet}
+\noindent
+\zmini{1}{G01}{Circle}
+\zmini{2}{G02}{Ellipse}
+\zmini{3}{G03}{Lemniscate}
+\zmini{4}{G04}{Three-petal rose}
+\par\medskip\noindent
+\zmini{5}{G05}{Five-petal rose}
+\zmini{6}{G06}{Deltoid}
+\zmini{7}{G07}{Cuspidal cubic arc}
+\zmini{8}{G08}{Triangle}
+\par\medskip\noindent
+\zmini{9}{G09}{Square}
+\zmini{10}{G10}{Pentagon}
+\par\medskip
+
+\subsection{Exact local definitions}
+The table fixes the drawings. Angles are in radians. Parametric curves include every image point for the stated interval, not just those sampled in the illustrations. The origin in these formulas is the chosen site's center.
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\toprule
+ID & Definition in local coordinates $(u,v)$\\
+\midrule
+G01 & $u^2+v^2=9/4$\\
+G02 & $4u^2/9+v^2=1$\\
+G03 & $(u^2+v^2)^2=\frac94(u^2-v^2)$ (Bernoulli lemniscate)\\
+G04 & $r=\frac32\cos(3\theta)$, $0\le\theta\le2\pi$\\
+G05 & $r=\frac32\cos(5\theta)$, $0\le\theta\le2\pi$\\
+G06 & $u=\cos t+\frac12\cos(2t)$,
+       $v=\sin t-\frac12\sin(2t)$, $0\le t\le2\pi$\\
+G07 & $u=\frac{12t^2}{5(1+t^2)}$,
+       $v=\frac{12t^3}{5(1+t^2)}$, $-1\le t\le1$\\
+G08 & Triangle, as P01\\
+G09 & Square, as P02\\
+G10 & Pentagon, as P03\\
+\bottomrule
+\end{tabularx}
+\end{center}
+For polar curves, $(u,v)=(r\cos\theta,r\sin\theta)$, including negative $r$. The G03 illustration uses the equivalent parametrization
+\[
+u=\frac{(3/2)\cos t}{1+\sin^2t},\qquad
+v=\frac{(3/2)\sin t\cos t}{1+\sin^2t},
+\quad 0\le t\le2\pi.
+\]
+In G07 the parameter restriction and scale are part of the card. Do not extend it to the whole unbounded cubic. For example, a scan may meet the cusp or either of the two arc endpoints.
+
+\subsection{Haynes's corner: curves with a history}\label{sec:haynes}
+Euphemia Lofton Haynes's 1943 dissertation, \emph{Determination of Sets of Independent Conditions Characterizing Certain Special Cases of Symmetric Correspondences} \cite{Ha43}, investigates algebraic conditions on correspondences. The companion repository's \texttt{haynes\_curves.py} \cite{GJ26}, a Python port of the Goins--Joyner Sage code, records rational plane curves from that work. It provides a more specific connection than simply including familiar conics.
+
+The circle is a scaled version of the port's entry \emph{Conic Section}. G06 is a half-size copy of the deltoid model of Haynes's three-cusped quartic from Chapters 4 and 7. In the port, a projective change of coordinates takes her quartic to
+\[
+x=2\cos t+\cos(2t),\qquad
+y=2\sin t-\sin(2t).
+\]
+Our card scales both coordinates by one half. A cusp is a singular point on a curve where two branches meet with a common tangent in a pointed configuration. The deltoid has three real cusps and is a fourth-degree algebraic curve. G07 is a scaled, finite arc of the entry \emph{Cuspidal Cubic} in the same port, whose homogeneous parametrization is
+\[
+[t^2:t^3:1+t^2].
+\]
+Dehomogenizing and scaling gives the formula in the catalog. These cards introduce cubic and quartic curves rather than restricting the zoo to conics.
+
+The lemniscate is a classical figure-eight quartic. The rose curves are modern companion examples that invite comparison of loops, repeated origins and different symmetry groups. We have not checked a primary-source page of Haynes's dissertation establishing that the lemniscate or rose curves occur there. Do not present them as her own examples or discoveries. Likewise, the deltoid and cubic arc above are adapted game cards, not facsimiles of dissertation figures. No claim is made that Haynes played Curve Zoo.
+
+\subsection{Post-game discovery questions}
+After revealing G06, ask students to identify its three cusps and compare it with a triangle. Why are two shapes that look roughly triangular still distinguishable by a scan? After revealing G07, ask whether a scan through its cusp returns one point or more than one root counted with multiplicity. For G03, ask why the crossing at the center is one point. The answer concerns geometric points, not the number of times a parameter reaches a location.
+
+For an older group, display a curve and its tangent lines. Haynes's work involves more than the particular scanning problem, including algebraic conditions and projective geometry. The deltoid provides a concrete starting point for a separate lesson using the existing Haynes animation and curve code \cite{GJ26}. A lesson on tangent lines is not a required game move.
+
+\section{Trig Curve Zoo}\label{sec:trig}
+The third version has eight local templates at each of the two sites, for 16 entries. It introduces sine and cosine graphs, polar roses, a cardioid and Lissajous curves. Trigonometric vocabulary is optional during play: students may use the public drawings instead of solving the formulas.
+
+\subsection{Public reference sheet}
+\noindent
+\zmini{4}{T01}{Three petals}
+\zmini{14}{T02}{Four petals}
+\zmini{5}{T03}{Five petals}
+\zmini{15}{T04}{Sine arc}
+\par\medskip\noindent
+\zmini{16}{T05}{Cosine arc}
+\zmini{17}{T06}{Lissajous 1:2}
+\zmini{18}{T07}{Lissajous 2:3}
+\zmini{19}{T08}{Cardioid}
+\par\medskip
+
+\subsection{Exact local definitions}
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\toprule
+ID & Definition in local coordinates\\
+\midrule
+T01 & $r=\frac32\cos(3\theta)$\\
+T02 & $r=\frac32\cos(2\theta)$\\
+T03 & $r=\frac32\cos(5\theta)$\\
+T04 & $u=\frac{3t}{2\pi}$, $v=\sin t$, $-\pi\le t\le\pi$\\
+T05 & $u=\frac{3t}{2\pi}$, $v=\cos t$, $-\pi\le t\le\pi$\\
+T06 & $u=\frac32\sin t$, $v=\frac32\sin(2t)$\\
+T07 & $u=\frac32\sin(2t)$, $v=\frac32\sin(3t)$\\
+T08 & $r=\frac34(1+\cos\theta)$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+Use $0\le\theta,t\le2\pi$ except for the two arcs with explicit intervals. For the standard roses $r=a\cos(k\theta)$ with positive integer $k$, the petal count is $k$ when $k$ is odd and $2k$ when $k$ is even \cite{OS16}. Thus T02 is a four-petal rose, not a two-petal rose. The shared site is a translation, not a rotation of the rose. The sine and cosine arcs are finite graphs and are not extended periodically beyond their printed endpoints.
+
+A good classroom question is whether several curves pass through the same local origin. Even when two shapes share a point or a complete scan reply, a different scan may distinguish them. Unlike Mirror Correspondence, no proof of parameter uniqueness is required.
+
+\section{Strategy and mathematical background}\label{sec:strategy}
+The game offers a lesson in choosing experiments. Let $\mathcal Z$ be the finite catalog and let $\mathcal C\subseteq\mathcal Z$ be the entries still consistent with the public record. Initially $\mathcal C=\mathcal Z$. For a legal query line $\ell$ and observed intersection set $S$, replace $\mathcal C$ by
+\[
+\mathcal C'=\{X\in\mathcal C:X\cap\ell=S\}.
+\]
+After a wrong identification $Y$, additionally delete $Y$. The secret remains in $\mathcal C$ unless an answer or record is wrong. Players need not maintain this list physically, but crossing out impossible catalog IDs is encouraged.
+
+A query partitions $\mathcal C$ into blocks whose entries have identical replies. A balanced partition tends to be informative. With a uniform initial choice and a fixed public transcript, the posterior is uniform on compatible entries, provided the players' choices depend only on public information and independent randomness. A guess of a remaining entry has conditional success probability $1/|\mathcal C|$ under that assumption.
+
+The competitive objective is not the same as minimizing scans in a cooperative search. A highly informative scan may give the opponent a nearly certain win if the current player does not guess or cannot identify the answer. A wrong guess removes a candidate but costs the next scheduled slot. The other player's scan orientation and pending forfeitures therefore matter. These are reasons to study a game tree rather than just a decision tree.
+
+\subsection{Why there are two sites}
+No vertical or horizontal scan can intersect both site boxes. Consequently, at the opening, a scan leaves at least all templates at the unscanned site consistent with an empty answer. In particular no first scan is a guaranteed identification for the full standard catalogs. This is a simple design safeguard against trivial first-move wins, not a proof of fairness.
+
+For stronger analysis, a state can be represented by the remaining IDs, used vertical lines, used horizontal lines, player to act, and both pending-forfeiture flags. A later pure Python game-tree solver can compare scan choices and guesses and calculate first-player and directional advantages. Before publishing the catalogs as balanced decks, audit exact intersection signatures for all 42 legal lines, check that every pair of entries is separable by at least one line, and test optimal and novice play. The finite fallback rule in Section~\ref{sec:rules} makes every round terminate even before that audit is completed.
+
+\section{Variants and relationship to other games}\label{sec:variants}
+The standard rules should be learned before changing them. In a one-site classroom version, place all templates at the local origin and guess the template ID alone. This is often a faster introduction, but some opening scans may uniquely identify every entry. Use the four-entry practice zoo for a guided first round. In an advanced version, allow quarter-unit query coordinates, or construct a certified answer atlas for another fixed finite menu. Adding rotated or scaled templates changes the catalog and needs a new distinguishability audit.
+
+A proof variant requires the winner to explain why every other entry is excluded. This is intentionally \emph{not} standard Curve Zoo: it changes the goal from risk-taking identification to deduction. Conversely, allowing either player to scan in either direction removes the asymmetric query roles. A private-evidence variation changes the information structure and should be treated as a different game.
+
+\subsection{The educational progression}
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}l X X@{}}
+\toprule
+Game & Goal & Mathematical emphasis\\
+\midrule
+Salvo & Locate hidden objects & Coordinates, spatial search\\
+Curve Zoo & Identify a catalog drawing first & Geometric intersections, classification, information and strategy\\
+Mirror Correspondence & Discover and prove a hidden rule & Symmetric correspondences, independent conditions, algebra\\
+Rival Curves & Find necessary clues in a dossier & Redundancy, rival models and certificates\\
+\bottomrule
+\end{tabularx}
+\end{center}
+Mirror Correspondence uses integer lattice hits, mirror deductions and a proof requirement \cite{CG26}. Curve Zoo uses all real intersections with a line, does not automatically reveal mirror partners, and rewards the first correct identification. Its catalog may contain nonsymmetric shapes and nonalgebraic arcs. The two games are complementary, not interchangeable.
+
+\subsection{Animation and software prospects}
+A shared board, public query history, colored lines and accumulating black marks suit an invisible-ink animation. A renderer can reuse the public event and choreography ideas in Mirror Play \cite{MP26}. Unlike the cooperative Mirror game, Curve Zoo needs events for guesses, public candidate rejection, scheduled forfeitures and victory. Its exact intersection payload must support algebraic or other certified real coordinates and closed intervals, not merely integer lattice points or rational coefficients.
+
+The pure mathematical engine should not depend on Manim or PAM. A software referee must be validated independently of its graphical output. A first implementation can precompute intersections for the finite menu using exact or certified methods, store normalized answer sets, and compare candidate signatures. The sine and cosine arcs at rational horizontal query coordinates may require certified transcendental representations or exact symbolic values. Do not force all coordinates into a rational-only trace schema. This is a proposed implementation direction, not an assertion that the existing Mirror Play engine supports it.
+
+\section{Printable ledger and board}
+Print the following page for each round. The catalog pages in Sections~\ref{sec:polygon}--\ref{sec:trig} are public. Use the exact definitions to prepare the referee's private drawing at the chosen site. A checked intersection atlas and separately printable secret master sheets remain future additions.
+
+\clearpage
+\begin{center}
+{\Large\bfseries Curve Zoo playing board}\\[.5em]
+Zoo: \rule{2in}{.4pt}\quad Round: \rule{.6in}{.4pt}\\[.5em]
+Column Hunter: \rule{1.3in}{.4pt}\quad Row Hunter: \rule{1.3in}{.4pt}
+\end{center}
+\begin{center}
+\begin{tikzpicture}[scale=1.17]
+\zooboard
+\draw[sitegray,dashed] (-4,1) rectangle (-1,4);
+\draw[sitegray,dashed] (1,-4) rectangle (4,-1);
+\node[font=\small,sitegray] at (-2.5,4.25) {A};
+\node[font=\small,sitegray] at (2.5,-4.25) {B};
+\end{tikzpicture}
+\end{center}
+\noindent Vertical scans used: \rule{.68\linewidth}{.4pt}\\[.6em]
+Horizontal scans used: \rule{.63\linewidth}{.4pt}\\[.6em]
+Incorrect IDs: \rule{.72\linewidth}{.4pt}\\[.6em]
+Winner and secret ID: \rule{.62\linewidth}{.4pt}
+
+\clearpage
+\subsection{Turn ledger}
+Use one row for each scheduled slot, including a skipped slot. Record the complete reply on the back or on a separate sheet if it contains many intersections. For example, an empty reply is an answer, not a missing entry.
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}r l l X l@{}}
+\toprule
+Slot & Player & Scan / skip & Reply & Guess / outcome\\
+\midrule
+1 & & & & \\[1.0em]\hline
+2 & & & & \\[1.0em]\hline
+3 & & & & \\[1.0em]\hline
+4 & & & & \\[1.0em]\hline
+5 & & & & \\[1.0em]\hline
+6 & & & & \\[1.0em]\hline
+7 & & & & \\[1.0em]\hline
+8 & & & & \\[1.0em]\hline
+9 & & & & \\[1.0em]\hline
+10 & & & & \\[1.0em]\hline
+11 & & & & \\[1.0em]\hline
+12 & & & & \\[1.0em]\hline
+\bottomrule
+\end{tabularx}
+\end{center}
+\noindent Pending forfeiture (erase when consumed): Column $\square$\quad Row $\square$.
+
+\section{Glossary}
+\begin{description}
+\item[Candidate.] A catalog entry not ruled out by the public evidence.
+\item[Cardioid.] A one-cusped polar curve, such as $r=a(1+\cos\theta)$.
+\item[Cusp.] A pointed singularity of a curve, such as the tips of a deltoid.
+\item[Deltoid.] A three-cusped curve traced by a point on a circle rolling inside a circle of triple its radius.
+\item[Forfeiture.] The loss of a player's next scheduled slot after a wrong legal guess.
+\item[Intersection.] The set of points common to two geometric objects.
+\item[Lemniscate.] A figure-eight curve; this game uses Bernoulli's lemniscate.
+\item[Lissajous curve.] A parametric curve whose coordinates are sinusoidal functions, often with different frequencies.
+\item[Parametric curve.] A set of points described by two functions of a common parameter.
+\item[Polar curve.] A curve described by a radial coordinate and an angle.
+\item[Regular polygon.] A polygon with equal sides and equal interior angles.
+\item[Rose curve.] A polar curve with petal-like loops, such as $r=a\cos(k\theta)$.
+\item[Scan.] A query revealing the full intersection with one allowed line.
+\item[Site.] One of the two fixed translations of a local template.
+\item[Tangency.] Contact of a line with a curve in its tangent direction; count the geometric point once.
+\item[Zoo.] The finite public catalog of permitted drawings.
+\end{description}
+
+\section{Acknowledgments}
+David Joyner originated the competitive invisible-ink game, its alternating scan directions and wrong-guess penalty. He proposed the mixed zoo, lemniscate and rose curves, Regular Polygon Zoo and Trig Curve Zoo. ChatGPT drafted the rules, template catalogs, examples and historical qualifications. The Haynes curve parametrizations and deltoid model come from the Goins--Joyner code and its documented Python port. The authors of the earlier Mirror Correspondence materials and Mirror Play plan contributed context for this companion game. No independent referee or classroom test has yet reviewed this rulebook.
+
+\begin{thebibliography}{9}
+\bibitem{Ha43} E. L. Haynes, \emph{Determination of Sets of Independent Conditions Characterizing Certain Special Cases of Symmetric Correspondences}, Ph.D. dissertation, Catholic University of America, 1943. \href{https://www.proquest.com/docview/301885049/}{ProQuest catalog}.
+\bibitem{GJ26} E. Goins and D. Joyner, Haynes thesis curve code, as documented in the Python port. \url{https://github.com/wdjoyner/haynes/blob/main/haynes_curves.py}.
+\bibitem{CG26} ChatGPT and Gemini, \emph{The Mirror Correspondence Game} and \emph{Rival Curves Game}, edited by D. Joyner. \url{https://github.com/wdjoyner/haynes/tree/main/mirror-game}.
+\bibitem{OS16} OpenStax, \emph{Precalculus}, section on polar graphs (rose curves and lemniscates). \url{https://openstax.org/books/precalculus/pages/8-4-polar-coordinates-graphs}.
+\bibitem{MP26} ChatGPT and Gemini, \emph{Mirror Play: Animating Mathematical Games Inspired by Euphemia Lofton Haynes}, edited by D. Joyner, Draft 3. \url{https://github.com/wdjoyner/pam/tree/main/projects/mirror-play}.
+\end{thebibliography}
+\end{document}
