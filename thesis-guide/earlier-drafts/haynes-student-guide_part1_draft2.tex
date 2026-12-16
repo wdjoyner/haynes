@@ -1,0 +1,2262 @@
+%%% A Student's Guide to Haynes's 1943 Thesis.  Part I.  Draft 2.
+%%% 2026-12-16.  Compiles with pdflatex (12pt, Times, letter).
+
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{exercise}{Exercise}[section]
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\T}{\mathcal{T}}
+\setlist{itemsep=2pt,topsep=4pt}
+
+\title{Two Ways to Count\\[4pt]
+\large A Student's Guide to Euphemia Lofton Haynes's 1943 Thesis\\[2pt]
+Part I: Haynes's Thesis\\[2pt]
+Draft 2}
+\author{Claude (Anthropic)\\ drafted at the request of David Joyner}
+\date{December 16, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This guide was drafted by Claude (Anthropic's Fable 5.2 model) at the
+request and under the direction of David Joyner. See the Acknowledgments
+for details. It explains the doctoral thesis of Euphemia Lofton Haynes,
+\emph{Determination of Sets of Independent Conditions Characterizing
+Certain Special Cases of Symmetric Correspondences} (The Catholic
+University of America, 1943), to a reader who knows projective coordinates
+in the plane but has not met invariant theory. Every technical term is
+defined, illustrated, and compared with something simpler, and two familiar
+curves, the deltoid and the lima\c{c}on, serve as running examples. All five
+of Haynes's cases are worked through. Along the way we go beyond the
+thesis in three respects: we give the complete invariant of the
+correspondence in her first three cases; we prove one theorem that
+explains both of her hypotheses; and we answer the question with which
+the thesis ends.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}
+
+\subsection{How many numbers?}
+
+You know that two points determine a line. Another way to say this is that
+it takes two numbers to pick out a line: its slope and its intercept, for
+instance. A circle takes three: two for the center and one for the radius.
+Haynes's thesis asks the same kind of question about more complicated
+objects. How many numbers does it take to pick out a curve of a given
+kind? And how many does it take to pick out a certain relation among the
+points of such a curve?
+
+There are really two counts here. Of the three numbers that pick out a
+circle, none describes its \emph{shape}: any circle can be moved and
+resized to match any other. An ellipse is different. After it has been
+moved, turned and resized there is one number left over, the ratio of its
+two axes. That number is its shape.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{scope}[shift={(0,0)},scale=0.55]
+\draw[thick,domain=0:360,samples=181,variable=\t]
+ plot ({2*cos(\t)+cos(2*\t)},{2*sin(\t)-sin(2*\t)});
+\end{scope}
+\begin{scope}[shift={(3.4,-0.3)},scale=0.3,rotate=40]
+\draw[thick,domain=0:360,samples=181,variable=\t]
+ plot ({2*cos(\t)+cos(2*\t)},{2*sin(\t)-sin(2*\t)});
+\end{scope}
+\begin{scope}[shift={(6.3,0.1)},scale=0.42,rotate=-25]
+\draw[thick,domain=0:360,samples=181,variable=\t]
+ plot ({2*cos(\t)+cos(2*\t)},{2*sin(\t)-sin(2*\t)});
+\end{scope}
+\node at (3.2,-2.0) {three deltoids: one shape};
+\begin{scope}[shift={(-0.6,-4.3)},scale=0.75]
+\draw[thick,domain=0:360,samples=181,variable=\t]
+ plot ({(0.5+cos(\t))*cos(\t)},{(0.5+cos(\t))*sin(\t)});
+
+\end{scope}
+\begin{scope}[shift={(2.6,-4.3)},scale=0.75]
+\draw[thick,domain=0:360,samples=181,variable=\t]
+ plot ({(1+cos(\t))*cos(\t)},{(1+cos(\t))*sin(\t)});
+
+\end{scope}
+\begin{scope}[shift={(6.2,-4.3)},scale=0.75]
+\draw[thick,domain=0:360,samples=181,variable=\t]
+ plot ({(1.5+cos(\t))*cos(\t)},{(1.5+cos(\t))*sin(\t)});
+
+\end{scope}
+\node at (-0.1,-5.9) {\small $b/a=\tfrac12$};
+\node at (3.2,-5.9) {\small $b/a=1$};
+\node at (6.7,-5.9) {\small $b/a=\tfrac32$};
+\node at (3.2,-6.7) {three lima\c{c}ons $r=b+a\cos\theta$: three shapes};
+\end{tikzpicture}
+\caption{Counting shape. A deltoid, like a circle, has no shape number.
+A lima\c{c}on has one, the ratio $b/a$.}
+\label{fig:shapes}
+\end{figure}
+
+Figure~\ref{fig:shapes} shows the two curves that will accompany us. The
+\emph{deltoid} is the curve traced by a point on a small circle rolling
+inside a circle three times as large. All deltoids are alike: once
+position, direction and size are discounted, nothing is left. The
+\emph{lima\c{c}on} $r=b+a\cos\theta$ is familiar from polar coordinates.
+Lima\c{c}ons are not all alike. One with an inner loop cannot be resized
+into one with a dimple. The ratio $b/a$ is left over, and it is the shape.
+
+Haynes counts in this way, with one change: she allows more drastic
+alterations than moving and resizing. She allows any \emph{projective}
+change of coordinates, the kind of distortion a drawing undergoes when it
+is photographed at an angle. The numbers left over after all such changes
+she calls \emph{projective constants}. For our two curves the answers are
+the same as before: the deltoid has none, and the lima\c{c}on has one.
+(The figure eight, another familiar curve, is of the same general kind.
+It belongs with the curves of Galvin's thesis, the subject of Part II.)
+
+\subsection{The construction}
+
+Now the relation among points. Take a curve and a line $L$. Choose two
+points $A$ and $B$ on the curve and draw the tangent line at each. Two
+lines in the plane cross at one point. Call $A$ and $B$
+\emph{correspondents} when that crossing point lies on $L$.
+
+It is easier to see all the correspondents of a point by starting from
+$L$. Pick a point $X$ on $L$ and draw every tangent line to the curve that
+passes through $X$. Mark the points where those tangents touch the curve.
+In Figure~\ref{fig:deltoid} there are three. Any two of them are
+correspondents, since their tangents cross at $X$, which is on $L$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.15]
+\draw[thick,domain=0:360,samples=241,variable=\t]
+ plot ({2*cos(\t)+cos(2*\t)},{2*sin(\t)-sin(2*\t)});
+\draw (-2.4,-0.70) -- (3.2,1.05) node[right] {$L$};
+\draw[gray] (3.2,-0.015) -- (-0.2,0.216);
+\draw[gray] (-1.62,2.730) -- (0.85,-0.395);
+\draw[gray] (-1.72,-2.916) -- (0.80,0.758);
+\fill (0.4,0.175) circle (1.6pt) node[below right=-1pt] {$X$};
+\fill (2.945,0.002) circle (1.6pt) node[below] {$\lambda_1$};
+\fill (-1.355,2.395) circle (1.6pt) node[left] {$\lambda_2$};
+\fill (-1.461,-2.538) circle (1.6pt) node[left] {$\lambda_3$};
+\end{tikzpicture}
+\caption{A deltoid, a line $L$, and the three tangent lines that pass
+through a point $X$ of $L$. Their points of contact
+$\lambda_1,\lambda_2,\lambda_3$ form one set of the correspondence.}
+\label{fig:deltoid}
+\end{figure}
+
+Slide $X$ along $L$ and the set of contact points moves along the curve.
+The rule that assigns to each point of the curve its correspondents is
+what Haynes calls a \emph{symmetric correspondence}. It is symmetric
+because ``the tangents at $A$ and $B$ cross on $L$'' says the same thing
+about $B$ and $A$.
+
+\subsection{The puzzle}
+
+How many numbers does it take to pick out the shape of such a
+correspondence? There are two ways to count, and Haynes noticed that they
+disagree.
+
+\begin{itemize}
+\item \emph{Count the picture.} Add the shape numbers of the curve to the
+numbers needed to place the line.
+\item \emph{Count the algebra.} The sets of contact points turn out to be
+the root sets of a one-parameter family of polynomials. Count the numbers
+needed to describe such a family, after discarding changes of parameter.
+\end{itemize}
+
+For the deltoid and a line, the first count gives $0+2=2$ and the second
+gives 1. For other curves the second count is the larger. The thesis asks
+why, and answers the question in five cases. When the first count is
+larger, different pictures must give the same correspondence, and Haynes
+finds which ones. When the second count is larger, the family of
+polynomials must obey a hidden equation, and she looks for it.
+
+\subsection{How to read this guide}
+
+Sections~\ref{sec:curves}--\ref{sec:four} are background. Each definition
+is followed by an example and, where one helps, by a comparison with
+something simpler. Section~\ref{sec:problem} states the problem and
+reproduces Haynes's table of the two counts.
+Sections~\ref{sec:case1}--\ref{sec:case3} work through her first three
+cases. Section~\ref{sec:apolar} introduces one more tool, a kind of
+perpendicularity for polynomials. Sections~\ref{sec:case4}--\ref{sec:case5}
+treat her last two cases and the theorem that ties everything together. A
+glossary is in Section~\ref{sec:glossary}. Places where this guide departs
+from the text of the thesis are listed in Section~\ref{sec:notes}.
+
+We work over the complex numbers, so that a polynomial of degree $d$ always
+has $d$ roots. Pictures show the real points.
+
+\section{Rational curves and their tangents}\label{sec:curves}
+
+\subsection{Rational curves}
+
+A point of the projective plane has coordinates $(x_1:x_2:x_3)$, not all
+zero, and proportional triples give the same point.
+
+\begin{definition}
+A \emph{rational curve} is a curve that can be described by
+\[
+x_1=f_1(\lambda),\qquad x_2=f_2(\lambda),\qquad x_3=f_3(\lambda),
+\]
+where the $f_i$ are polynomials with no common root. We call ``the point
+$\lambda_0$'' the point where the parameter has the value $\lambda_0$. The
+\emph{order} $n$ of the curve is the largest of the degrees of the $f_i$
+(assuming, as we always do, that different parameters give different
+points apart from finitely many exceptions).
+\end{definition}
+
+The parameter is allowed to be $\infty$: the point $\lambda=\infty$ is the
+limit of $(f_1:f_2:f_3)$ as $\lambda\to\infty$, which is given by the
+coefficients of $\lambda^n$. A line $a_1x_1+a_2x_2+a_3x_3=0$ meets the
+curve where $a_1f_1(\lambda)+a_2f_2(\lambda)+a_3f_3(\lambda)=0$. This
+equation has $n$ roots if we agree that a polynomial whose degree has
+dropped below $n$ has the missing roots at $\infty$. So the order is the
+number of points in which a general line meets the curve. Think of the
+line as a laser beam shot across the page: the order is the number of
+times the beam can hit the curve. A circle is hit twice; the curve
+$y^2=x^3$ three times.
+
+\begin{example}\label{ex:curves}
+Four curves that we use again and again.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{A conic}: $(1,\ \lambda,\ \lambda^2)$. Order 2. It is the
+curve $x_2^2=x_1x_3$.
+\item \emph{The nodal cubic}: $(\lambda^2-1,\ \lambda(\lambda^2-1),\ 1)$.
+Order 3. In the affine coordinates $x=x_1/x_3$, $y=x_2/x_3$ it is
+$y^2=x^2(x+1)$. The parameters $\lambda=1$ and $\lambda=-1$ give the same
+point $(0:0:1)$: the curve crosses itself there.
+\item \emph{The cuspidal cubic}: $(\lambda^2,\ \lambda^3,\ 1)$. Order 3; it
+is $y^2=x^3$. At $\lambda=0$ the curve comes to a sharp point.
+\item \emph{The three-cusped quartic} $\T$:
+\[
+x_1=\lambda^2(\lambda-1)^2,\qquad x_2=(\lambda-1)^2,\qquad x_3=\lambda^2 .
+\]
+Order 4. This is Haynes's normal form. Its three sharp points are at
+$\lambda=0$, $1$, $\infty$, namely $(0:1:0)$, $(0:0:1)$ and $(1:0:0)$, the
+vertices of the triangle of reference. The deltoid of
+Figure~\ref{fig:deltoid} is this curve in different coordinates.
+\item \emph{The lima\c{c}on} $r=b+a\cos\theta$. Put $z=x+iy$ and
+$w=e^{i\theta}$. Then $z=re^{i\theta}=\tfrac a2\,(w^2+\tfrac{2b}{a}w+1)$
+and $\bar z=\tfrac a2\,(w^2+\tfrac{2b}{a}w+1)/w^2$. Using $\bar z$ and $z$
+as coordinates in place of $x$ and $y$, and writing $\lambda$ for $w$,
+\[
+x_1=q,\qquad x_2=\lambda^2q,\qquad x_3=\lambda^2,\qquad
+q=\lambda^2-\alpha\lambda+1,\qquad \alpha=-\frac{2b}{a}.
+\]
+Order 4. This is exactly the normal form Haynes uses in her second case.
+The shape number $b/a$ has become the constant $\alpha$. The origin is a
+node (the two roots of $q$ give the same point), visible as the crossing
+point when the lima\c{c}on has an inner loop.
+\end{enumerate}
+\end{example}
+
+\begin{definition}
+A \emph{node} is a point through which the curve passes twice, with two
+different tangent directions, as in Example~\ref{ex:curves}(b). A
+\emph{cusp} is a point where the moving point stops and reverses: both
+$f(\lambda)$ and its velocity are involved, and precisely, $\lambda_0$ is a
+cusp when the vector $f'(\lambda_0)$ is proportional to $f(\lambda_0)$.
+\end{definition}
+
+A node is a crossroads: the curve is a road that passes through the same
+place twice, as at the center of a figure eight. A cusp is a three-point
+turn: the moving point slows to a stop and sets off again in the opposite
+direction.
+
+For the cuspidal cubic, $f(0)=(0,0,1)$ and $f'(0)=(0,0,0)$, which is
+(trivially) proportional. For $\T$ at $\lambda=1$: $f(1)=(0,0,1)$ and
+$f'(1)=(0,0,2)$.
+
+\subsection{Line coordinates and the tangent line}
+
+A line $u_1x_1+u_2x_2+u_3x_3=0$ is determined by its coefficients. We write
+it $[u_1:u_2:u_3]$ and call these its \emph{line coordinates}. The line
+through two points $p$ and $q$ has line coordinates $p\times q$, the cross
+product, because $p\times q$ is perpendicular to both.
+
+The tangent line at the point $\lambda$ is the limit of the line through
+$f(\lambda)$ and $f(\lambda+\varepsilon)$. Since
+$f(\lambda)\times f(\lambda+\varepsilon)\approx
+\varepsilon\,f(\lambda)\times f'(\lambda)$, we get:
+
+\begin{proposition}\label{prop:tangent}
+The tangent line to a rational curve at $\lambda$ has line coordinates
+$u(\lambda)=f(\lambda)\times f'(\lambda)$, that is,
+\[
+u_1=f_2f_3'-f_3f_2',\qquad u_2=f_3f_1'-f_1f_3',\qquad u_3=f_1f_2'-f_2f_1',
+\]
+with any factor common to the three removed. It satisfies
+$u\cdot f=0$ and $u\cdot f'=0$.
+\end{proposition}
+
+Haynes writes $\rho_{u_i}$ for the $u_i$ after the common factor is
+removed, and calls $u(\lambda)$ the \emph{line equation} of the curve.
+
+\begin{example}\label{ex:tangents}
+For the curves of Example~\ref{ex:curves}:
+\begin{enumerate}[label=(\alph*)]
+\item Conic: $u=(\lambda^2,\,-2\lambda,\,1)$.
+\item Nodal cubic: $u=(1-3\lambda^2,\ 2\lambda,\ (\lambda^2-1)^2)$.
+\item Cuspidal cubic: $f\times f'=(-3\lambda^2,\,2\lambda,\,\lambda^4)$.
+The factor $\lambda$ is common, so $u=(-3\lambda,\,2,\,\lambda^3)$.
+\item For $\T$: $f\times f'=\bigl(-2\lambda(\lambda-1),\
+2\lambda^4(\lambda-1),\ -2\lambda(\lambda-1)^4\bigr)$. Removing
+$-2\lambda(\lambda-1)$,
+\[
+u=\bigl(1,\ -\lambda^3,\ (\lambda-1)^3\bigr).
+\]
+\item For the lima\c{c}on, after removing a factor $\lambda$:
+$u=\bigl(-\lambda^3(2\lambda-\alpha),\ \alpha\lambda-2,\ 2q^2\bigr)$.
+\end{enumerate}
+\end{example}
+
+The common factor is not an accident. At a cusp $f'$ is proportional to
+$f$, so the cross product vanishes there. In (c) the factor $\lambda$
+records the cusp at $0$. In (d) the factor $\lambda(\lambda-1)$ records the
+cusps at $0$ and $1$; the cusp at $\infty$ shows up as a drop in degree.
+
+\subsection{Class}
+
+\begin{definition}
+The \emph{class} $\nu$ of a curve is the number of tangent lines to it that
+pass through a general point of the plane.
+\end{definition}
+
+Stand at a point outside a circle and look toward it. Two lines of sight
+just graze the circle, one on the left and one on the right. Those are the
+two tangents from where you stand, and the circle has class 2. For a more
+complicated curve the class is the number of lines of sight that graze it.
+
+A line $[u_1:u_2:u_3]$ passes through the point $x$ when $u\cdot x=0$. So
+the tangents through $x$ touch the curve at the roots of
+\begin{equation}\label{eq:Tx}
+T_x(\lambda)=x_1u_1(\lambda)+x_2u_2(\lambda)+x_3u_3(\lambda).
+\end{equation}
+The class is therefore the degree of the line equation.
+
+\begin{example}
+From Example~\ref{ex:tangents}: the conic has class 2, the nodal cubic has
+class 4, the cuspidal cubic has class 3, $\T$ has class 3, and the
+lima\c{c}on has class 4. For $\T$ the
+tangents through $x$ touch at the roots of the cubic
+\[
+T_x(\lambda)=x_1-x_2\lambda^3+x_3(\lambda-1)^3 .
+\]
+That is why there are three tangents in Figure~\ref{fig:deltoid}.
+\end{example}
+
+\begin{proposition}\label{prop:class}
+Let a rational curve of order $n$ have $\kappa$ cusps and otherwise only
+nodes. Then its class is
+\[
+\nu=2(n-1)-\kappa .
+\]
+\end{proposition}
+
+\begin{proof}[Idea of proof]
+Each component of $f\times f'$ has degree at most $2n-2$, because the terms
+of degree $2n-1$ cancel. Each cusp contributes one common factor (or one
+drop in degree, for a cusp at $\infty$), and nothing else does.
+\end{proof}
+
+Check: the nodal cubic gives $2\cdot2-0=4$, the cuspidal cubic
+$2\cdot 2-1=3$, and $\T$ gives $2\cdot3-3=3$. The lima\c{c}on has order 4
+and class 4, so it must have two cusps. They are at $\lambda=0$ and
+$\lambda=\infty$, where $z$ or $\bar z$ is infinite: they are not points
+of the real picture.
+
+\begin{remark}
+The \emph{cardioid} is the lima\c{c}on with $b=a$. Then $\alpha=-2$ and
+$q=(\lambda+1)^2$: the node has become a third cusp, the one we can see.
+So the cardioid is a quartic with three cusps. In complex projective
+geometry the cardioid and the deltoid are the same curve.
+\end{remark}
+
+Two more facts about such curves are quoted from the classical theory
+(Pl\"ucker's formulas). A rational curve of order $n$ with $\theta$ nodes
+and $\kappa$ cusps satisfies
+\begin{equation}\label{eq:plucker}
+\theta+\kappa=\tfrac12(n-1)(n-2),\qquad \iota=3(n-2)-2\kappa,
+\end{equation}
+where $\iota$ is the number of \emph{inflexions} (points where the tangent
+line touches the curve three times instead of twice). Haynes records all
+this as the list of \emph{Pl\"ucker numbers}
+$[n,\theta,\kappa;\ \nu,\tau,\iota]$, where $\tau$ is the number of double
+tangents. The nodal cubic is $[3,1,0;\,4,0,3]$. The curve $\T$ has
+$\iota=0$: it has no inflexions. We will use that in
+Section~\ref{sec:case1}.
+
+\subsection{The dual curve}
+
+In string art, straight threads are stretched between nails, and a curve
+appears although no curved line was drawn (Figure~\ref{fig:string}). The
+threads are tangent lines. A curve can be described by its points, or just
+as well by its tangent lines. The line equation $u(\lambda)$ of
+Proposition~\ref{prop:tangent} is the string-art description.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.8]
+\foreach \p in {2.5,7.5,...,177.5}
+ \draw[very thin] ({2*cos(\p)+cos(2*\p)},{2*sin(\p)-sin(2*\p)})
+               -- ({-2*cos(\p)+cos(2*\p)},{-2*sin(\p)-sin(2*\p)});
+\end{tikzpicture}
+\caption{String art. Only straight lines are drawn; the deltoid appears as
+the curve they all touch.}
+\label{fig:string}
+\end{figure}
+
+As $\lambda$ varies, the tangent line $u(\lambda)$ traces a curve in the
+plane whose points are lines. This is the \emph{dual curve}. Its order is
+the class of the original curve.
+
+\begin{example}\label{ex:dual}
+The dual of $\T$ is $(1,\ -\lambda^3,\ (\lambda-1)^3)$, a cubic. Its three
+coordinates have cube roots $1$, $-\lambda$, $\lambda-1$, which add up to
+zero. So the tangent lines of $\T$ are exactly the lines with
+\[
+\sqrt[3]{u_1}+\sqrt[3]{u_2}+\sqrt[3]{u_3}=0,
+\qquad\text{equivalently}\qquad
+(u_1+u_2+u_3)^3=27\,u_1u_2u_3 .
+\]
+This cubic has a node at $[1:1:1]$. A node of the dual curve is a line that
+is tangent to $\T$ at two points: $\T$ has one double tangent, the line
+$x_1+x_2+x_3=0$.
+\end{example}
+
+\begin{exercise}
+Compute $f\times f'$ for the nodal cubic and confirm
+Example~\ref{ex:tangents}(b). Then find the roots of $T_x$ for the point
+$x=(-1:0:1)$, which is the point $\lambda=0$ of the curve. One root is
+double; Lemma~\ref{lem:double} explains why.
+\end{exercise}
+\begin{exercise}
+Show that $\T$ satisfies
+$x_2^2x_3^2+x_1^2x_3^2+x_1^2x_2^2=2x_1x_2x_3(x_1+x_2+x_3)$.
+(Hint: $\sqrt{x_1}=\lambda(\lambda-1)$, $\sqrt{x_2}=\lambda-1$,
+$\sqrt{x_3}=\lambda$.)
+\end{exercise}
+\begin{exercise}
+A rational quartic has class 5. How many cusps, nodes and inflexions does
+it have? (Answer: 1, 2, 4.)
+\end{exercise}
+
+\section{Binary forms, pencils and involutions}\label{sec:forms}
+
+\subsection{Sets of points as polynomials}
+
+A set of $\rho$ points on a rational curve is the same thing as a set of
+$\rho$ values of $\lambda$, and that is the root set of a polynomial of
+degree $\rho$, determined up to a constant factor. Roots at $\infty$ are
+allowed, as before. Such a polynomial is called a \emph{binary form} of
+degree $\rho$, or a binary $\rho$-ic (``binary'' because, written
+homogeneously, it has the two variables $\lambda$ and $\mu$). A polynomial
+is a convenient bag for carrying a set of points: it holds them all at
+once and does not remember any order among them.
+
+\begin{example}
+The three contact points in Figure~\ref{fig:deltoid} are the roots of the
+binary cubic $T_X(\lambda)$ of~\eqref{eq:Tx}.
+\end{example}
+
+A change of parameter $\lambda\mapsto(p\lambda+q)/(r\lambda+s)$ with
+$ps-qr\neq0$ is called a \emph{projectivity} (or M\"obius map). Two
+configurations on a line are \emph{projectively equivalent} when a
+projectivity carries one to the other. There is exactly one projectivity
+taking three given points to three given points. So any three points are
+equivalent to $0,1,\infty$, and three points have no shape. Four points do;
+that is the subject of Section~\ref{sec:four}.
+
+\subsection{Pencils and involutions}
+
+\begin{definition}
+Let $P_1,P_2$ be binary forms of degree $\rho$ with no common root. The
+\emph{pencil} they span is the family $P_1+kP_2$, where $k$ runs over all
+numbers and $\infty$ (the member $k=\infty$ is $P_2$). The family of root
+sets is called an \emph{involution} of sets of $\rho$ points. Haynes
+writes it $I_1^{(\rho)}$: one parameter, $\rho$ points in each set.
+\end{definition}
+
+The key property: \emph{through each point $\lambda_0$ there is exactly one
+set of the involution}, namely the one with
+$k=-P_1(\lambda_0)/P_2(\lambda_0)$. So the sets partition the line.
+
+Compare the contour lines on a map. Each contour is the set of places at
+one height, and every place lies on exactly one contour. Here the
+``height'' of the point $\lambda$ is the number $k=-P_1(\lambda)/
+P_2(\lambda)$, and a set of the involution is the set of points at one
+height.
+
+\begin{example}\label{ex:pencils}
+\begin{enumerate}[label=(\alph*)]
+\item $P_1=\lambda^2$, $P_2=-1$: the sets are the pairs
+$\{\sqrt k,-\sqrt k\}$. This is the map $\lambda\mapsto-\lambda$, the
+original meaning of the word involution. It is a mirror: each point is
+paired with its reflection in $0$.
+\item $P_1=\lambda^3-3\lambda$, $P_2=-1$: the sets are the triples of
+solutions of $\lambda^3-3\lambda=k$ (Figure~\ref{fig:cubic}). For $k=1$ the
+set is approximately $\{-1.53,\,-0.35,\,1.88\}$.
+\end{enumerate}
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[xscale=1.5,yscale=0.55]
+\draw[->] (-2.5,0) -- (2.6,0) node[right] {$\lambda$};
+\draw[->] (0,-3.6) -- (0,3.9) node[above] {$k$};
+\draw[thick,domain=-2.15:2.15,samples=120,variable=\x]
+ plot ({\x},{\x*\x*\x-3*\x});
+\draw (-2.4,1) -- (2.4,1) node[right] {$k=1$};
+\fill (-1.532,1) circle (2.2pt) (-0.347,1) circle (2.2pt)
+ (1.879,1) circle (2.2pt);
+\draw[dashed] (-2.4,2) -- (2.4,2) node[right] {$k=2$};
+\draw[dashed] (-2.4,-2) -- (2.4,-2) node[right] {$k=-2$};
+\draw[thick] (-1,2) circle (3.5pt);
+\draw[thick] (1,-2) circle (3.5pt);
+\end{tikzpicture}
+\caption{The involution of Example~\ref{ex:pencils}(b). Each horizontal
+line cuts the graph in one set of three points. At $k=\pm2$ two of the
+three points merge: these are the double elements $\lambda=\mp1$.}
+\label{fig:cubic}
+\end{figure}
+
+\subsection{The correspondence of an involution}
+
+An involution of sets of $\rho$ points gives a symmetric correspondence:
+$\lambda$ and $\mu$ correspond when they lie in the same set. Each point
+has $\rho-1$ correspondents. Haynes writes $C_{\rho-1}$.
+
+The points $\lambda\ne\mu$ are in the same set when
+$P_1(\lambda)P_2(\mu)-P_1(\mu)P_2(\lambda)=0$. This expression vanishes
+when $\lambda=\mu$, so it is divisible by $\lambda-\mu$, and the quotient
+is the equation of the correspondence.
+
+\begin{example}\label{ex:corresp}
+In Example~\ref{ex:pencils}(b),
+$(\lambda^3-3\lambda)-(\mu^3-3\mu)=(\lambda-\mu)
+(\lambda^2+\lambda\mu+\mu^2-3)$. The correspondence $C_2$ is
+\[
+\lambda^2+\lambda\mu+\mu^2=3 .
+\]
+For each $\lambda$ this is a quadratic in $\mu$: two correspondents. The
+equation is unchanged when $\lambda$ and $\mu$ are exchanged.
+\end{example}
+
+\subsection{Double elements and the Jacobian}
+
+\begin{definition}
+A \emph{double element} of an involution is a point that occurs twice in
+its set, that is, a double root of some member of the pencil. The
+\emph{Jacobian} of $P_1,P_2$ is
+\[
+J=P_1P_2'-P_2P_1' .
+\]
+\end{definition}
+
+\begin{proposition}\label{prop:jacobian}
+The double elements of the involution are the roots of $J$. There are
+$2\rho-2$ of them, counted with multiplicity.
+\end{proposition}
+
+\begin{proof}
+The member $P_1+kP_2$ has a double root at $\lambda$ exactly when
+$P_1+kP_2$ and $P_1'+kP_2'$ both vanish there. Eliminating $k$ gives
+$P_1P_2'-P_2P_1'=0$. The terms of degree $2\rho-1$ in $J$ cancel, so $J$
+is a form of degree $2\rho-2$.
+\end{proof}
+
+\begin{example}
+In Example~\ref{ex:pencils}(b), $J=3\lambda^2-3$, with roots
+$\lambda=\pm1$, as in Figure~\ref{fig:cubic}. The degree should be $4$; it
+has dropped by 2, so $\infty$ is a double root of $J$. Indeed the member
+$k=\infty$ has all three of its points at $\infty$.
+\end{example}
+
+In the mirror of Example~\ref{ex:pencils}(a) the double elements are the
+points that are their own reflections, $0$ and $\infty$. In
+Figure~\ref{fig:cubic} they are the peak and the valley, where a
+horizontal line just touches the graph.
+
+If we replace $P_1,P_2$ by two other members of the same pencil, $J$ is
+only multiplied by a constant. So the Jacobian belongs to the pencil, not
+to the choice of $P_1$ and $P_2$. Anything with that property is called a
+\emph{combinant}; the term will matter in later sections.
+
+There is a familiar model for this. Two vectors $a,b$ in space span a
+plane, and many other pairs span the same plane. The cross product
+$a\times b$ depends on the pair, but only through a constant factor: its
+direction, the normal to the plane, belongs to the plane itself. The
+Jacobian is to a pencil what the normal vector is to a plane.
+
+\subsection{Counting constants}\label{sec:countforms}
+
+How many numbers does it take to specify an involution of sets of $\rho$
+points, up to projective equivalence?
+
+Two forms of degree $\rho$ have $2(\rho+1)$ coefficients. Replacing
+$P_1,P_2$ by $aP_1+bP_2$, $cP_1+dP_2$ gives the same pencil; that removes
+4. A projectivity of $\lambda$ has 3 free constants; that removes 3 more.
+What is left is
+\[
+2(\rho+1)-4-3=2\rho-5 .
+\]
+Haynes says the $I_1^{(\rho)}$ has $2(\rho-1)$ \emph{essential constants}
+and $2(\rho-1)-3$ \emph{projective constants}, or \emph{absolute
+invariants}.
+
+This is the same bookkeeping as for triangles. Three vertices in the plane
+are 6 numbers. A triangle can be slid in two directions and turned: 3
+numbers are used up, and $6-3=3$ remain, which is why three side lengths
+determine a triangle. If resizing is allowed too, $6-4=2$ remain: the
+shape of a triangle is two angles.
+
+\begin{example}
+For $\rho=3$ the count is $1$: involutions of triples form a one-parameter
+family of shapes. For $\rho=2$ the count is $-1$. A negative count means
+that all such involutions are equivalent and each one is carried to
+itself by a one-parameter family of projectivities. Indeed every
+involution of pairs is equivalent to $\lambda\mapsto-\lambda$, and that one
+is preserved by $\lambda\mapsto c\lambda$.
+
+A circle shows the same thing. It is 3 numbers, and moving, turning and
+resizing use up 4, so the count is $3-4=-1$. All circles have the same
+shape, and the extra $-1$ records that a circle can be turned about its
+center without changing at all.
+\end{example}
+
+\begin{exercise}
+For $P_1=\lambda^3$, $P_2=1$ find the correspondence $C_2$ and the double
+elements. Which sets contain a double element?
+\end{exercise}
+\begin{exercise}
+Show that an involution of pairs has exactly two double elements, and
+that the pairs are the pairs harmonic to them (Section~\ref{sec:four}).
+\end{exercise}
+
+\section{Four points: the cross-ratio and two invariants}\label{sec:four}
+
+\subsection{The cross-ratio}
+
+\begin{definition}
+The \emph{cross-ratio} of four points is
+\[
+(\lambda_1,\lambda_2;\lambda_3,\lambda_4)=
+\frac{(\lambda_1-\lambda_3)(\lambda_2-\lambda_4)}
+{(\lambda_1-\lambda_4)(\lambda_2-\lambda_3)} .
+\]
+\end{definition}
+
+A projectivity does not change it. Sending the first three points to
+$\infty,0,1$ sends the fourth to the cross-ratio itself, so the
+cross-ratio is the one number that describes the shape of four
+\emph{ordered} points.
+
+Two triangles have the same shape exactly when they have the same angles;
+the angles are what resizing cannot change. On a line, with projectivities
+as the allowed changes, lengths and ratios of lengths all change. The
+cross-ratio is what survives. It plays the part of the angle.
+
+If the four points are reordered, a cross-ratio $r$ becomes one of
+\[
+r,\quad \frac1r,\quad 1-r,\quad \frac1{1-r},\quad \frac{r}{r-1},
+\quad\frac{r-1}{r}.
+\]
+A set of four \emph{unordered} points therefore has six cross-ratios.
+
+\begin{example}
+\begin{enumerate}[label=(\alph*)]
+\item $\{0,1,\infty,-1\}$ has the cross-ratios $-1,2,\tfrac12$, each
+twice. Such a set is called \emph{harmonic}.
+\item $\{0,1,\infty,\omega\}$ with $\omega=\tfrac12(1+\sqrt{-3})$ has the
+cross-ratios $\omega$ and $1/\omega$, each three times. Such a set is
+called \emph{equianharmonic}. Here $r^2-r+1=0$.
+\end{enumerate}
+\end{example}
+
+\subsection{The invariants \texorpdfstring{$I_2$}{I2} and \texorpdfstring{$I_3$}{I3}}
+
+Four unordered points are the roots of a binary quartic. Write it with
+binomial coefficients:
+\[
+a_0\lambda^4+4a_1\lambda^3+6a_2\lambda^2+4a_3\lambda+a_4 .
+\]
+(Haynes uses the letters $a,b,c,d,e$.) Define
+\[
+I_2=a_0a_4-4a_1a_3+3a_2^2,\qquad
+I_3=a_0a_2a_4+2a_1a_2a_3-a_0a_3^2-a_1^2a_4-a_2^3 .
+\]
+
+\begin{proposition}\label{prop:I2I3}
+If the substitution $\lambda\mapsto(p\lambda+q)/(r\lambda+s)$ is made in a
+quartic and the denominators are cleared, then $I_2$ is multiplied by
+$(ps-qr)^4$ and $I_3$ by $(ps-qr)^6$. Hence
+\[
+\frac{I_2^3}{I_3^2}
+\]
+does not change at all. It also does not change when the quartic is
+multiplied by a constant.
+\end{proposition}
+
+A quantity that is only multiplied by a power of $ps-qr$ is called an
+\emph{invariant}. A quantity that does not change at all is an
+\emph{absolute invariant}. So $I_2^3/I_3^2$ is a number attached to the
+shape of four unordered points.
+
+Area and perimeter behave the same way. When a figure is enlarged by a
+factor $s$, its perimeter is multiplied by $s$ and its area by $s^2$.
+Neither is a shape number. But the ratio $\text{area}/\text{perimeter}^2$
+does not change, and it does say something about shape: it is largest for
+a circle. $I_2$ and $I_3$ are like perimeter and area, and $I_2^3/I_3^2$
+is like that ratio.
+
+\begin{example}\label{ex:crossratio}
+The quartic with roots $0,1,r,\infty$ is
+$\lambda(\lambda-1)(\lambda-r)$, with $a_0=a_4=0$. One finds
+\[
+I_2=\frac{r^2-r+1}{12},\qquad
+I_3=\frac{(r+1)(r-2)(2r-1)}{432},\qquad
+\frac{I_2^3}{I_3^2}=\frac{108\,(r^2-r+1)^3}{(r+1)^2(r-2)^2(2r-1)^2}.
+\]
+\end{example}
+
+Three things can be read off.
+\begin{itemize}
+\item $I_2=0$ exactly when the four points are equianharmonic.
+\item $I_3=0$ exactly when they are harmonic.
+\item The last expression takes the same value at all six cross-ratios of
+a set, as it must. Setting $r=0$ gives $27$: \emph{the value
+$I_2^3/I_3^2=27$ means that two of the four points coincide.} In general
+the quartic has a repeated root exactly when $I_2^3-27I_3^2=0$.
+\end{itemize}
+
+It is a theorem that two sets of four distinct points are projectively
+equivalent exactly when they have the same value of $I_2^3/I_3^2$.
+
+\begin{exercise}
+Compute $I_2$ and $I_3$ for $\lambda^4-1$ and for $\lambda^4+\lambda$, and
+say which is harmonic and which is equianharmonic.
+\end{exercise}
+\begin{exercise}
+Check Proposition~\ref{prop:I2I3} for the substitution
+$\lambda\mapsto c\lambda$.
+\end{exercise}
+
+\section{Haynes's problem}\label{sec:problem}
+
+\subsection{The construction}
+
+Let $R$ be a rational curve of order $n$ and class $\nu$, and let $L$ be a
+line. From a point $X$ of $L$ there are $\nu$ tangents to $R$. Their points
+of contact are the roots of $T_X(\lambda)$, a binary form of degree $\nu$
+(equation~\eqref{eq:Tx}).
+
+\begin{proposition}\label{prop:pencil}
+As $X$ runs along $L$, the forms $T_X$ run through a pencil. So the sets of
+contact points form an involution $I_1^{(\nu)}$, and the correspondence
+``the tangents at $\lambda$ and $\mu$ meet on $L$'' is a $C_{\nu-1}$.
+\end{proposition}
+
+\begin{proof}
+Choose two points $A,B$ of $L$. Every point of $L$ is $X=sA+tB$, and
+$T_X=sT_A+tT_B$ because \eqref{eq:Tx} is linear in $x$.
+\end{proof}
+
+If $L$ is itself tangent to $R$, at $\lambda_0$ say, then $L$ is one of
+the tangents from each of its points. Every $T_X$ has the root
+$\lambda_0$. Dividing it out leaves an involution of sets of $\nu-1$
+points. If $L$ touches $R$ twice, two roots are divided out. In general
+the involution is an $I_1^{(\rho)}$ with
+\[
+\rho=\nu,\quad \nu-1,\quad \nu-2
+\]
+according as $L$ is a general line, a simple tangent, or a double
+tangent. Haynes writes $R^{n,\nu}+L$ for the system of curve and line.
+
+\subsection{Two ways to count}
+
+\emph{Argument I: count the curve and the line.} A plane curve of order
+$n$ has $\tfrac12n(n+3)$ essential constants. Each node costs one and each
+cusp two. A general line adds 2, a tangent line adds 1 (its point of
+contact), and a double tangent adds 0. A change of coordinates in the
+plane has 8 constants. So $R^{n,\nu}+L$ has
+\[
+\tfrac12n(n+3)-\theta-2\kappa-8+\chi
+\]
+projective constants, where $\chi=2,1,0$ in the three cases.
+
+\emph{Argument II: count the involution.} By
+Section~\ref{sec:countforms}, an $I_1^{(\rho)}$ has $2\rho-5$.
+
+\begin{example}
+For $\T$ ($n=4$, $\theta=0$, $\kappa=3$) and a general line: Argument I
+gives $14-0-6-8+2=2$. Note that $\T$ alone has $14-6-8=0$ constants: all
+three-cusped quartics are projectively the same curve, which is why one
+normal form suffices. Argument II gives $2\cdot3-5=1$.
+\end{example}
+
+Using Proposition~\ref{prop:class} and \eqref{eq:plucker}, both counts
+simplify:
+\begin{equation}\label{eq:counts}
+\text{I}=n+\nu-7+\chi,\qquad \text{II}=2\nu-9+2\chi,\qquad
+\text{I}-\text{II}=n-\nu+2-\chi .
+\end{equation}
+Haynes does not write these closed forms; she tabulates the values.
+Table~\ref{tab:counts} is her Figure~1 in this notation.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{cc@{\qquad}cc@{\qquad}cc@{\qquad}cc}
+\toprule
+ & & \multicolumn{2}{c}{general line\qquad\ } &
+ \multicolumn{2}{c}{simple tangent\qquad\ } &
+ \multicolumn{2}{c}{double tangent}\\
+$\nu$ & $n$ & I & II & I & II & I & II\\
+\midrule
+3 & 3 & 1 & 1 & 0 & --- & & \\
+3 & 4 & \textbf{2} & \textbf{1} & 1 & --- & & \\
+\midrule
+4 & 3 & \textbf{2} & \textbf{3} & 1 & 1 & 0 & ---\\
+4 & 4 & 3 & 3 & \textbf{2} & \textbf{1} & 1 & ---\\
+4 & 5 & 4 & 3 & 3 & 1 & 2 & ---\\
+4 & 6 & 5 & 3 & 4 & 1 & 3 & ---\\
+\midrule
+5 & 4 & \textbf{4} & \textbf{5} & 3 & 3 & \textbf{2} & \textbf{1}\\
+5 & 5 & 5 & 5 & 4 & 3 & 3 & 1\\
+5 & 6 & 6 & 5 & 5 & 3 & 4 & 1\\
+5 & 7 & 7 & 5 & 6 & 3 & 5 & 1\\
+5 & 8 & 8 & 5 & 7 & 3 & 6 & 1\\
+\bottomrule
+\end{tabular}
+\caption{The two counts for all rational curves of class 3, 4, 5. A dash
+means that Argument II gives a negative number. The five cases treated in
+the thesis are in bold.}
+\label{tab:counts}
+\end{table}
+
+\subsection{The two hypotheses}
+
+Where the counts agree there is nothing to explain. Where II is negative,
+the correspondence is an involution of pairs and has no shape. The
+interesting entries are those where the counts differ by one.
+
+\begin{itemize}
+\item \textbf{Hypothesis 1} (I $>$ II). The involution is a general one,
+and II is the true count. Then systems $R+L$ that are not projectively
+equivalent must give equivalent correspondences. There should be one
+condition that picks out the systems giving a fixed correspondence.
+Haynes treats three such cases.
+\item \textbf{Hypothesis 2} (I $<$ II). In the table this happens only
+for a general line with $n=\nu-1$. Now I is the true count, and the
+involutions that arise are not general: their pencils satisfy one
+equation. Haynes treats two such cases, solving one and leaving the other
+open.
+\end{itemize}
+
+Two everyday comparisons may help.
+
+For Hypothesis 1, think of rectangles. A rectangle is two numbers, length
+and width. Suppose we record only its area. Then two numbers have been
+squeezed into one, and many rectangles give the same record: those with
+area $12$ are $1\times12$, $2\times6$, $3\times4$, and all the others with
+$xy=12$, a one-parameter family. Hypothesis 1 says that the passage from
+the picture $R+L$ to its correspondence loses information in just this
+way. The task is to find the families that play the part of the curves
+$xy=\text{constant}$.
+
+For Hypothesis 2, think of right triangles described by their three
+sides. That looks like three numbers, but only two are free, because the
+sides obey $a^2+b^2=c^2$. A count of 3 where the truth is 2 signals a
+hidden equation. Hypothesis 2 says that the pencils arising from $R+L$
+obey a hidden equation, and the task is to find it. Since it must depend
+on the pencil only, it is a combinant.
+
+The word ``should'' is deliberate. Counting constants suggests what is
+true; it does not prove it. Much of the interest of the thesis, and of
+this guide, lies in turning these suggestions into statements with proofs.
+
+\begin{exercise}
+Verify the row $\nu=5$, $n=4$ of Table~\ref{tab:counts} directly from the
+two arguments. (The curve has one cusp and two nodes.)
+\end{exercise}
+\begin{exercise}
+Derive \eqref{eq:counts}.
+\end{exercise}
+
+\section{First case: the deltoid and a general line}
+\label{sec:case1}
+
+This is Section~4 of the thesis: the system $R^{n=4,\nu=3}+L$ with $L$
+general. Argument I gives 2 and Argument II gives 1.
+
+\subsection{Setting up}
+
+The curve is $\T$ of Example~\ref{ex:curves}(d), with line equation
+$u=(1,-\lambda^3,(\lambda-1)^3)$. The line is
+\[
+L:\quad v_1x_1+v_2x_2+v_3x_3=0 .
+\]
+Since $\T$ has no constants, the two constants of the system are the
+ratios $v_1:v_2:v_3$.
+
+Following Haynes, take the two points $A=(v_2,-v_1,0)$ and
+$B=(-v_3,0,v_1)$ of $L$. By \eqref{eq:Tx},
+\[
+P_1=T_A=v_2+v_1\lambda^3,\qquad
+P_2=T_B=-v_3+v_1(\lambda-1)^3 .
+\]
+The involution is the pencil $P_1+kP_2$ of binary cubics, and the
+correspondence is a $C_2$.
+
+\begin{example}[the running line]\label{ex:L0}
+Let $L_0$ be the line $x_1+3x_2+5x_3=0$. Then
+\[
+P_1=\lambda^3+3,\qquad P_2=(\lambda-1)^3-5=\lambda^3-3\lambda^2+3\lambda-6 .
+\]
+Dividing $P_1(\lambda)P_2(\mu)-P_1(\mu)P_2(\lambda)$ by $-3(\lambda-\mu)$
+gives the correspondence
+\[
+\lambda^2\mu^2-\lambda\mu(\lambda+\mu)+3(\lambda^2+\lambda\mu+\mu^2)
+-3(\lambda+\mu)+3=0 .
+\]
+The tangents to $\T$ at $\lambda$ and $\mu$ meet on $L_0$ exactly when
+this holds.
+\end{example}
+
+\subsection{The Jacobian}
+
+A direct computation gives
+\begin{equation}\label{eq:J}
+J=P_1P_2'-P_2P_1'=3v_1\bigl[v_1\lambda^4-2v_1\lambda^3
++(v_1+v_2+v_3)\lambda^2-2v_2\lambda+v_2\bigr].
+\end{equation}
+The factor $3v_1$ is a constant and may be dropped. By
+Proposition~\ref{prop:jacobian} the four roots are the double elements of
+the involution.
+
+\begin{question}
+Which four points of $\T$ are these?
+\end{question}
+
+Substitute the parametrization of $\T$ into the equation of $L$:
+\[
+v_1\lambda^2(\lambda-1)^2+v_2(\lambda-1)^2+v_3\lambda^2
+=v_1\lambda^4-2v_1\lambda^3+(v_1+v_2+v_3)\lambda^2-2v_2\lambda+v_2 .
+\]
+This is the bracket in \eqref{eq:J}.
+
+\begin{proposition}\label{prop:JLR}
+The double elements of the involution are the four points in which $L$
+meets $\T$.
+\end{proposition}
+
+Here is the reason, without computation.
+
+\begin{lemma}\label{lem:double}
+If $X$ is the point $\lambda_0$ of a rational curve, then $\lambda_0$ is a
+double root of $T_X$.
+\end{lemma}
+
+\begin{proof}
+Put $g(\lambda)=u(\lambda)\cdot f(\lambda_0)$, which is $T_X$. By
+Proposition~\ref{prop:tangent}, $u\cdot f=0$ and $u\cdot f'=0$ for all
+$\lambda$. Differentiating the first and using the second gives
+$u'\cdot f=0$. So $g(\lambda_0)=0$ and $g'(\lambda_0)=0$.
+\end{proof}
+
+In words: from a point on the curve, the tangent at that point counts
+twice. So each point of $L\cap\T$ is a double element. There are four such
+points and four double elements, so there are no others. (For a curve with
+inflexions there would be others: a point of $L$ on an inflexional tangent
+also gives a double element. The curve $\T$ has no inflexions. This second
+kind appears in Haynes's next two cases; see Lemma~\ref{lem:flex}.)
+
+\begin{example}
+For $L_0$ the double elements are the roots of
+$\lambda^4-2\lambda^3+9\lambda^2-6\lambda+3$. None is real: $L_0$ does not
+meet the real part of $\T$.
+\end{example}
+
+\subsection{The invariant}
+
+The Jacobian belongs to the pencil, so the shape of its four roots is a
+number attached to the correspondence. Apply Section~\ref{sec:four} to the
+bracket in \eqref{eq:J}, for which
+\[
+a_0=v_1,\quad a_1=-\tfrac12v_1,\quad a_2=\tfrac16(v_1+v_2+v_3),\quad
+a_3=-\tfrac12v_2,\quad a_4=v_2 .
+\]
+Then $a_0a_4=4a_1a_3=v_1v_2$, so $I_2=3a_2^2$, and similarly for $I_3$:
+\begin{equation}\label{eq:I2I3}
+I_2=\frac{(v_1+v_2+v_3)^2}{12},\qquad
+I_3=\frac{54\,v_1v_2v_3-(v_1+v_2+v_3)^3}{216},
+\end{equation}
+\begin{equation}\label{eq:c}
+\frac{I_2^3}{I_3^2}=
+\frac{27\,(v_1+v_2+v_3)^6}{\bigl[54\,v_1v_2v_3-(v_1+v_2+v_3)^3\bigr]^2}.
+\end{equation}
+These are Haynes's formulas. Both invariants depend on $L$ only through
+\[
+S=v_1+v_2+v_3\qquad\text{and}\qquad p=v_1v_2v_3 .
+\]
+
+\begin{example}
+For $L_0$: $S=9$, $p=15$, so $I_2=\tfrac{27}{4}$, $I_3=\tfrac38$ and
+$I_2^3/I_3^2=2187$.
+\end{example}
+
+\begin{remark}\label{rem:equianharmonic}
+$I_2$ is a perfect square. It vanishes when $S=0$, which says that $L$
+passes through $(1:1:1)$. That point is where the three cusp tangents of
+$\T$ meet. So: \emph{a line cuts $\T$ in an equianharmonic set exactly
+when it passes through the meeting point of the cusp tangents.} We will
+meet this fact again in Section~\ref{sec:case4}.
+\end{remark}
+
+\subsection{Lines that give the same correspondence}
+
+Equivalent correspondences have equivalent Jacobians, hence the same
+value of \eqref{eq:c}. Fix a value $c$ and ask for all lines with
+$I_2^3/I_3^2=c$. Taking square roots in \eqref{eq:c},
+\[
+3^{3/2}S^3=\pm\sqrt c\,(54p-S^3),
+\]
+and so
+\begin{equation}\label{eq:Ek}
+S^3=k\,p,\qquad\text{that is,}\qquad
+(v_1+v_2+v_3)^3=k\,v_1v_2v_3,
+\end{equation}
+with
+\[
+k=\frac{54\sqrt c}{3^{3/2}+\sqrt c}
+\qquad\text{or}\qquad
+k=\frac{-54\sqrt c}{3^{3/2}-\sqrt c}.
+\]
+So the lines with a given $c$ fill out \emph{two} families, each of the
+form \eqref{eq:Ek}. The two values are related by $k'=27k/(k-27)$.
+
+In the rectangle comparison of Section~\ref{sec:problem}, these families
+are the curves $xy=\text{constant}$.
+
+An equation in line coordinates describes a family of lines, and the
+family is the set of tangent lines of a curve (string art again). Write $E_k$ for the curve
+whose tangents are the lines satisfying \eqref{eq:Ek}.
+
+\begin{example}
+For $L_0$, $k=S^3/p=729/15=243/5$. The partner value is
+$k'=27k/(k-27)=243/4$. The line $L_0'$: $x_1+2x_2+6x_3=0$ has $S=9$,
+$p=12$, so it belongs to $k'$. Both lines have $I_2^3/I_3^2=2187$.
+\end{example}
+
+Three questions arise.
+
+\begin{question}\label{q:what}
+What kind of curve is $E_k$?
+\end{question}
+
+By Example~\ref{ex:dual}, $E_{27}$ is $\T$ itself, and the cubic
+\eqref{eq:Ek} then has a node. For every other $k$ the cubic has no
+singular point (apart from $k=0$ and $k=\infty$, where it breaks up). A cubic without singular points is
+not a rational curve; it is what is called an elliptic curve. So $E_k$ is
+not a three-cusped quartic. Its tangent lines form a cubic family, so it
+has class 3, and Pl\"ucker's formulas give it order 6 and nine cusps.
+Three of the nine cusps are the cusps of $\T$, with the same cusp
+tangents. For real $k$ the other six cusps are not real, so a drawing of $E_k$
+looks like a curve with three cusps.
+
+The two degenerate members are worth a look. $k=\infty$ is $v_1v_2v_3=0$:
+the lines through one of the three cusps. $k=0$ is $S=0$: the lines
+through the meeting point of the cusp tangents
+(Remark~\ref{rem:equianharmonic}).
+
+\begin{question}\label{q:27}
+When does the Jacobian have a repeated root?
+\end{question}
+
+By Section~\ref{sec:four}, when $I_2^3=27I_3^2$. From \eqref{eq:I2I3},
+\[
+I_2^3-27I_3^2=\tfrac1{16}\,p\,(S^3-27p).
+\]
+So either $S^3=27p$, which says that $L$ is tangent to $\T$, or $p=0$,
+which says that $L$ passes through a cusp. This agrees with
+Proposition~\ref{prop:JLR}: in both situations two of the four points of
+$L\cap\T$ come together. In terms of \eqref{eq:Ek} these are the two
+values $k=27$ and $k=\infty$ belonging to $c=27$.
+
+\begin{question}\label{q:same}
+Do the two families $E_k$ and $E_{k'}$ with the same $c$ give the same
+correspondence?
+\end{question}
+
+They do not, and the reason is the main point of this section.
+
+\subsection{Two involutions with the same Jacobian}
+
+Write binary cubics with binomial coefficients,
+$P_1=a_0\lambda^3+3a_1\lambda^2+3a_2\lambda+a_3$ and likewise $P_2$ with
+$b_i$. Besides the Jacobian, the pencil has a second combinant:
+\[
+R_0=a_0b_3-3a_1b_2+3a_2b_1-a_3b_0 .
+\]
+If $P_1,P_2$ are replaced by other members of the pencil, $R_0$ and $J$
+are multiplied by the same constant.
+
+\begin{proposition}\label{prop:t}
+For every pencil of binary cubics,
+\[
+I_2(J)=\tfrac34R_0^2 .
+\]
+The quantity
+\[
+t=\frac{I_3(J)}{R_0^3}
+\]
+is unchanged by projectivities and by the choice of $P_1,P_2$. It
+satisfies $I_2^3/I_3^2=27/(64\,t^2)$.
+\end{proposition}
+
+Both statements are polynomial identities and can be checked by expanding
+(a computer algebra system does it at once). The consequence is that
+\emph{the Jacobian determines $t$ only up to sign}. Knowing the Jacobian
+is like knowing $x^2$: two candidates remain, $x$ and $-x$. The two
+involutions are like a left glove and a right glove. Every measurement
+taken from the Jacobian agrees, and still one cannot be turned into the
+other. In fact a quartic with
+distinct roots and $I_2\neq0$ is the Jacobian of exactly two pencils of
+cubics, one for each sign of $R_0$, and they have opposite values of $t$. The number
+$t$, not $t^2$, is the true shape of an involution of triples. We quote
+without proof the fact from invariant theory that it is a complete
+invariant: two general involutions of triples are projectively equivalent
+exactly when they have the same $t$.
+
+For our pencil, $a=(v_1,0,0,v_2)$ and $b=(v_1,-v_1,v_1,-v_1-v_3)$, so
+\[
+R_0=-v_1(v_1+v_2+v_3),\qquad
+t=\frac{S^3-54p}{8S^3}=\frac{k-54}{8k}.
+\]
+(Here $J$ is the full Jacobian \eqref{eq:J}, including the factor $3v_1$.)
+So $t$ and $k$ determine each other.
+
+\begin{theorem}\label{thm:case1}
+Let $L$ and $L'$ be lines that are not tangent to $\T$, do not pass
+through a cusp of $\T$, and do not pass through the meeting point of its
+cusp tangents. The correspondences set up on $\T$ by
+$L$ and by $L'$ are projectively equivalent if and only if
+\[
+\frac{(v_1+v_2+v_3)^3}{v_1v_2v_3}
+=\frac{(v_1'+v_2'+v_3')^3}{v_1'v_2'v_3'} ,
+\]
+that is, if and only if $L$ and $L'$ are tangent to the same curve $E_k$.
+\end{theorem}
+
+``Only if'' follows from Proposition~\ref{prop:t}. ``If'' uses the quoted
+completeness of $t$.
+
+\begin{example}
+For $L_0$: $t=(729-810)/(8\cdot729)=-\tfrac1{72}$. For $L_0'$:
+$t=(729-648)/(8\cdot729)=+\tfrac1{72}$. The two lines have the same value
+$2187$ of $I_2^3/I_3^2$, and their four intersection points with $\T$ have
+the same shape, but the correspondences they set up are different.
+\end{example}
+
+\subsection{What has been explained}
+
+Argument I counted 2 constants and Argument II counted 1. We now see both.
+The lines form a two-parameter family. The correspondence depends on the
+single number $k$. The lines with a given $k$ are the tangents of the
+curve $E_k$, a one-parameter family. Hypothesis 1 is confirmed in this
+case, with the condition ``$L$ touches $E_k$'' as the one condition it
+predicted.
+
+\begin{exercise}
+Verify \eqref{eq:J} and \eqref{eq:I2I3}.
+\end{exercise}
+\begin{exercise}
+Find $k$ and $t$ for the line $x_1+x_2+2x_3=0$, and find a second line
+with the same $k$ by permuting coordinates. Why does permuting the
+coordinates not change the correspondence?
+\end{exercise}
+\begin{exercise}
+Show that the double tangent $x_1+x_2+x_3=0$ of $\T$ has $k=27$, and find
+its two points of contact from \eqref{eq:J}.
+\end{exercise}
+
+\section{Second case: the lima\c{c}on and a tangent line}\label{sec:case2}
+
+This is Section~5 of the thesis: the system $R^{n=4,\nu=4}+L$ with $L$ a
+simple tangent. Argument I gives 2 and Argument II gives 1.
+
+\subsection{The curve}
+
+A rational quartic of class 4 has two cusps and one node
+(Proposition~\ref{prop:class} and \eqref{eq:plucker}), and two inflexions.
+It has $14-1-4-8=1$ projective constant. Haynes writes it
+\[
+R_\alpha:\qquad x_1=q,\quad x_2=\lambda^2q,\quad x_3=\lambda^2,\qquad
+q=\lambda^2-\alpha\lambda+1 ,
+\]
+with the single constant $\alpha$. By Example~\ref{ex:curves}(e) this is
+the lima\c{c}on $r=b+a\cos\theta$ with $\alpha=-2b/a$. The cusps are at
+$\lambda=0,\infty$, the node is at the roots of $q$, and the line equation
+is
+\[
+u=\bigl(-\lambda^3(2\lambda-\alpha),\ \alpha\lambda-2,\ 2q^2\bigr).
+\]
+
+The inflexions are found from the determinant of $f,f',f''$, which
+vanishes where the curve is momentarily straight. It gives
+\begin{equation}\label{eq:f2}
+f_2=-3\alpha\lambda^2+(\alpha^2+8)\lambda-3\alpha .
+\end{equation}
+
+\begin{example}[the dimple]
+A real point of the lima\c{c}on has $\lambda=e^{i\theta}$. Dividing
+$f_2=0$ by $\lambda$ gives $2\cos\theta=(\alpha^2+8)/(3\alpha)$. This has
+real solutions exactly when $2\le|\alpha|\le4$, that is, when
+$a\le b\le 2a$. Those are the lima\c{c}ons with a dimple, and the two
+inflexions are the two points where the dimple begins and ends. For
+$b>2a$ the lima\c{c}on is convex, and for $b<a$ it has a loop; in both
+cases the two inflexions are still there but are not real.
+\end{example}
+
+\subsection{The involution}
+
+Let $L$ be the tangent at $\lambda_0$, so $L$ has line coordinates
+$v=u(\lambda_0)$. The two constants of the system are $\alpha$ and
+$\lambda_0$: the shape of the lima\c{c}on, and where the tangent is drawn.
+
+From each point $X$ of $L$ there are four tangents, and $L$ is one of
+them. So every $T_X$ has the root $\lambda_0$. Haynes takes the points
+$A=(v_2,-v_1,0)$ and $B=(0,v_3,-v_2)$, forms $T_A$ and $T_B$, and divides
+each by $\lambda-\lambda_0$. The quotients $P_1,P_2$ are cubics, and the
+correspondence is the $C_2$ of the pencil $P_1+kP_2$.
+
+\begin{example}[the running tangent]\label{ex:lim}
+Take $\alpha=3$ (a dimpled lima\c{c}on, $b/a=\tfrac32$) and
+$\lambda_0=1$. Then $v=u(1)=(1,1,2)$, so $L$ is $x_1+x_2+2x_3=0$, and
+\begin{align*}
+T_A&=u_1-u_2=-(\lambda-1)(\lambda+1)(2\lambda^2-3\lambda+2),\\
+T_B&=2u_2-u_3=-2(\lambda-1)(\lambda^3-5\lambda^2+6\lambda-3).
+\end{align*}
+Dropping constants,
+\[
+P_1=(\lambda+1)(2\lambda^2-3\lambda+2),\qquad
+P_2=\lambda^3-5\lambda^2+6\lambda-3 .
+\]
+\end{example}
+
+\subsection{The Jacobian splits in two}
+
+The Jacobian of $P_1,P_2$ is a quartic. Its four roots are the double
+elements. This time they come from two different sources.
+
+\begin{lemma}\label{lem:flex}
+If $X$ lies on the tangent line at an inflexion $\lambda_1$, then
+$\lambda_1$ is a double root of $T_X$.
+\end{lemma}
+
+\begin{proof}
+At an inflexion the tangent line stops turning for an instant: the line
+coordinates satisfy $u'(\lambda_1)=c\,u(\lambda_1)$. (An inflexion is a
+cusp of the dual curve.) Put $g(\lambda)=u(\lambda)\cdot X$. Then
+$g(\lambda_1)=0$ because $X$ is on the tangent, and
+$g'(\lambda_1)=c\,u(\lambda_1)\cdot X=0$.
+\end{proof}
+
+So a point of $L$ gives a double element in two ways.
+\begin{itemize}
+\item It lies \emph{on the curve} (Lemma~\ref{lem:double}). $L$ meets the
+quartic four times; two of these are used up at the point of contact, and
+two remain. Substituting the parametrization into the equation of $L$ and
+dividing by $(\lambda-\lambda_0)^2$ gives the quadratic for these
+\emph{residual intersections}:
+\begin{equation}\label{eq:f1}
+f_1=(\alpha\lambda_0-2)\lambda^2+\bigl(2\alpha\lambda_0^2-
+(\alpha^2+4)\lambda_0+2\alpha\bigr)\lambda-2\lambda_0^2+\alpha\lambda_0 .
+\end{equation}
+\item It lies \emph{on an inflexional tangent} (Lemma~\ref{lem:flex}).
+There are two inflexions, given by $f_2$ of \eqref{eq:f2}.
+\end{itemize}
+That makes four, and the Jacobian has only four roots.
+
+\begin{proposition}
+Up to a constant factor, $J=f_1f_2$. The first factor depends on the curve
+and the line; the second depends on the curve alone.
+\end{proposition}
+
+\begin{example}
+In Example~\ref{ex:lim},
+\[
+J=(\lambda^2-\lambda+1)(9\lambda^2-17\lambda+9).
+\]
+The first factor is $f_1$: the line $L$ meets the lima\c{c}on in
+$(\lambda-1)^2(\lambda^2-\lambda+1)$. The second is $-f_2$. Its roots are
+$e^{\pm i\theta}$ with $\cos\theta=\tfrac{17}{18}$: the two ends of the
+dimple.
+\end{example}
+
+\subsection{The angle between two pairs}
+
+The Jacobian is now a pair of pairs, and Haynes measures its shape with an
+invariant suited to that. Write a quadratic as $f=A\lambda^2+2B\lambda+C$
+and define, for two quadratics,
+\[
+\langle f_1,f_2\rangle=A_1C_2+A_2C_1-2B_1B_2 .
+\]
+Haynes writes $D_{12}$ for this, and $D_{11},D_{22}$ for
+$\langle f_1,f_1\rangle$, $\langle f_2,f_2\rangle$.
+
+It is worth comparing with the dot product of vectors.
+\begin{itemize}
+\item $\langle f,f\rangle=2(AC-B^2)$ is zero exactly when $f$ has a double
+root. (These are ``vectors of length zero''; there is no analog for real
+vectors.)
+\item $\langle f_1,f_2\rangle=0$ exactly when the two pairs of roots are
+harmonic. This is the analog of perpendicular.
+\item For vectors, $(a\cdot b)^2/\bigl((a\cdot a)(b\cdot b)\bigr)$ is the
+squared cosine of the angle between them. Here
+\[
+c^2=\frac{D_{12}^2}{D_{11}D_{22}}
+\]
+is unchanged by projectivities and by rescaling $f_1,f_2$. It is the
+``angle'' between the two pairs.
+\end{itemize}
+
+\begin{example}
+For the pairs $\{0,\infty\}$ and $\{1,r\}$ one finds
+$c^2=(1+r)^2/(1-r)^2$. It is zero for $r=-1$, the harmonic case.
+\end{example}
+
+For the pairs \eqref{eq:f1} and \eqref{eq:f2} Haynes computes
+\begin{align*}
+D_{11}&=-2\alpha^2\lambda_0^4+2\alpha(\alpha^2+2)\lambda_0^3
+-\tfrac12\alpha^2(\alpha^2+12)\lambda_0^2+2\alpha(\alpha^2+2)\lambda_0
+-2\alpha^2,\\
+D_{22}&=-\tfrac12(\alpha^4-20\alpha^2+64),\\
+D_{12}&=-\alpha(\alpha^2+2)\lambda_0^2+\tfrac12(\alpha^4+32)\lambda_0
+-\alpha(\alpha^2+2),
+\end{align*}
+and concludes that the pairs $(\alpha,\lambda_0)$ with the same value of
+$D_{12}^2:D_{11}D_{22}$ give the same correspondence.
+
+\begin{example}
+For $\alpha=3$, $\lambda_0=1$: $D_{11}=\tfrac32$, $D_{22}=\tfrac{35}2$,
+$D_{12}=-\tfrac{19}2$, so $c^2=\tfrac{361}{105}$.
+\end{example}
+
+\subsection{The complete invariant}
+
+\begin{question}
+Does $c^2$ determine the correspondence?
+\end{question}
+
+By Section~\ref{sec:case1} the true shape of an involution of triples is
+the number $t$ of Proposition~\ref{prop:t}, and the Jacobian only gives
+$t^2$. The same happens here. One finds the identity
+\[
+D_{12}^2+3D_{11}D_{22}=G^2,\qquad
+G=\alpha^4\lambda_0-2\alpha^3\lambda_0^2-2\alpha^3-6\alpha^2\lambda_0
++14\alpha\lambda_0^2+14\alpha-16\lambda_0 ,
+\]
+and then
+\begin{equation}\label{eq:tlim}
+t=\frac{D_{12}\,(D_{12}^2-9D_{11}D_{22})}{8\,G^3} .
+\end{equation}
+In terms of the angle, $t^2=c^2(c^2-9)^2/\bigl(64\,(c^2+3)^3\bigr)$. So
+$c^2$ gives $t^2$, as expected, and the sign of $t$ is the sign of
+$D_{12}/G$. The set of pairs $(\alpha,\lambda_0)$ with a given $c^2$
+consists of \emph{two} curves, $D_{12}=\kappa G$ and $D_{12}=-\kappa G$,
+with opposite values of $t$.
+
+\begin{theorem}\label{thm:case2}
+The correspondences set up by two general systems of a lima\c{c}on and a
+tangent line are projectively equivalent if and only if they have the same
+value of $t$ in \eqref{eq:tlim}.
+\end{theorem}
+
+As before, ``only if'' is Proposition~\ref{prop:t} and ``if'' uses the
+completeness of $t$.
+
+\begin{example}
+For $\alpha=3$, $\lambda_0=1$: $G=-13$ and $t=-\tfrac{1387}{17576}$.
+\end{example}
+
+Argument I counted the two numbers $\alpha,\lambda_0$. The correspondence
+depends on the one number $t$. The level curves of $t$ in the
+$(\alpha,\lambda_0)$ plane are the families predicted by Hypothesis 1.
+
+\begin{exercise}
+Verify $f_1$, $f_2$ and $J$ in the examples of this section.
+\end{exercise}
+\begin{exercise}
+For the cardioid ($\alpha=-2$), what becomes of $f_2$? Explain in terms of
+the node turning into a cusp.
+\end{exercise}
+
+\section{Third case: a quartic of class 5 and a double tangent}
+\label{sec:case3}
+
+This is Section~6 of the thesis: $R^{n=4,\nu=5}+L$ with $L$ a double
+tangent. Argument I gives 2 and Argument II gives 1.
+
+\subsection{The curve and the line}
+
+A rational quartic of class 5 has one cusp and two nodes, and so
+$14-2-2-8=2$ projective constants. It has four inflexions and two double
+tangents. Haynes writes it
+\[
+x_1=(\lambda-1)^2(\lambda-\alpha),\qquad
+x_2=\lambda(\lambda-1)^2(\lambda-\beta),\qquad x_3=\lambda^2 ,
+\]
+with the two constants $\alpha,\beta$. The cusp is at $\lambda=1$. The
+line $L$: $x_3=0$ meets the curve where $\lambda^2=0$, that is, twice at
+$\lambda=0$ and twice at $\lambda=\infty$. So $L$ is a double tangent. It
+adds no constants: the system has the two constants of the curve.
+
+From a point of $L$ there are five tangents. $L$ counts for two of them.
+Three remain, so the correspondence is again a $C_2$, given by a pencil of
+cubics. With the points $(1,1,0)$ and $(1,2,0)$ of $L$, and after removing
+the roots at $0$ and $\infty$, Haynes finds
+\[
+P_1=2\lambda^3-(\beta+1)\lambda^2-(\beta+1)\lambda+2\alpha,\qquad
+P_2=2\lambda^3-(\beta+2)\lambda^2-(\beta+2)\lambda+4\alpha .
+\]
+
+\subsection{The Jacobian is the set of inflexions}
+
+\[
+J=2\bigl[\lambda^4+2\lambda^3-6\alpha\lambda^2+2\alpha\beta\lambda
++\alpha\beta\bigr].
+\]
+There are no residual intersections now: all four meetings of $L$ with the
+curve are used up at the two points of contact. So the only source of
+double elements is Lemma~\ref{lem:flex}, and there are four inflexions for
+the four roots.
+
+\begin{proposition}
+The Jacobian is the quartic whose roots are the four inflexions of the
+curve. It does not depend on $L$.
+\end{proposition}
+
+Indeed the determinant of $f,f',f''$ is exactly $(\lambda-1)^2J$. For the
+invariants (Section~\ref{sec:four}) one has $a_0=1$, $a_1=\tfrac12$,
+$a_2=-\alpha$, $a_3=\tfrac12\alpha\beta$, $a_4=\alpha\beta$, and
+\[
+I_2=3\alpha^2,\qquad
+I_3=-\frac{\alpha}{4}\bigl[6\alpha\beta+\alpha\beta^2+\beta-4\alpha^2\bigr],
+\qquad
+\frac{I_2^3}{I_3^2}=\frac{432\,\alpha^4}
+{\bigl[6\alpha\beta+\alpha\beta^2+\beta-4\alpha^2\bigr]^2}.
+\]
+Once again $I_2$ is a perfect square, and for the same reason
+(Proposition~\ref{prop:t}): here $R_0=4\alpha$ and
+\begin{equation}\label{eq:t3}
+t=\frac{4\alpha^2-\alpha\beta^2-6\alpha\beta-\beta}{32\,\alpha^2}.
+\end{equation}
+
+\begin{theorem}\label{thm:case3}
+The correspondences set up by two general systems of this kind are
+projectively equivalent if and only if they have the same value of $t$ in
+\eqref{eq:t3}.
+\end{theorem}
+
+\subsection{The other double tangent}
+
+The curve has a second double tangent $L'$. Since the Jacobian does not
+depend on the line, $L'$ gives an involution with the \emph{same}
+Jacobian. Haynes notes this and concludes that the absolute invariant is
+the same.
+
+\begin{question}
+Do the two double tangents give the same correspondence?
+\end{question}
+
+\begin{example}\label{ex:gloves}
+Take $\alpha=3$, $\beta=-2$. Then $J=2(\lambda^4+2\lambda^3-18\lambda^2
+-12\lambda-6)$ and $t=\tfrac{31}{144}$. The second double tangent touches
+the curve at the two roots of $6\lambda^2-\lambda+6$. Working out its
+pencil of cubics, one finds the same Jacobian but a different pencil, with
+$t=-\tfrac{31}{144}$.
+\end{example}
+
+So the answer is no. A quartic is the Jacobian of two involutions of
+triples, and here the curve hands us both of them, one for each double
+tangent. They are the left glove and the right glove of
+Section~\ref{sec:case1}: the same four inflexions, the same value of
+$I_2^3/I_3^2$, and two correspondences that are not projectively
+equivalent.
+
+\begin{exercise}
+Verify $J$, $I_2$ and $I_3$.
+\end{exercise}
+\begin{exercise}
+For which $(\alpha,\beta)$ is $t=0$? What is special about the four
+inflexions then?
+\end{exercise}
+
+\section{Perpendicular polynomials: apolarity}\label{sec:apolar}
+
+The last two cases need one more idea. In Section~\ref{sec:case2} we met a
+dot product for quadratics. There is one for binary forms of every degree.
+
+\subsection{The pairing}
+
+Write two forms of degree $n$ with binomial coefficients,
+\[
+f=\sum_{i=0}^n\binom ni a_i\lambda^{n-i},\qquad
+g=\sum_{i=0}^n\binom ni b_i\lambda^{n-i},
+\]
+and define
+\[
+\langle f,g\rangle=\sum_{i=0}^n(-1)^i\binom ni a_ib_{n-i}
+=a_0b_n-na_1b_{n-1}+\binom n2a_2b_{n-2}-\cdots .
+\]
+
+\begin{definition}
+Two forms of the same degree are \emph{apolar} when
+$\langle f,g\rangle=0$.
+\end{definition}
+
+Apolar is the classical word for perpendicular. Like the dot product, the
+pairing is linear in $f$ and in $g$. Unlike the dot product it has a sign:
+$\langle g,f\rangle=(-1)^n\langle f,g\rangle$. And it respects
+projectivities: if the same substitution is made in $f$ and $g$, the
+pairing is multiplied by $(ps-qr)^n$, so apolar forms stay apolar.
+
+\begin{example}
+\begin{enumerate}[label=(\alph*)]
+\item $n=2$: $\langle f,g\rangle=a_0b_2-2a_1b_1+a_2b_0$, the pairing of
+Section~\ref{sec:case2}. Two pairs of points are apolar exactly when they
+are harmonic.
+\item $n=3$: $\langle f,g\rangle=a_0b_3-3a_1b_2+3a_2b_1-a_3b_0$. This is
+the combinant $R_0$ of Proposition~\ref{prop:t}. Since
+$\langle f,f\rangle=-\langle f,f\rangle$, every cubic is apolar to itself.
+\item $n=4$: $\langle f,f\rangle=2a_0a_4-8a_1a_3+6a_2^2=2I_2$. A quartic is
+apolar to itself exactly when it is equianharmonic.
+\end{enumerate}
+\end{example}
+
+\subsection{What the pairing measures}
+
+\begin{proposition}\label{prop:eval}
+For a form $f$ of degree $n$ and any numbers $p,m$:
+\begin{align*}
+\langle f,(\lambda-p)^n\rangle&=(-1)^nf(p),\\
+\langle f,(\lambda-p)^{n-1}(\lambda-m)\rangle&=
+(-1)^n\Bigl[f(p)-\frac{p-m}{n}\,f'(p)\Bigr].
+\end{align*}
+\end{proposition}
+
+Both are checked by expanding. In words:
+\begin{itemize}
+\item \emph{$f$ is apolar to the $n$th power $(\lambda-p)^n$ exactly when
+$p$ is a root of $f$.}
+\item \emph{$f$ is apolar to every form $(\lambda-p)^{n-1}(\lambda-m)$
+exactly when $p$ is a double root of $f$.}
+\end{itemize}
+So perpendicularity to very special forms encodes roots and double roots.
+This is the reason the pairing is useful.
+
+\subsection{The apolar system of a pencil}
+
+\begin{definition}
+The \emph{apolar system} $\Pi^\perp$ of a pencil $\Pi$ spanned by
+$P_1,P_2$ consists of all forms $g$ of the same degree with
+$\langle P_1,g\rangle=\langle P_2,g\rangle=0$.
+\end{definition}
+
+It is the analog of the set of vectors perpendicular to a given plane. The
+forms of degree $n$ are a vector space of dimension $n+1$, and two linear
+conditions are imposed, so $\Pi^\perp$ has dimension $n-1$.
+
+\begin{example}\label{ex:apolarsys}
+\begin{enumerate}[label=(\alph*)]
+\item For the mirror $P_1=\lambda^2$, $P_2=1$: the conditions are $b_2=0$
+and $b_0=0$, so $\Pi^\perp$ is spanned by $\lambda$. Its roots are $0$ and
+$\infty$, the double elements. For any involution of pairs, the apolar
+system is the pair of double elements.
+\item For the pencil of the running line $L_0$ of
+Section~\ref{sec:case1}, $P_1=\lambda^3+3$, $P_2=(\lambda-1)^3-5$, the
+apolar system is spanned by
+\[
+\lambda^2-\lambda\qquad\text{and}\qquad \lambda^3-9\lambda^2+3 .
+\]
+The first, read as a cubic, has the roots $0,1,\infty$: the three cusps of
+the deltoid. Section~\ref{sec:theorem} explains why.
+\end{enumerate}
+\end{example}
+
+\begin{proposition}\label{prop:tau}
+Let $\Pi$ be a pencil of forms of degree $n$ with no common root. The
+apolar system contains a nonzero form
+\[
+\tau_p=(\lambda-p)^{n-1}\cdot(\text{a linear factor or a constant})
+\]
+exactly when $p$ is a double element of the involution, that is, a root of
+the Jacobian. For each such $p$ the form $\tau_p$ is unique up to a
+constant.
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:eval}, a form $c_0(\lambda-p)^n+
+c_1(\lambda-p)^{n-1}$ is apolar to $f$ when a certain combination of
+$f(p)$ and $f'(p)$ vanishes. It is apolar to both $P_1$ and $P_2$, for
+some $c_0,c_1$ not both zero, exactly when the vectors
+$(P_1(p),P_1'(p))$ and $(P_2(p),P_2'(p))$ are proportional. That is the
+condition $J(p)=0$.
+\end{proof}
+
+So the apolar system of an involution of sets of $n$ points contains
+$2n-2$ special forms $\tau_p$, one for each double element. They are the
+main characters of the rest of the story.
+
+\begin{exercise}
+Verify Proposition~\ref{prop:eval} for $n=2$.
+\end{exercise}
+\begin{exercise}
+In Example~\ref{ex:apolarsys}(b), find the form $\tau_p$ for one root $p$
+of the Jacobian $\lambda^4-2\lambda^3+9\lambda^2-6\lambda+3$. (It is the
+member of the apolar system with a double root at $p$.)
+\end{exercise}
+
+\section{Fourth case: the nodal cubic and a general line}\label{sec:case4}
+
+This is Section~7 of the thesis: $R^{n=3,\nu=4}+L$ with $L$ general. Now
+Argument I gives 2 and Argument II gives 3. We are in Hypothesis 2: there
+should be a hidden equation.
+
+\subsection{Turning the picture inside out}
+
+The nodal cubic has class 4. From a point $X$ of $L$ there are four
+tangents, so the correspondence is a $C_3$ and the involution is a pencil
+of binary quartics.
+
+Haynes begins by passing to the dual picture, in which lines become
+points and points become lines. The tangent lines of the cubic become the
+points of its dual curve. The line $L$ becomes a point $P$. And ``the
+tangents at $\lambda$ and $\mu$ cross on $L$'' becomes ``the points
+$\lambda$ and $\mu$ of the dual curve are in line with $P$.'' In string-art
+terms: instead of looking at the curve the threads outline, look at the
+threads themselves.
+
+The dual of the nodal cubic has order 4 and class 3. Its cusps correspond
+to the three inflexions of the cubic. It is our deltoid $\T$. So:
+
+\begin{quote}
+\emph{The correspondence of a nodal cubic and a line is the same as this
+one: fix a point $P$; two points of the deltoid correspond when they are in
+line with $P$.}
+\end{quote}
+
+Each line through $P$ cuts $\T$ in four points, and these sets of four are
+the involution. Haynes takes $\T$ in the form
+$x_1=(\lambda-1)^2$, $x_2=\lambda^2$, $x_3=\lambda^2(\lambda-1)^2$ and
+$P=(a_1,a_2,a_3)$. The line $[y_1:y_2:y_3]$ cuts $\T$ where
+\begin{equation}\label{eq:section}
+y_1(\lambda-1)^2+y_2\lambda^2+y_3\lambda^2(\lambda-1)^2=0 .
+\end{equation}
+All lines of the plane give a three-parameter family of such quartics, a
+\emph{net}. The lines through $P$ give a pencil inside the net. Haynes
+uses the two lines $[a_2,-a_1,0]$ and $[0,-a_3,a_2]$:
+\[
+Q_1=a_2(\lambda-1)^2-a_1\lambda^2,\qquad
+Q_2=a_2\lambda^2(\lambda-1)^2-a_3\lambda^2 .
+\]
+
+\begin{example}[the running point]\label{ex:P0}
+For $P_0=(2,3,7)$: $Q_1=\lambda^2-6\lambda+3$ and
+$Q_2=3\lambda^4-6\lambda^3-4\lambda^2$.
+\end{example}
+
+\subsection{The hidden equation}
+
+A general pencil of quartics has 3 shape numbers; these pencils have only
+2. Which equation do they obey?
+
+Here is a way to manufacture combinants of a pencil of quartics. Compute
+$I_2$ of the general member $Q_1+kQ_2$. It is a quadratic polynomial in
+$k$. Its two roots are the two equianharmonic members of the pencil. Its
+discriminant, which Salmon calls $A$, vanishes when those two members
+coincide. Since ``the pencil has only one equianharmonic member'' is a
+statement about the pencil and not about $Q_1,Q_2$, the quantity $A$ is a
+combinant.
+
+\begin{theorem}[Haynes]\label{thm:A}
+For the pencil cut on the deltoid by the lines through any point $P$,
+$A=0$.
+\end{theorem}
+
+Haynes proves this by writing $A$ in terms of the $2\times2$ minors of the
+coefficients of $Q_1,Q_2$ and substituting. Here is a shorter route.
+
+\begin{proof}
+Compute $I_2$ of the quartic \eqref{eq:section}. Its coefficients are
+$a_0=y_3$, $a_1=-\tfrac12y_3$, $a_2=\tfrac16(y_1+y_2+y_3)$,
+$a_3=-\tfrac12y_1$, $a_4=y_1$, and so
+\[
+I_2=\tfrac1{12}(y_1+y_2+y_3)^2 .
+\]
+On the whole net, $I_2$ is the square of a linear expression. Restricted
+to any pencil it is therefore a perfect square in $k$, and a perfect
+square has discriminant zero.
+\end{proof}
+
+This is the same computation as in Remark~\ref{rem:equianharmonic}, and it
+has the same meaning. A line cuts the deltoid in an equianharmonic set
+exactly when $y_1+y_2+y_3=0$, that is, when it passes through the point
+$O=(1:1:1)$ where the cusp tangents meet. Among the lines through $P$
+there is just one such line, $PO$. That is why the pencil has only one
+equianharmonic member.
+
+\begin{example}
+For $P_0$: the lines through $P_0$ are $[3,\,-2-7k,\,3k]$, with
+$y_1+y_2+y_3=1-4k$. So $I_2(Q_1+kQ_2)=\tfrac1{12}(1-4k)^2$. The one
+equianharmonic member is $k=\tfrac14$, the line $[4:-5:1]$, which passes
+through $P_0$ and through $O$.
+\end{example}
+
+\subsection{What the equation means}
+
+Rowe had found, thirty years before Haynes, a geometric meaning for
+$A=0$. Take the apolar system of a pencil of quartics. It has dimension 3
+(Section~\ref{sec:apolar}), so it is a net, and a net of quartics is the
+family of line sections of a rational plane quartic $\Gamma$. This is the
+curve Haynes calls $R_2^4$. Rowe showed:
+
+\begin{quote}
+\emph{$A=0$ exactly when three of the six inflexional tangents of $\Gamma$
+pass through one point.}
+\end{quote}
+
+We can now see what those six tangents are. A line that meets $\Gamma$
+three times at the point $p$ is a member of the net divisible by
+$(\lambda-p)^3$. Those are precisely the six forms $\tau_p$ of
+Proposition~\ref{prop:tau}. And three lines pass through one point exactly
+when their three equations are linearly dependent. So Rowe's condition
+reads: \emph{three of the six forms $\tau_p$ are linearly dependent.} In
+the next section this turns out to be not only a consequence of Haynes's
+construction but a characterization of it.
+
+Note that $\Gamma$ is not the deltoid. The deltoid has no inflexions at
+all. $\Gamma$ is a second quartic, attached to the pencil by apolarity.
+
+\begin{exercise}
+Verify $I_2$ of \eqref{eq:section}.
+\end{exercise}
+\begin{exercise}
+For $P_0$, the Jacobian of $Q_1,Q_2$ is $6\lambda(\lambda-1)
+(\lambda^3-9\lambda^2+9\lambda+4)$, of degree 5, so $\infty$ is a root
+too. Which lines through $P_0$ give the double elements $0$, $1$,
+$\infty$? Which give the other three?
+\end{exercise}
+
+\section{One theorem behind both hypotheses}\label{sec:theorem}
+
+We can now prove a statement that explains the whole of
+Table~\ref{tab:counts} for a general line.
+
+\subsection{The net of a curve}
+
+Let $R$ be a rational curve of class $\nu$ with line equation
+$u(\lambda)$. Recall $T_x=x_1u_1+x_2u_2+x_3u_3$, whose roots are the
+contacts of the tangents from $x$. As $x$ runs over the whole plane, the
+$T_x$ fill out a net, which we call the \emph{net of $R$} and write $N$.
+The points of a line $L$ give a pencil $\Pi\subset N$
+(Proposition~\ref{prop:pencil}). Conversely, three forms of degree $\nu$
+serve as the line equation of a curve of class $\nu$. So:
+
+\begin{quote}
+\emph{To give a system $R+L$ with $L$ general is to give a net of binary
+$\nu$-ics and a pencil inside it.}
+\end{quote}
+
+Write $V_p$ for the forms of degree $\nu$ with a double root at $p$.
+
+\begin{lemma}\label{lem:netflex}
+The point $p$ is an inflexion of $R$ exactly when $N\cap V_p$ has
+dimension at least 2.
+\end{lemma}
+
+\begin{proof}
+$T_x$ has a double root at $p$ when $x\cdot u(p)=0$ and $x\cdot u'(p)=0$.
+At an ordinary point these are two independent conditions on $x$, leaving
+one form. At an inflexion $u'(p)$ is proportional to $u(p)$
+(Lemma~\ref{lem:flex}), the second condition follows from the first, and
+two independent forms remain.
+\end{proof}
+
+Since the order of $R$ is the class of its dual, Proposition~\ref{prop:class}
+applied to the dual curve gives
+\begin{equation}\label{eq:iota}
+\iota=2\nu-2-n .
+\end{equation}
+So fixing the order $n$ is the same as fixing the number of inflexions of
+the net.
+
+\subsection{The theorem}
+
+\begin{theorem}\label{thm:nets}
+Let $\Pi$ be a pencil of binary $\nu$-ics with no common root and with
+$2\nu-2$ distinct double elements, and let $\tau_p$ be the special forms
+of its apolar system (Proposition~\ref{prop:tau}). A net $N$ containing
+$\Pi$ has an inflexion at $p$ if and only if $p$ is a double element of
+$\Pi$ and $\tau_p\in N^\perp$.
+\end{theorem}
+
+Here $N^\perp$ is the set of forms apolar to every member of $N$. It has
+dimension $(\nu+1)-3=\nu-2$, and it lies inside $\Pi^\perp$, which has
+dimension $\nu-1$.
+
+\begin{proof}
+For subspaces $X,Y$ of the space of forms, the pairing gives
+$\dim X^\perp=\nu+1-\dim X$ and $(X\cap Y)^\perp=X^\perp+Y^\perp$, just as
+for perpendicular subspaces in ordinary space. By
+Proposition~\ref{prop:eval}, $V_p^\perp$ is the two-dimensional space of
+forms $(\lambda-p)^{\nu-1}\cdot(\text{linear})$. Therefore
+\[
+\dim(N\cap V_p)=\nu+1-\dim(N^\perp+V_p^\perp)
+=1+\dim(N^\perp\cap V_p^\perp).
+\]
+By Lemma~\ref{lem:netflex}, $p$ is an inflexion exactly when $N^\perp$
+contains a nonzero form of the shape $(\lambda-p)^{\nu-1}\cdot
+(\text{linear})$. Such a form lies in $\Pi^\perp$, so by
+Proposition~\ref{prop:tau} $p$ is a double element and the form is
+$\tau_p$.
+\end{proof}
+
+\subsection{Reading off the two hypotheses}
+
+Fix a pencil $\Pi$. Think of $\Pi^\perp$ as ordinary space of dimension
+$\nu-1$ with $2\nu-2$ marked vectors $\tau_p$ in it. A net $N\supset\Pi$
+is the same as a subspace $N^\perp$ of dimension $\nu-2$, that is, a
+``plane through the origin'' of dimension one less than the space. By the
+theorem, the curve of $N$ has order $n$ exactly when $N^\perp$ contains
+$\iota=2\nu-2-n$ of the marked vectors.
+
+\begin{itemize}
+\item \emph{If $\iota\le\nu-2$, that is, $n\ge\nu$:} any $\iota$ vectors
+lie in such a subspace, and the subspaces containing them form a family
+with $\nu-2-\iota=n-\nu$ parameters. Every pencil arises, and it arises
+from an $(n-\nu)$-parameter family of systems. \emph{This is Hypothesis 1,
+with exactly the excess $n-\nu$ of \eqref{eq:counts}.}
+\item \emph{If $\iota=\nu-1$, that is, $n=\nu-1$:} then $\nu-1$ vectors in
+a space of dimension $\nu-1$ must lie in a subspace of dimension $\nu-2$.
+They must be linearly dependent. That is one equation on the pencil.
+\emph{This is Hypothesis 2, and the dependence is the hidden equation.}
+\end{itemize}
+
+\begin{example}[the first case again]
+$\nu=3$, $n=4$, $\iota=0$. $\Pi^\perp$ has dimension 2 and $N^\perp$ is
+any line through the origin in it. So every pencil of cubics lies in a
+one-parameter family of nets, with no condition at all. For the pencil of
+$L_0$, Example~\ref{ex:apolarsys}(b) shows the line that belongs to the
+deltoid itself: $N^\perp$ is spanned by $\lambda^2-\lambda$, the cubic with
+roots at the three cusps. The other lines in $\Pi^\perp$ give the other
+systems with the same correspondence. In Section~\ref{sec:case1} we kept
+the curve fixed and moved the line along $E_k$; here we keep the pencil
+fixed and move the net. It is the same one-parameter family.
+\end{example}
+
+\begin{theorem}[converse of Haynes's fourth case]\label{thm:converse}
+A general pencil of binary quartics arises from a nodal cubic and a line
+if and only if three of its six forms $\tau_p$ are linearly dependent;
+that is, by Rowe's theorem, if and only if $A=0$. The three forms are
+those at the parameters of the three inflexions of the cubic.
+\end{theorem}
+
+So $A=0$ is not just an equation these pencils happen to satisfy. It is
+the equation that picks them out.
+
+\subsection{The other half of the double elements}
+
+In the fourth case the six double elements are the three inflexions of the
+cubic and the three points where $L$ meets it. The three $\tau_p$ at the
+inflexions are dependent. What about the other three?
+
+\begin{proposition}\label{prop:residue}
+With the normalization $\tau_p(g)=\bigl(gQ'-g'Q\bigr)(p)/Q(p)$, where $Q$
+is any member of $\Pi$ not vanishing at $p$, one has for all forms $g,h$
+of degree $\nu$
+\[
+\sum_{J(p)=0}\frac{\tau_p(g)\,\tau_p(h)}{J'(p)}=0 .
+\]
+\end{proposition}
+
+Here $\tau_p$ is regarded as the linear function
+$g\mapsto\langle g,\tau_p\rangle$, suitably scaled. The proof, for readers
+who know the residue theorem: the differential $dG\,dH/d\varphi$, with
+$\varphi=P_2/P_1$, $G=g/P_1$, $H=h/P_1$, has poles only at the roots of
+$J$, and its residues there are the terms of the sum.
+
+The consequence is elementary. Split the $2\nu-2$ double elements into two
+sets $S,S'$ of $\nu-1$. The identity says that a certain square matrix
+built from $\tau_S$ equals minus the corresponding one for $\tau_{S'}$. So
+one is singular exactly when the other is:
+
+\begin{quote}
+\emph{If the $\tau_p$ of half of the double elements are dependent, so are
+those of the other half.}
+\end{quote}
+
+For quartics this is the classical fact Haynes quotes: the six inflexional
+tangents of $\Gamma$ touch a conic, so if three of them pass through a
+point, the other three do also. Combined with Theorem~\ref{thm:nets} it
+says something new: \emph{a pencil that arises from one system $R+L$
+arises from a second one, $R'+L'$, whose inflexions are at the points where
+$L$ meets $R$.}
+
+\section{Fifth case and Haynes's question}\label{sec:case5}
+
+This is Section~8 of the thesis: $R^{n=4,\nu=5}+L$ with $L$ general. The
+curve is the quartic of Section~\ref{sec:case3}, with one cusp, two nodes
+and four inflexions, but now the line is arbitrary. Argument I gives 4 and
+Argument II gives 5. Again there should be a hidden equation, this time on
+a pencil of binary quintics.
+
+\subsection{What Haynes did}
+
+She takes the curve and line in the form
+\[
+x_1=(\lambda-1)^2q,\quad x_2=\lambda(\lambda-1)^2,\quad x_3=\lambda q,
+\qquad q=a\lambda^2+2b\lambda+c,\qquad L:\ x_1+x_2+x_3=0,
+\]
+computes the line equation, and from the points $(1,0,-1)$ and $(1,-1,0)$
+of $L$ obtains the two quintics
+\begin{align*}
+Q_1&=a\lambda^5-3a\lambda^4+(a-2b-c)\lambda^3+(c-2b-a)\lambda^2
+-3c\lambda+c,\\
+Q_2&=a^2\lambda^5+(4ab+a^2)\lambda^4+(4ab+4b^2+2ac+2b+2a)\lambda^3\\
+&\qquad+(4bc+4b^2+2ac+2b+2c)\lambda^2+(4bc+c^2)\lambda+c^2 .
+\end{align*}
+She then tries the two simplest combinants, each of degree 2 in the
+coefficients of $Q_1$ and of $Q_2$: the condition that the Jacobian be
+apolar to itself, and the same condition for another form built from
+$Q_1,Q_2$ (their third transvectant, a quartic). Neither vanishes, and no
+combination of them does. She concludes that the hidden equation is not of
+degree 2, and leaves its degree open. It can be shown that these two span
+all combinants of that degree, so her conclusion is complete.
+
+\begin{remark}
+The form above has three constants $a,b,c$, where Argument I asks for
+four. The general system is obtained by replacing $x_3$ with
+$\mu\lambda q$. This does not affect her conclusion, since an equation
+that fails on part of a family fails on all of it.
+\end{remark}
+
+\subsection{Her question}
+
+The thesis ends with a guess. In the fourth case the hidden equation meant
+that three inflexional tangents of a plane quartic meet in a point. Here
+the apolar system of the pencil has dimension 4. Four quintics
+$g_1,\dots,g_4$ spanning it define a curve in space,
+\[
+\lambda\longmapsto\bigl(g_1(\lambda):g_2(\lambda):g_3(\lambda):
+g_4(\lambda)\bigr),
+\]
+a rational space curve of order 5, which Haynes calls $R_3^5$. Its plane
+sections are the members of the apolar system. Haynes writes: ``The
+question, whether the condition on the curve might be that four of the
+hyper-osculating planes go through a point, seems to suggest itself.''
+
+A tangent line meets a curve twice at its point of contact. In space there
+is, at each point of a curve, a plane that hugs it best, the
+\emph{osculating plane}, which meets it three times there. At a few
+special points the osculating plane meets the curve four times. These are
+the \emph{hyper-osculating planes}. They are to a space curve what
+inflexional tangents are to a plane curve. A plane meeting $R_3^5$ four
+times at $p$ is a member of the apolar system divisible by
+$(\lambda-p)^4$. So \emph{the hyper-osculating planes are the eight forms
+$\tau_p$.} And four planes pass through one point exactly when their four
+equations are linearly dependent.
+
+\begin{theorem}[answer to Haynes's question]\label{thm:haynes}
+A general pencil of binary quintics arises from a rational quartic of
+class 5 and a general line if and only if four of the eight
+hyper-osculating planes of $R_3^5$ pass through one point. The four planes
+are those at the parameters of the four inflexions of the quartic.
+\end{theorem}
+
+\begin{proof}
+This is the case $\nu=5$, $n=4$, $\iota=4$ of Section~\ref{sec:theorem}:
+four vectors $\tau_p$ in the four-dimensional space $\Pi^\perp$ must lie
+in the three-dimensional $N^\perp$, and conversely.
+\end{proof}
+
+So the guess was right. By Proposition~\ref{prop:residue} the other four
+hyper-osculating planes pass through a point as well.
+
+\begin{example}
+For $a=2$, $b=-3$, $c=5$:
+\[
+Q_1=2\lambda^5-6\lambda^4+3\lambda^3+9\lambda^2-15\lambda+5,\qquad
+Q_2=4\lambda^5-20\lambda^4+30\lambda^3-35\lambda+25,
+\]
+and the Jacobian is
+\[
+2\,(4\lambda^4-10\lambda^3-5\lambda+20)\,
+(2\lambda^4-7\lambda^3+11\lambda^2-10\lambda+5).
+\]
+The first factor gives the four inflexions of the quartic. The second is
+$x_1+x_2+x_3$ on the curve: the four points where $L$ meets it. Computing
+the eight forms $\tau_p$ numerically, the four at the roots of the first
+factor are linearly dependent to 42 decimal places, and so are the four at
+the roots of the second. No other four are. For a pencil of quintics
+chosen at random, no four are.
+\end{example}
+
+\subsection{The degree of the hidden equation}
+
+Haynes showed that the hidden equation does not have degree 2. What degree
+does it have?
+
+The condition ``some four of the eight $\tau_p$ are dependent'' can be
+tested numerically along a one-parameter family of pencils. Doing so, one
+finds that a general such family contains exactly 15 pencils satisfying
+the condition, and that the 15 are the roots of a polynomial with rational
+coefficients that does not factor. This indicates:
+
+\begin{quote}
+\emph{The hidden equation of the fifth case has degree 15 in the
+coefficients of each of the two quintics.}
+\end{quote}
+
+This is a computation, not a proof. The same computation for quartics
+gives degree 2 and reproduces Salmon's $A$ exactly, which is some
+reassurance.
+
+\subsection{Open problems}
+
+\begin{enumerate}
+\item Prove that the degree is 15, and find the degree for pencils of
+forms of degree $\nu$ in general ($2$ for $\nu=4$, $15$ for $\nu=5$).
+\item Write the combinant of degree 15 explicitly in terms of known
+covariants of two quintics.
+\item Extend Theorem~\ref{thm:nets} to the columns of
+Table~\ref{tab:counts} in which $L$ is a tangent or a double tangent.
+\item Decide when the two systems $R+L$ and $R'+L'$ giving the same
+pencil are projectively equivalent to each other.
+\item Give a proof, at the level of this guide, that $t$ is a complete
+invariant of involutions of triples.
+\end{enumerate}
+
+
+\section{Glossary}\label{sec:glossary}
+
+\begin{description}[style=nextline,itemsep=4pt]
+\item[Absolute invariant] A number computed from a configuration that
+does not change at all under a change of coordinates or of parameter. For
+four points on a line, $I_2^3/I_3^2$ is one. Two configurations with
+different absolute invariants cannot be projectively equivalent.
+\item[Apolar] Two binary forms of the same degree are apolar when a
+certain pairing between them, built like a dot product from their
+coefficients, is zero. It is the analog of perpendicular. Two pairs of
+points are apolar exactly when they are harmonic, and a form is apolar to
+$(\lambda-p)^n$ exactly when $p$ is one of its roots.
+\item[Binary form] A polynomial in one parameter $\lambda$, regarded as
+homogeneous in $\lambda$ and a second variable so that roots at $\infty$
+make sense. A binary form of degree $\rho$ is the same thing, up to a
+constant factor, as a set of $\rho$ points on a line or on a rational
+curve. A binary cubic stands for three points.
+\item[Class] The number of tangent lines to a curve through a general
+point of the plane. A conic has class 2 and the nodal cubic has class 4.
+For a rational curve of order $n$ with $\kappa$ cusps and no worse
+singularities the class is $2(n-1)-\kappa$.
+\item[Combinant] A quantity computed from two forms $P_1,P_2$ that
+depends, up to a constant factor, only on the pencil they span and not on
+which two members were chosen. The Jacobian $P_1P_2'-P_2P_1'$ is the basic
+example. Combinants are the natural tools for describing involutions.
+\item[Complete invariant] An absolute invariant that tells shapes apart
+without fail: two configurations are equivalent exactly when it takes the
+same value on both. For four points $I_2^3/I_3^2$ is complete. For an
+involution of triples the number $t$ is complete, while the invariant of
+its Jacobian is not, because it cannot see the sign of $t$.
+\item[Correspondence] A rule that assigns to each point of a curve a
+finite set of points of the same curve. It is symmetric if, whenever $B$
+is assigned to $A$, $A$ is assigned to $B$. Haynes's $C_r$ is a symmetric
+correspondence in which each point has $r$ correspondents.
+\item[Cross-ratio] The number $(\lambda_1-\lambda_3)(\lambda_2-\lambda_4)
+/\bigl((\lambda_1-\lambda_4)(\lambda_2-\lambda_3)\bigr)$ attached to four
+ordered points. Projectivities do not change it. Reordering the points
+gives up to six values.
+\item[Cusp] A singular point where the moving point of the curve stops
+and turns back, like the origin on $y^2=x^3$. Each cusp lowers the class
+by one. At a cusp the vector $f'$ is proportional to $f$.
+\item[Double element] A point that occurs twice in one of the sets of an
+involution. The double elements are the roots of the Jacobian, and an
+involution of sets of $\rho$ points has $2\rho-2$ of them.
+\item[Double ratio of two pairs] A number attached to two pairs of
+points; Haynes's $D_{12}^2:D_{11}D_{22}$. It behaves like the squared
+cosine of an angle between the pairs, and it is zero when the pairs are
+harmonic.
+\item[Dual curve] The curve traced, in the plane whose points are lines,
+by the tangent lines of a given curve. Its order is the class of the
+original. The dual of the three-cusped quartic is a nodal cubic.
+\item[Equianharmonic] Said of four points whose cross-ratio satisfies
+$r^2-r+1=0$, so that the six cross-ratios reduce to two values. The
+condition is $I_2=0$. The points $0,1,\infty,\tfrac12(1+\sqrt{-3})$ are an
+example.
+\item[Harmonic] Said of four points with cross-ratio $-1$ (or $2$ or
+$\tfrac12$ in another order). The condition is $I_3=0$. The points
+$0,\infty,1,-1$ are an example.
+\item[Hyper-osculating plane] For a curve in space, a plane that meets
+the curve four times at one point. A tangent line meets a curve twice at
+its point of contact and an ordinary osculating plane three times, so this
+is one better. It is the space analog of the tangent at an inflexion. A
+rational curve of order 5 in space has eight of them.
+\item[Inflexion] A point of a curve where the tangent line meets the curve
+three times instead of twice. From any point of an inflexional tangent,
+that tangent counts twice. The three-cusped quartic has none.
+\item[Involution] The family of root sets of a pencil $P_1+kP_2$ of binary
+forms of degree $\rho$; Haynes's $I_1^{(\rho)}$. Exactly one set passes
+through each point. For $\rho=2$ it is a pairing of the points of the
+line, such as $\lambda\leftrightarrow-\lambda$.
+\item[Jacobian] For two binary forms, $J=P_1P_2'-P_2P_1'$. Its roots are
+the double elements of the involution of the pencil. Changing to another
+pair of members of the pencil multiplies $J$ by a constant.
+\item[Lima\c{c}on] The curve $r=b+a\cos\theta$. It is a rational quartic
+with one node and two cusps (the cusps are not real points), of class 4.
+Its shape is the ratio $b/a$. With $b=a$ it is the cardioid.
+\item[Line coordinates] The coefficients $[u_1:u_2:u_3]$ of a line
+$u_1x_1+u_2x_2+u_3x_3=0$. The line through points $p,q$ has line
+coordinates $p\times q$. An equation in line coordinates describes a
+family of lines, namely the tangents of some curve.
+\item[Net] The two-parameter family $aP_1+bP_2+cP_3$ spanned by three
+forms of the same degree. All the lines of the plane cut a rational curve
+in a net of sets of points. A pencil is a line inside a net, the way the
+lines through one point are a part of all the lines of the plane.
+\item[Node] A point where a curve crosses itself with two different
+tangent directions, like the origin on $y^2=x^2(x+1)$. Two different
+parameter values give the same point.
+\item[Order] The number of points in which a general line meets a curve;
+the degree of its equation. For a rational curve it is the degree of the
+parametrizing polynomials.
+\item[Pencil] The one-parameter family $P_1+kP_2$ spanned by two forms of
+the same degree. Any two members span the same pencil.
+\item[Pl\"ucker numbers] The six numbers $[n,\theta,\kappa;\nu,\tau,\iota]$
+of a plane curve: order, nodes, cusps, class, double tangents, inflexions.
+They are linked by Pl\"ucker's formulas. The nodal cubic has
+$[3,1,0;4,0,3]$.
+\item[Projective constants] The number of free parameters left in a
+configuration after all changes of coordinates have been used up. Haynes
+also says dimensionality, or number of absolute invariants. A system of
+the three-cusped quartic and a general line has 2.
+\item[Projectively equivalent] Two configurations are projectively
+equivalent when a change of projective coordinates (in the plane), or a
+projectivity $\lambda\mapsto(p\lambda+q)/(r\lambda+s)$ (on a line), carries
+one to the other. Any two sets of three points on a line are equivalent;
+two sets of four points usually are not.
+\item[Rational curve] A curve whose points can be given by polynomials in
+one parameter. Lines, conics, and cubics with a node or cusp are rational;
+a cubic without singular points is not.
+\item[Three-cusped (tricuspidal) quartic] The rational quartic with three
+cusps and no node. All such curves are projectively equivalent. It has
+class 3, one double tangent and no inflexions, and its three cusp tangents
+meet in a point. The deltoid is a familiar example.
+\end{description}
+
+\section{Notes on the text}\label{sec:notes}
+
+\emph{Where this guide departs from the thesis.}
+\begin{itemize}
+\item \emph{First case.} The thesis prints $a=v_1^2$ for the leading
+coefficient of the Jacobian (its later formulas use $a=v_1$, as here), and
+its expressions for $k$ omit the factor $54$. It describes the curves
+$E_k$ as quartics with three cusps; Question~\ref{q:what} gives the
+corrected description. It states that lines with the same $I_2^3/I_3^2$
+give the same correspondence and that $c=27$ means $L$ is a tangent;
+Questions~\ref{q:27} and~\ref{q:same} and Theorem~\ref{thm:case1} give the
+corrected statements.
+\item \emph{Second case.} The thesis's $P_1$ has two misprinted
+coefficients, and its Jacobian omits the constant factor
+$2-\alpha\lambda_0$. Its $f_1$, $f_2$, $D_{11}$, $D_{22}$, $D_{12}$ are
+correct. Its statement that equal values of $D_{12}^2:D_{11}D_{22}$ give
+the same correspondence is replaced by Theorem~\ref{thm:case2}.
+\item \emph{Third case.} The thesis prints $d=\alpha\beta/3$ and
+$I_2=3\alpha^3$; the values here are the ones its final formula uses. Its
+remark on the second double tangent is completed by
+Example~\ref{ex:gloves}.
+\item \emph{Fifth case.} The normal form is one constant short (see the
+Remark in Section~\ref{sec:case5}).
+\item \emph{Not in the thesis:} the lima\c{c}on as the curve of the second
+case and the dimple example; equation~\eqref{eq:counts};
+Proposition~\ref{prop:JLR}; Remark~\ref{rem:equianharmonic};
+Proposition~\ref{prop:t} and the three theorems on the complete invariant;
+the short proof of Theorem~\ref{thm:A}; all of Section~\ref{sec:theorem};
+Theorem~\ref{thm:haynes}; the degree 15.
+\end{itemize}
+
+\emph{Status of the mathematics.}
+\begin{itemize}
+\item Every displayed formula was checked with a computer algebra system.
+\item Proved in the text: Propositions~\ref{prop:tangent},
+\ref{prop:jacobian}, \ref{prop:pencil}, \ref{prop:tau};
+Lemmas~\ref{lem:double}, \ref{lem:flex}, \ref{lem:netflex};
+Theorems~\ref{thm:A} and~\ref{thm:nets}; and the ``only if'' halves of
+Theorems~\ref{thm:case1}, \ref{thm:case2}, \ref{thm:case3}.
+Theorems~\ref{thm:converse} and~\ref{thm:haynes} follow from
+Theorem~\ref{thm:nets} for general pencils; degenerate cases were not
+examined.
+\item Sketched or quoted: Proposition~\ref{prop:class}; Pl\"ucker's
+formulas; the completeness of $I_2^3/I_3^2$ and of $t$; Rowe's theorem
+(also confirmed numerically); Proposition~\ref{prop:residue} (also
+confirmed numerically); the statement that Haynes's two combinants span
+all those of degree 2.
+\item Numerical only: the degree 15; the statement in
+Example~\ref{ex:gloves} about the second double tangent, which was
+computed exactly for two choices of $(\alpha,\beta)$.
+\end{itemize}
+
+\section*{Acknowledgments}
+
+This draft was written by Claude (Anthropic's Fable 5.2 model) on
+December~16, 2026, at the request of David Joyner, who chose the subject,
+the audience and the scope, and who supplied his \LaTeX\ transcription of
+the thesis. Claude re-derived the computations, wrote the exposition and
+figures, and contributed the items listed as not in the thesis in
+Section~\ref{sec:notes}. The opening of the Introduction follows a
+suggestion of David Joyner. The transcription of the thesis is by David
+Joyner (2023--2025).
+
+\begin{thebibliography}{9}
+\bibitem[Ha43]{Ha43} E.~L.~Haynes, \emph{Determination of Sets of
+Independent Conditions Characterizing Certain Special Cases of Symmetric
+Correspondences}, doctoral thesis, The Catholic University of America,
+1943.
+\bibitem[Ga38]{Ga38} Sister C.~F.~Galvin, \emph{Two Geometrical
+Representations of the Symmetric Correspondence $C_{n,n}$, with Their
+Interrelations}, doctoral thesis, The Catholic University of America,
+1938.
+\bibitem[GY03]{GY03} J.~H.~Grace and A.~Young, \emph{The Algebra of
+Invariants}, Cambridge University Press, 1903.
+\bibitem[Hi20]{Hi20} H.~Hilton, \emph{Plane Algebraic Curves}, Oxford
+University Press, 1920.
+\bibitem[Ro11]{Ro11} J.~E.~Rowe, \emph{Important Covariant Curves and a
+Complete System of Invariants of the Rational Quartic Curve}, doctoral
+thesis, Johns Hopkins University, 1911.
+\bibitem[Sa85]{Sa85} G.~Salmon, \emph{Lessons Introductory to the Modern
+Higher Algebra}, 4th ed., Hodges, Figgis and Co., Dublin, 1885.
+\bibitem[Wi23]{Wi23} R.~M.~Winger, \emph{An Introduction to Projective
+Geometry}, D.~C.~Heath and Co., 1923.
+\end{thebibliography}
+
+\end{document}

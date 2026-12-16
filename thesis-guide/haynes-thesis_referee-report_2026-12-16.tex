@@ -1,0 +1,532 @@
+%%% Referee report on E. L. Haynes's 1943 thesis and on the July 2026 reader's guide
+%%% Prepared 2026-12-16.  Compiles with pdflatex.
+
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Res}{\operatorname{Res}}
+\setlist{itemsep=2pt,topsep=4pt}
+
+\title{Referee Report on Euphemia Lofton Haynes's 1943 Thesis,\\
+with a Re-examination of the July 2026 Reader's Guide}
+\author{Prepared for David Joyner}
+\date{December 16, 2026 (revised the same day; see Sections~6.4 and~6.6)}
+
+\begin{document}
+\maketitle
+
+\section{Verdict}
+
+\begin{itemize}
+\item \textbf{The thesis.} Every displayed computation in Sections 4--8 was
+re-derived. The final formulas are right, apart from slips listed in
+Section~\ref{sec:slips}. Four statements are wrong or incomplete in
+substance (Section~\ref{sec:errors}); none of them overturns the thesis's
+main conclusions.
+\item \textbf{The July guide.} Its verified computations stand, and its two
+Section~6 corrections are right. It repeats three of the thesis's errors
+(G1, G2, G4) and has five smaller problems of its own
+(Section~\ref{sec:guide}).
+\item \textbf{New.} Haynes's closing question has the answer yes: the
+pencil of quintics of Section~8 is characterized by four hyper-osculating
+planes of the associated space quintic passing through a point
+(Theorem~\ref{thm:nets}, Corollary~\ref{cor:haynes}). The proof is short
+and also explains both of her hypotheses at once. Numerically, the
+combinant she could not find has degree~15 in the Pl\"ucker coordinates
+(Section~\ref{sec:degree}).
+\end{itemize}
+
+\section{Scope and method}
+
+The guide is dated July~2, 2026 and its file name carries a Claude model
+tag; a conversation of that date in your history refers to a \LaTeX\
+reader's guide to this thesis. I take it to be an earlier session's work. I
+cannot reload that session, so nothing below relies on it: everything was
+recomputed from the two files.
+
+Exact checks used SymPy. Numerical checks used mpmath at 40 to 400 digits.
+In Section~\ref{sec:status} each claim is marked as proved, checked
+symbolically, or checked numerically.
+
+\section{The thesis: correctness}
+
+\subsection{What checks out}
+
+\begin{itemize}
+\item \emph{Figure 1.} Every entry agrees with Arguments I and II.
+\item \emph{Section 4.} The line equation, $P_1$, $P_2$, the Jacobian,
+$I_2$, $I_3$ and the absolute invariant are correct (with $a=v_1$, as the
+transcriber suspected).
+\item \emph{Section 5.} The line equation, $P_2$, the quartic $L\cap R$,
+the residual quadratic $f_1$, the inflexional quadratic $f_2$ (it is the
+Wronskian of the parametrization), and $D_{11}$, $D_{22}$, $D_{12}$ are
+correct. The transcriber's doubt about $P_1$ and $J$ is resolved in
+Section~\ref{sec:slips}.
+\item \emph{Section 6.} The line equation, $P_1$, $P_2$, $J$, $I_3$ and
+the final invariant are correct. The Jacobian equals the Wronskian quartic
+of the four inflexions exactly.
+\item \emph{Section 7.} The coefficient matrix and all minors are correct.
+Salmon's $A$, as printed, equals the discriminant in $k$ of $I_2(u+kv)$
+identically, and $A\equiv 0$ on Haynes's pencil. Rowe's interpretation was
+tested numerically and holds (Section~\ref{sec:new}).
+\item \emph{Section 8.} The derivatives, the line equation and both
+quintics are correct. Neither quadratic combinant vanishes on the family,
+and no linear combination does.
+\end{itemize}
+
+\subsection{Errors of substance}\label{sec:errors}
+
+\paragraph{E1. Section 4: the level curves are not tricuspidal quartics.}
+Haynes writes that $(v_1+v_2+v_3)^3-k\,v_1v_2v_3=0$ represents
+``$\infty^1$ of line cubics (i.e., quartics with 3 cusps).'' The line cubic
+is singular only for $k=0$ and $k=27$ (a Gr\"obner computation; the node at
+$k=27$ is at $v=(1,1,1)$). For every other finite $k$ it is a smooth
+cubic in the dual plane. Its point curve is therefore a sextic of class~3
+and genus~1 with nine cusps. Three of those cusps are the vertices of the
+reference triangle, with cusp tangents through the unit point, as she says.
+Only $k=27$, which is $R$ itself, is a tricuspidal quartic. This is the
+family $(x+y+z)^3=k\,xyz$ of elliptic curves. A one-parameter family of
+tricuspidal quartics with fixed cusps and fixed cusp tangents cannot exist,
+since the curve is projectively unique and the stabilizer of the triangle
+and unit point is finite.
+
+Her conclusion survives in corrected form: the $C_2$ is unchanged as $L$
+runs over the tangent lines of one curve $E_k$ of this family.
+
+\paragraph{E2. Sections 4, 5, 6: the invariant used is not complete.}
+Haynes asserts that systems with the same value of $I_2^3/I_3^2$ (or of
+$D_{12}^2:D_{11}D_{22}$) set up projectively equivalent $C_2$'s. This is
+false as stated. A pencil of binary cubics $P_1+kP_2$ has Pl\"ucker
+coordinates $(J,R_0)$, where $J$ is the Jacobian and
+\[
+R_0=a_0b_3-3a_1b_2+3a_2b_1-a_3b_0
+\]
+is the lineo-linear invariant (cubics written with binomial coefficients).
+The Pl\"ucker relation is $I_2(J)=\tfrac34R_0^2$. The quotient of the
+pencils by $\mathrm{PGL}_2$ is a line with coordinate
+\[
+t=\frac{I_3(J)}{R_0^3},\qquad\text{and}\qquad
+\frac{I_2^3}{I_3^2}=\frac{27}{64\,t^2}.
+\]
+So Haynes's invariant identifies the classes $t$ and $-t$, which are
+different when $t\neq 0$. Equivalently, a quartic is the Jacobian of two
+pencils of cubics, not one.
+
+In her three cases:
+\begin{align*}
+\text{Section 4:}\quad & t=\frac{k-54}{8k},\qquad
+ k=\frac{(v_1+v_2+v_3)^3}{v_1v_2v_3};\\
+\text{Section 5:}\quad & t=\frac{D_{12}\,(D_{12}^2-9D_{11}D_{22})}{8\,G^3},
+ \qquad G^2=D_{12}^2+3D_{11}D_{22};\\
+\text{Section 6:}\quad & t=\frac{4\alpha^2-\alpha\beta^2-6\alpha\beta-\beta}
+ {32\,\alpha^2}.
+\end{align*}
+Here $G=\alpha^4\lambda_0-2\alpha^3\lambda_0^2-2\alpha^3-6\alpha^2\lambda_0
++14\alpha\lambda_0^2+14\alpha-16\lambda_0$. In each case the square root is
+rational, so each level set of Haynes's invariant splits into two curves
+with opposite $t$. In Section~4 these are the two cubics $k$ and
+$k'=27k/(k-27)$ that come from her $\pm\sqrt{c}$. Her phrase ``a line of
+either of these cubics'' treats them as equivalent; they are not.
+
+\emph{Two exact counterexamples.}
+(i) In Section~4 the lines $x_1+3x_2+5x_3=0$ and $x_1+2x_2+6x_3=0$ both
+have $I_2^3/I_3^2=2187$, but $t=-1/72$ and $t=+1/72$.
+(ii) In Section~6 take $\alpha=3$, $\beta=-2$. The second double tangent
+touches $R$ at the roots of $6\lambda^2-\lambda+6$. Its pencil has the same
+Jacobian as the pencil from $x_3=0$ but is a different pencil, with
+$t=-31/144$ against $t=+31/144$. So the last sentence of Section~6 is
+right about the quartic and wrong in what it suggests: the two double
+tangents of one curve set up inequivalent correspondences.
+
+The corrected statement in each section is: the $C_2$'s are projectively
+equivalent exactly when $t$ agrees.
+
+\paragraph{E3. Section 4: the value $c=27$.} With the missing factor
+restored, $k=54\sqrt{c}/(3^{3/2}+\sqrt{c})$ or
+$k=-54\sqrt{c}/(3^{3/2}-\sqrt{c})$. At $c=27$ the first gives $k=27$, which
+is $R$. The second gives $k=\infty$, the triangle $v_1v_2v_3=0$. Indeed
+\[
+I_2^3-27I_3^2=\tfrac1{16}\,v_1v_2v_3\bigl[(v_1+v_2+v_3)^3-27v_1v_2v_3\bigr].
+\]
+The Jacobian has a double root when $L$ is tangent to $R$ \emph{or passes
+through a cusp}. Haynes mentions only the first.
+
+\paragraph{E4. Section 8: the normal form is one modulus short.}
+The family $x_1=(\lambda-1)^2q$, $x_2=\lambda(\lambda-1)^2$,
+$x_3=\lambda q$ with $q=a\lambda^2+2b\lambda+c$ and $L:x_1+x_2+x_3=0$ has
+three parameters. Argument~I gives four. The curve uses two of the three
+(the ratio $a:b:c$), so only one is left for the line. A tangent-space
+computation confirms it: the family together with its $\mathrm{PGL}_2$
+orbit has dimension~6 in the Grassmannian of pencils, where a hypersurface
+has dimension~7. Replacing $x_3$ by $\mu\lambda q$ gives dimension~7.
+
+Her negative conclusion is unaffected, since a combinant that fails to
+vanish on a subfamily fails on the whole family. But anyone using this
+normal form to \emph{find} the vanishing combinant would find spurious
+ones.
+
+\subsection{Slips}\label{sec:slips}
+
+\begin{longtable}{@{}p{0.9in}p{2.5in}p{2.6in}@{}}
+\toprule
+Place & Printed & Should read\\
+\midrule
+\S3 & ``the involution $C$''; ``combinent'' & $C_1$; combinant\\
+\S4 & $a=v_1^2$ & $a=v_1$ (transcriber's note is right)\\
+\S4 & $k=\sqrt{c}/(3^{3/2}+\sqrt{c})$, etc. & factor $54$ missing in both\\
+\S4 & ``take $R^{n=4,\nu=3}+L$ to be the tricuspidal quartic'' & take $R$\\
+\S5, $P_1$ & $\lambda^2$-coefficient has $(\alpha^2+4)\lambda_0^2$ &
+ $(\alpha^2+4)\lambda_0$\\
+\S5, $P_1$ & $\lambda$-coefficient has $-\alpha\lambda_0^3$ &
+ $-2\alpha\lambda_0^3$\\
+\S5, $J$ & ``reduces to'' & the factor $(2-\alpha\lambda_0)$ has been
+ dropped without comment; the printed $J$ equals $f_1f_2$\\
+\S5 & $f_1$ display & a ``$+$'' is missing before
+ $(-2\lambda_0^2+\alpha\lambda_0)$\\
+\S5 & ``first condition'' (second time); ``correspondents \dots\ to
+ $\lambda_2$'' & second condition; to $\lambda_1$\\
+\S6 & $d=\alpha\beta/3$; $I_2=3\alpha^3$ & $d=\alpha\beta/2$;
+ $I_2=3\alpha^2$\\
+\S6 & ``Thus to cubics'' & two cubics\\
+\S7 & $Q_1(x)$, $Q_2(x)$; ``three absolute invariance'' &
+ $Q_i(\lambda)$; invariants\\
+\S8 & $u_2$ determinant display & columns interchanged relative to its
+ label; the value given is right\\
+\S8 & ``the five constants''; ``these three tangents'' & five contacts (probably);
+ four tangents\\
+front & ``annd'', ``readinng'', ``conincides'', ``choosen'';
+ footnote ``end biography'' & spelling; bibliography\\
+\bottomrule
+\end{longtable}
+
+The two $P_1$ slips and the dropped factor explain the transcriber's
+commented-out remark that the Section~5 Jacobian ``doesn't seem to agree
+with my computations.'' With the corrected $P_1$ and the printed $P_2$,
+$J(P_1,P_2)=(2-\alpha\lambda_0)\,f_1f_2$.
+
+\section{The thesis: readability}
+
+The thesis is short and consistently organized: each case has the same
+order (normal form, line equation, base forms, Jacobian, invariant). That
+makes it easy to check. Three things make it hard to read today.
+
+\begin{enumerate}
+\item \emph{Nothing is stated as a theorem.} Conclusions are introduced by
+``it seems probable'' and ``this seems to indicate.'' The reader cannot
+tell which statements are proved, which are computed, and which are
+conjectured. Section~3 in particular asserts which of the two counts is
+``correct'' without argument.
+\item \emph{Key steps are unexplained.} That the Jacobian's absolute
+invariant determines the correspondence is assumed (and is false, by E2).
+Extraneous factors are discarded once with a reason ($v_1$ in Section~4)
+and once without (Section~5). The choice of the two points on $L$ is never
+shown to be immaterial.
+\item \emph{Vocabulary and notation.} Combinant, apolar, equianharmonic,
+$I_1^{(\nu)}$, $R_2^4$, $R_3^5$ and $\infty^1$ are used without definition.
+The identification of the curve to which Rowe's theorem applies in
+Section~7 is left to the reader (see G6 below).
+\end{enumerate}
+
+For a modern edition I would add a one-page statement of results, the
+glossary from the guide, the corrected normal form of E4, and the
+replacement of $I_2^3/I_3^2$ by $t$.
+
+\section{The July guide}\label{sec:guide}
+
+\paragraph{What stands.} The summary of the problem and of the two
+hypotheses; the glossary definitions of class, combinant, apolarity,
+transvectant, and the double ratio (the formula
+$D_{ij}=A_iC_j+A_jC_i-2B_iB_j$ reproduces Haynes's $D$'s exactly); the
+verification of the Section~4 and Section~6 invariants and of $A\equiv0$;
+and the two Section~6 corrections ($d=\alpha\beta/2$, $I_2=3\alpha^2$).
+
+\paragraph{What must change.}
+\begin{itemize}
+\item[G1.] ``Each member of the family \dots\ is the line-equation of a
+tricuspidal quartic'' and the ``cocuspidal pencil of tricuspidal
+quartics'': wrong, by E1.
+\item[G2.] ``Projectively equivalent correspondences \emph{exactly when}
+this absolute invariant takes the same value''; the parallel statements for
+Sections~5 and~6; and ``the invariant truly belongs to the curve, not to
+the choice of bitangent'': wrong or misleading, by E2.
+\item[G3.] The displayed $k$ ends in ``$\cdot\,54$-normalized,'' which is
+not a formula. The guide sensed the missing 54 but did not flag it.
+\item[G4.] ``Which happens exactly when $L$ is tangent to $R$'': add ``or
+passes through a cusp'' (E3).
+\item[G5.] Section~5 was summarized but not checked (the guide's list of
+verified computations omits it), and the $P_1$ slips went unnoticed.
+\item[G6.] The assessment speaks of the concurrent ``inflexional tangents
+of the dual tricuspidal-quartic picture.'' The tricuspidal quartic has no
+inflexions. Rowe's theorem concerns the rational quartic whose net of line
+sections is the apolar system of the pencil. The abstract (``an associated
+quartic curve'') has it right.
+\item[G7.] The glossary's count of the essential constants of a pencil is
+muddled. The count is the dimension of the Grassmannian of pencils,
+$2(\rho+1)-4=2(\rho-1)$.
+\item[G8.] ``Haynes sets up the computation in full'' in Section~8:
+see E4.
+\end{itemize}
+
+\section{New results}\label{sec:new}
+
+Notation: $S^d$ is the space of binary forms of degree $d$. For a subspace
+$X\subset S^d$, $X^\perp$ is its annihilator under the apolarity pairing.
+$V(2p)\subset S^d$ is the space of forms with a double root at $p$, and
+$\ell_p$ is the linear form vanishing at $p$.
+
+\subsection{A closed form for the discrepancy}
+
+From $\nu=2(n-1)-\kappa$ and $\theta+\kappa=\tfrac12(n-1)(n-2)$,
+Argument~I gives $n+\nu-7+\chi$ and Argument~II gives $2\nu-9+2\chi$. So
+\[
+\text{(I)}-\text{(II)}=n-\nu+2-\chi .
+\]
+For a general line this is $n-\nu$. Hypothesis~2 is the case $n<\nu$ and
+Hypothesis~1 the case $n>\nu$.
+
+\subsection{Section 4: the Jacobian is the section of \texorpdfstring{$R$}{R} by \texorpdfstring{$L$}{L}}
+
+Identically,
+$J/(3v_1)=v_1\lambda^2(\lambda-1)^2+v_2(\lambda-1)^2+v_3\lambda^2$.
+The tricuspidal quartic has no inflexions, so the only double elements come
+from the points of $L$ on $R$. Haynes's invariant in Section~4 is thus the
+$j$-invariant of the four points in which $L$ meets $R$. She makes the
+corresponding observation in Sections~5 and~6 but not here.
+
+\subsection{Why \texorpdfstring{$A$}{A} vanishes in Section 7}
+
+For the general line section of the tricuspidal quartic of Section~7,
+\[
+I_2\bigl(x_1(\lambda-1)^2+x_2\lambda^2+x_3\lambda^2(\lambda-1)^2\bigr)
+=\tfrac1{12}(x_1+x_2+x_3)^2 .
+\]
+So $I_2$ restricted to the whole net is a perfect square. Its restriction
+to any pencil in the net is then a perfect square in $k$, and its
+discriminant $A$ vanishes. No computation with minors is needed.
+Geometrically, a line section of the tricuspidal quartic is equianharmonic
+exactly when the line passes through the point $O$ where the three cusp
+tangents meet. In the pencil of lines through $P$ the one equianharmonic
+member is $PO$, counted twice. This is the same identity as
+$I_2=\tfrac1{12}(v_1+v_2+v_3)^2$ in Section~4, so Sections~4 and~7 rest on
+one fact.
+
+\subsection{Pencils inside cuspidal nets}
+
+Dualize as Haynes does in Section~7. A system $R^{n,\nu}+L$ with $L$
+general becomes a rational curve $R^*$ of order $\nu$ and class $n$ with a
+point $P$. The curve $R^*$ has $\kappa^*=2(\nu-1)-n$ cusps. It is given by
+a net $W\subset S^\nu$ (its line sections), and the correspondence is the
+pencil $\Pi\subset W$ of lines through $P$. A cusp at $p$ means
+$\dim W\cap V(2p)\geq2$.
+
+Let $\Pi\subset S^\nu$ be a pencil without base points whose Jacobian $J$
+has $2\nu-2$ distinct roots. The apolar system $\Pi^\perp$ has dimension
+$\nu-1$ and defines a rational curve $\Gamma_\Pi$ of degree $\nu$ in
+$\PP^{\nu-2}$, whose hyperplane sections are the elements of $\Pi^\perp$.
+For $\nu=4$ it is Rowe's $R_2^4$; for $\nu=5$ it is Haynes's $R_3^5$.
+
+\begin{theorem}\label{thm:nets}
+\begin{enumerate}[label=(\alph*)]
+\item $\Pi^\perp$ contains a form $\tau_p=\ell_p^{\nu-1}m$ if and only if
+$p$ is a root of $J$; then $\tau_p$ is unique up to a scalar. These
+$2\nu-2$ forms are the hyper-osculating hyperplanes of $\Gamma_\Pi$
+(inflexional tangents for $\nu=4$, hyper-osculating planes for $\nu=5$).
+\item A net $W\supset\Pi$ has a cusp at $p$ if and only if $p$ is a root of
+$J$ and $\tau_p\in W^\perp$.
+\item Hence the nets $W\supset\Pi$ with cusps at a set $S$ of roots of $J$
+correspond to the subspaces $U$ of dimension $\nu-2$ with
+$\operatorname{span}\{\tau_p:p\in S\}\subset U\subset\Pi^\perp$, by
+$W=U^\perp$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The annihilator of $V(2p)$ is the two-dimensional space of forms
+$\ell_p^{\nu-1}m$, because pairing $f$ with $\ell_p^{\nu-1}m$ gives a first
+derivative of $f$ at $p$. Such a form is apolar to both members of a basis
+of $\Pi$ for some $m\neq0$ exactly when their gradients at $p$ are
+proportional, that is, when $J(p)=0$. This is (a). For (b),
+$W\cap V(2p)=(W^\perp+V(2p)^\perp)^\perp$ has dimension
+$1+\dim(W^\perp\cap V(2p)^\perp)$, and $W^\perp\subset\Pi^\perp$. Part (c)
+follows.
+\end{proof}
+
+\begin{corollary}[both hypotheses, for a general line]
+The systems $R^{n,\nu}+L$ inducing a given $\Pi$ are obtained by choosing
+$\kappa^*=2\nu-2-n$ of the $\tau_p$ and a subspace $U$ as in (c), inside
+the $(\nu-1)$-dimensional space $\Pi^\perp$.
+\begin{itemize}
+\item If $n\geq\nu$, there is no condition on $\Pi$, and the choices of $U$
+form a projective space of dimension $n-\nu$. This is Hypothesis~1, with
+the excess equal to $n-\nu$ in every column of Figure~1, not only where it
+is~1.
+\item If $n=\nu-1$, the $\nu-1$ chosen forms must be linearly dependent.
+This is one condition on $\Pi$: Hypothesis~2.
+\end{itemize}
+\end{corollary}
+
+In Section~4 this reads: a pencil of cubics lies in a line's worth of nets
+of cubics, and a general net of cubics is a nodal cubic, the dual of a
+tricuspidal quartic. That is the one-parameter family of systems, found
+without computation.
+
+\begin{corollary}[Section 7 has a converse]
+A pencil of binary quartics arises from a nodal cubic and a general line if
+and only if three inflexional tangents of $R_2^4$ are concurrent, that is
+(by Rowe), if and only if $A=0$. The three tangents are those at the
+parameters of the three inflexions of the cubic.
+\end{corollary}
+
+\begin{corollary}[Haynes's question]\label{cor:haynes}
+A pencil of binary quintics arises from an $R^{n=4,\nu=5}$ and a general
+line if and only if four of the eight hyper-osculating planes of $R_3^5$
+pass through a point. The four planes are those at the parameters of the
+four inflexions of the quartic.
+\end{corollary}
+
+The statements ``if and only if'' are for general members; I have not
+analyzed degenerate nets. (Revised: the ``if'' direction does not follow
+from Theorem~\ref{thm:nets} alone. One must also show that the net
+reconstructed from the dependent forms has exactly the chosen cusps and
+so belongs to a curve of the right order. The argument, due to ChatGPT in
+its referee report on the student guide, uses the bound
+$\deg\det(u,u',u'')\le3\nu-6$ and is written out as the reconstruction
+theorem in Draft~3 of the guide. It covers $\nu=4,5$, pencils with no base
+point and distinct double elements.) Check: for Haynes's own quintics with
+$(a,b,c)=(2,-3,5)$ the Jacobian is
+\[
+2\,(4\lambda^4-10\lambda^3-5\lambda+20)\,
+(2\lambda^4-7\lambda^3+11\lambda^2-10\lambda+5).
+\]
+The first factor is the inflexion quartic of $R$, and the four $\tau_p$ at
+its roots have rank~3 to 42 digits. A random pencil of quintics shows no
+such dependence.
+
+\subsection{The complementary set, and a partner system}
+
+In that example the four planes at the roots of the \emph{second} factor
+(the points of $L\cap R$) are concurrent as well. This is general.
+
+\begin{lemma}\label{lem:selfassoc}
+Normalize $\tau_p(g)=\bigl(gQ'-g'Q\bigr)(p)/Q(p)$ for any $Q\in\Pi$ with
+$Q(p)\neq0$. Then for all $g,h\in S^\nu$,
+\[
+\sum_{J(p)=0}\frac{\tau_p(g)\,\tau_p(h)}{J'(p)}=0 .
+\]
+\end{lemma}
+
+\begin{proof}
+Put $\varphi=Q_2/Q_1$, $G=g/Q_1$, $H=h/Q_1$. The differential
+$dG\,dH/d\varphi$ has simple poles at the roots of $J$, with the residues
+shown, double poles with zero residue at the roots of $Q_1$ (take $Q_1$
+with simple roots that are not roots of $J$), and no pole at infinity. The residues
+sum to zero.
+\end{proof}
+
+So the $2\nu-2$ points $\tau_p$ form a self-associated set. For $\nu=4$
+this is the classical statement that the six inflexional tangents of
+$R_2^4$ touch a conic, which Haynes quotes. For $\nu=5$ the eight
+hyper-osculating planes satisfy $\sum c_p\tau_p^2=0$. Writing the relation
+as $T_S^{\top}C_ST_S=-T_{S'}^{\top}C_{S'}T_{S'}$ for complementary sets
+$S,S'$ of $\nu-1$ roots shows that $\tau_S$ is dependent exactly when
+$\tau_{S'}$ is.
+
+Consequently a pencil that arises from one system arises from two: the
+second net has its cusps at the other $\nu-1$ Jacobian roots. In Section~8
+the partner system $R'+L'$ has its inflexions at the parameters where $L$
+meets $R$. I have not determined when the two systems are projectively
+equivalent.
+
+\subsection{The degree of the missing combinant}\label{sec:degree}
+
+By Corollary~\ref{cor:haynes} the combinant sought in Section~8 is the
+equation of the hypersurface $\mathcal H$ of pencils with four concurrent
+hyper-osculating planes. For a 4-subset $S$ of the Jacobian roots put
+\[
+D_S=\frac{\det\bigl[\tau_p(g_j)\bigr]_{p\in S,\;1\le j\le4}}
+{\prod_{p<q\in S}(q-p)\cdot[Q_1,Q_2,g_1,\dots,g_4]},
+\]
+which does not depend on the $g_j$. Along a general line
+$\Pi(s)=\langle f_0,\,f_1+sf_2\rangle$ of pencils:
+\begin{itemize}
+\item $F(s)=\prod_SD_S\cdot\Res(Q_1,Q_2)^{20}$ is a polynomial in $s$ of
+degree exactly 30;
+\item $F=G^2$ with $G$ of degree 15 and distinct roots;
+\item at each root exactly two complementary quadruples of planes are
+concurrent, and both reconstructed nets are genuine (four cusps; the dual
+is a plane quartic with exactly one cusp);
+\item on a line with small integer coefficients, $G$ was recovered exactly
+over $\mathbb Q$ and is irreducible.
+\end{itemize}
+This is numerical evidence for the conjecture that \emph{the vanishing
+combinant has degree 15 in the coefficients of each quintic}, in agreement
+with Haynes's finding that it is not an $I_{2,2}$. It is not a proof.
+(Revised: the first version of this report asserted here that $\mathcal H$
+is irreducible of degree 15. That was too strong. The degree rests on a
+numerical count along one family of lines, and irreducibility over
+$\mathbb Q$ of one specialization does not prove that $\mathcal H$ is
+geometrically irreducible. A proof would need the polynomiality of the
+normalized product over the 70 quadruples, the multiplicity of
+$\mathcal H$ in it, and an irreducibility argument.)
+
+The same computation for quartics gives
+$\prod_SD_S\cdot\Res(Q_1,Q_2)^6=2^{20}3^2A^2$ (constant depending on
+normalizations). This confirms Rowe's theorem and the degree 2 of $A$ by an
+independent route.
+
+\subsection{Haynes's two candidates exhaust the \texorpdfstring{$I_{2,2}$}{I22}'s}
+
+Since $\wedge^2S^5\cong S^8\oplus S^4\oplus S^0$ as representations of
+$\mathrm{SL}_2$, there are three quadratic invariants in the Pl\"ucker
+coordinates: the self-apolarity of the Jacobian, that of the third
+transvectant, and the square of the fifth transvectant. One Pl\"ucker
+relation connects them (confirmed on random pencils). The space of
+combinants of degree $(2,2)$ is therefore two-dimensional and is spanned by
+the two that Haynes tested. Her conclusion ``not an $I_{2,2}$'' is
+complete; the guide called them only ``the two most accessible
+candidates.''
+
+\section{Status of the claims}\label{sec:status}
+
+\begin{longtable}{@{}p{3.9in}p{2.3in}@{}}
+\toprule
+Claim & Status\\
+\midrule
+Figure 1; all formulas of Sections 4--8; slips of
+ Section~\ref{sec:slips} & checked symbolically\\
+E1 (singular members only at $k=0,27$) & checked symbolically\\
+E2: $t$ is invariant; Pl\"ucker relation; the three formulas for $t$;
+ both counterexamples & checked symbolically\\
+E2: $t$ is a \emph{complete} invariant of a pencil of cubics & standard
+ invariant theory; confirmed numerically on the examples\\
+E3, E4 & checked symbolically\\
+Discrepancy formula; $J=L\cap R$; $I_2$ on the net & checked
+ symbolically\\
+Theorem~\ref{thm:nets}, its corollaries, Lemma~\ref{lem:selfassoc} &
+ proved above (general members); confirmed numerically for
+ $\nu=4,5,6$\\
+Degree 15; $F=G^2$; irreducibility; the identity with $A^2$ & numerical
+ (exact rational reconstruction on one line, 90-digit check on a
+ second); not proved\\
+\bottomrule
+\end{longtable}
+
+Not done: the tangent and double-tangent columns of Figure~1 have not been
+re-derived from Theorem~\ref{thm:nets}; an explicit formula for the
+degree-15 combinant has not been written down; and Rowe's and Salmon's
+page references were not checked against the originals.
+
+\end{document}
