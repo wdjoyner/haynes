@@ -40,3 +40,24 @@ print("(quadrilateral) six pairs on K:",all(K(p+q,p*q)==0 for p,q in itertools.c
 # lemniscate: K meets the conic at the contacts of the horizontal double tangents
 y=(l-l**3)/(1+l**4)
 print("(figure eight) dy/dlambda numerator:",sp.factor(sp.numer(sp.together(sp.diff(y,l)))), "| K on conic:",sp.factor((l**4+1)**2-16*l**4))
+
+# Draft 5: Galvin's quartic Q0, panel (b): the three correspondents of lambda_1 = 7.55 lie on K0
+K0 = lambda a, b: 54*a*a - 216*a*b + 180*b*b + 27*a*a*b - 36*a*b*b + 5*b**3
+qa = l**2 - 5*l + 6; qb = l**2 - 7*l + 6
+v = sp.Matrix([l**2*qa, l**2*qb, qa*qb]); u = v.cross(v.diff(l)); u = [sp.cancel(x/l) for x in u]
+lam = sp.Rational(151, 20); x0 = v.subs(l, lam)
+T = sp.Poly(sp.cancel(sum(a*b for a, b in zip(x0, u))/(l - lam)**2), l)
+mus = [sp.re(r) for r in T.nroots(n=30)]
+print("(Q0) tangents from lambda_1 = 7.55 touch at", [sp.N(m, 6) for m in mus])
+for m in mus:
+    S = sp.Poly(sum(a*b for a, b in zip([c_.subs(l, m) for c_ in u], v)), l)
+    rr = [sp.re(r) for r in S.nroots(n=30) if abs(r - m) > 1e-6 and abs(r - lam) > 1e-6]
+    print("     crosses again at", sp.N(rr[0], 8), "; K0 at the pair:", sp.N(K0(lam + rr[0], lam*rr[0]), 3))
+# Draft 5: the symmetric three-nodal quartic z = e^{i theta} + k e^{-2 i theta}:
+# the tangents from a node are at distance 1 - k^2 from the center
+th = sp.symbols('theta'); kk = sp.Rational(13, 20)
+zx = sp.cos(th) + kk*sp.cos(2*th); zy = sp.sin(th) - kk*sp.sin(2*th); N = (1/kk - kk, 0)
+cond = (N[0] - zx)*sp.diff(zy, th) - (N[1] - zy)*sp.diff(zx, th)
+d2 = (zx*sp.diff(zy, th) - zy*sp.diff(zx, th))**2/(sp.diff(zx, th)**2 + sp.diff(zy, th)**2)
+sol = sp.nsolve(cond, th, 2.28, prec=30)
+print("(three-nodal) contact at theta =", sp.N(sol, 8), "; distance^2 - (1-k^2)^2 =", sp.N(d2.subs(th, sol) - (1 - kk**2)**2, 3))

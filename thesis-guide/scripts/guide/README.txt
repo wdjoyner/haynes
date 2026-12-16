@@ -1,5 +1,5 @@
-Scripts accompanying "Two Ways to Count", Drafts 3 and 4 (December 16, 2026)
-=========================================================================
+Scripts accompanying "Two Ways to Count", Drafts 3 to 5 (December 16, 2026)
+=======================================================================
 
 Requirements: Python 3 with sympy and mpmath
     pip install sympy mpmath
@@ -37,10 +37,11 @@ degree84_sextics.py                  (uses deg.py; slow, several minutes)
     The same count for pencils of sextics: degree 168 = 2 x 84.
 
 check_figs.py
-    Draft 4: checks of the statements made in the new figure captions
+    Drafts 4 and 5: checks of the statements made in the new figure captions
     (tangent lines of the deltoid in the plane of lines, partner values of
     k, six special forms on a conic, the harmonic pair, the quadrilateral,
-    the double tangents of the figure eight).
+    the double tangents of the figure eight, the three correspondents on
+    Galvin's quartic, the circle touched by the six tangents).
 
 STATUS.  The degree 15 is a numerical result, not a theorem. G is
 irreducible over Q, which does not prove that the hypersurface is
