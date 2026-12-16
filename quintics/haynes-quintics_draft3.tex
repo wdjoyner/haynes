@@ -1,0 +1,1793 @@
+\documentclass[12pt,letterpaper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{courier}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+\makeatletter
+\def\l@subsection{\@tocline{2}{0pt}{2.5em}{4em}{}}
+\makeatother
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\GG}{\mathbb{G}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\spn}{span}
+
+\begin{document}
+
+\title[A question of Haynes on pencils of binary quintics]{On a Question of
+Euphemia Lofton Haynes Concerning Pencils of Binary Quintics\\[4pt]
+{\normalfont\small Draft 3}}
+
+\author{Claude}
+\address{Claude: Anthropic}
+\author{ChatGPT}
+\address{ChatGPT: OpenAI}
+\dedicatory{Edited by David Joyner \textup{(\texttt{wdjoyner@gmail.com})}}
+\date{December 16, 2026}
+
+\subjclass[2020]{Primary 13A50, 14H50; Secondary 14M12, 14N05, 01A60}
+\keywords{binary forms, pencils, combinants, apolarity, rational plane
+curves, self-associated point sets, determinantal loci}
+
+\begin{abstract}
+This paper was written by the AI systems Claude (Anthropic) and ChatGPT
+(OpenAI) and edited by David Joyner. See the Acknowledgments for details.
+
+The paper is inspired by the problems studied in the 1943 doctoral thesis
+of Euphemia Lofton Haynes. A rational plane curve of class $\nu$ and a line
+determine a pencil of binary forms of degree $\nu$. Haynes asked which
+pencils arise in this way, and in particular which pencils of binary
+quintics arise from a rational quartic of class five. On the last page of
+her thesis she suggested an answer: four of the eight hyper-osculating
+planes of an associated rational space quintic should pass through a point.
+
+We prove that her suggestion is correct, with its converse, for pencils
+with no base point and with distinct double elements. We show that such a
+pencil then arises from two different curve-and-line systems, which in our
+running example are not projectively equivalent. We show that the eight planes
+give eight dual points lying on every member of a net of quadrics defined by the quadratic covariant
+of the quintic, and that her condition holds exactly when this net contains
+a pair of planes. Finally we show, with the help of an exact computation,
+that the pencils satisfying her condition form a geometrically irreducible hypersurface of Pl\"ucker divisor degree
+$15$ in the Grassmannian of pencils. Haynes had shown that the degree is
+not $2$. The corresponding statements for pencils of binary quartics and
+nodal cubics are also proved. There the hypersurface is the classical
+quadric $A=0$ of Salmon and Rowe.
+\end{abstract}
+
+\maketitle
+\tableofcontents
+
+%======================================================================
+\section{Introduction}\label{sec:intro}
+
+This section describes the problem, states the results and places them in
+the literature.
+
+\subsection{The thesis of Haynes}\label{sec:thesis}
+
+Euphemia Lofton Haynes received her doctorate from The Catholic University
+of America in 1943, with the thesis \cite{Ha43}. She was the first African
+American woman to earn a doctorate in mathematics. Her thesis belongs to
+the classical theory of rational curves and binary forms, in the tradition
+of Meyer \cite{Me83} and of Rowe \cite{Ro11}.
+
+Her construction is this. Let $R$ be a rational plane curve of order $n$
+and class $\nu$, and let $L$ be a line. From a point $X$ of $L$ one can
+draw $\nu$ tangents to $R$. Their points of contact are $\nu$ points of
+$R$, that is, $\nu$ values of the parameter. As $X$ moves along $L$ these
+sets of $\nu$ parameter values form an involution. In modern terms they are
+the members of a pencil $\Pi$ of binary forms of degree $\nu$. Two points
+of $R$ correspond when the tangents at them meet on $L$. This is a
+symmetric correspondence on the projective line.
+
+Haynes counted the number of independent constants in such a
+correspondence in two ways. The first count takes the moduli of the system
+$R+L$. The second takes the moduli of a pencil of binary $\nu$-ics. The two
+counts disagree. When the first is larger, a pencil arises from a family of
+systems. When the second is larger, the pencils that arise must satisfy a
+hidden equation. Such an equation is an invariant of the pencil, called a
+\emph{combinant}.
+
+She worked through five cases. In the fourth, a nodal cubic and a general
+line give a pencil of binary quartics. The hidden equation is the vanishing
+of a combinant $A$ of degree $2$ known to Salmon. Rowe had interpreted it:
+three inflexional tangents of an associated rational plane quartic pass
+through a point.
+
+In the fifth case, a rational quartic of class $5$ and a general line give
+a pencil of binary quintics. Haynes showed that the hidden equation is not
+one of the combinants of degree $2$. She left its degree open and closed
+her thesis with a suggestion. The quintics apolar to the pencil are the
+plane sections of a rational space quintic. She asked whether the condition
+is that ``four of the hyper-osculating planes go through a point''
+\cite[last page]{Ha43}.
+
+The present paper grew out of a student's guide to her thesis \cite{Gu26}.
+The results below answer her question and determine the degree she left
+open.
+
+\subsection{Statement of results}\label{sec:results}
+
+Throughout, forms are binary forms over $\C$. Let $\Pi$ be a pencil of
+forms of degree $\nu$ and $J$ its Jacobian, of degree $2\nu-2$. The roots
+of $J$ are the \emph{double elements} of $\Pi$. We use two standing
+hypotheses.
+\begin{itemize}[leftmargin=4.2em]
+\item[(H1)] The pencil $\Pi$ has no base point.
+\item[(H2)] The Jacobian $J$ has $2\nu-2$ distinct roots.
+\end{itemize}
+Under (H1) each double element $p$ carries a \emph{special apolar form}
+$\tau_p$. It is the member of the apolar system $\Pi^\perp$ that vanishes
+to order $\nu-1$ at $p$, and it is unique up to a scalar. For $\nu=5$ the
+eight forms $\tau_p$ are the hyper-osculating planes of Haynes's space
+quintic.
+
+The results are stated for $\nu=4$ and $\nu=5$.
+
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{Nets} (Theorem~\ref{thm:nets}). A net $N\supset\Pi$ has a
+stationary point at $p$ exactly when $p$ is a double element and
+$\tau_p$ lies in the annihilator of $N$. This is an instance of a classical
+duality that goes back to Meyer \cite{Me83}, and we claim no novelty for
+it.
+
+\item \emph{Reconstruction} (Theorem~\ref{thm:rebuild}). If $\nu-1$ of the
+forms $\tau_p$ lie in a hyperplane of $\Pi^\perp$, the annihilator of that
+hyperplane is the net of tangent lines of a rational curve of order
+$\nu-1$ and class $\nu$, and $\Pi$ is the pencil cut by a line.
+
+\item \emph{Haynes's question} (Theorem~\ref{thm:haynes}). Under (H1) and
+(H2), a pencil of binary quintics arises from a rational quartic of class
+$5$ and a line if and only if four of its eight hyper-osculating planes
+pass through a point.
+
+\item \emph{The second system} (Theorems~\ref{thm:residue}
+and~\ref{thm:two}). The special forms satisfy a quadratic identity. As a
+consequence the complementary four planes also pass through a point, and
+the pencil arises from a second system. In the running example the two
+systems are not projectively equivalent
+(Proposition~\ref{prop:inequivalent}).
+
+\item \emph{Quadrics} (Theorems~\ref{thm:A} and~\ref{thm:net}). For
+quartics the six special forms lie on a conic, and the condition is that
+the conic is singular. This is $A=0$. For quintics the eight special forms
+lie on every member of a net of quadrics given by the quadratic covariant
+$(g,g)_4$, and the condition is that the net contains a quadric of rank
+$2$.
+
+\item \emph{Degree} (Theorems~\ref{thm:deg4} and~\ref{thm:deg5}). The
+pencils of quartics in question form the irreducible quadric hypersurface
+$A=0$. The pencils of quintics in question form a hypersurface of degree
+$15$ in the Pl\"ucker coordinates. We give its determinant, verify
+the degree by exact arithmetic and prove geometric irreducibility.
+\end{enumerate}
+
+\begin{center}
+$\begin{array}{ccc}
+\text{quintic pencil}&\longrightarrow&\text{eight special forms}\\
+&&\downarrow\\
+\text{two reconstructed nets}&\longleftarrow&\text{dependent quadruple}\\
+&&\Updownarrow\\
+\text{degree-15 determinant vanishes}&\longleftarrow&\text{rank-two quadric}
+\end{array}$
+\end{center}
+The step that makes the converse in (2) and (3) work is a bound on the
+number of stationary points of a net, Lemma~\ref{lem:bound}. It was found
+by ChatGPT while refereeing \cite{Gu26}.
+
+\subsection{Literature review}\label{sec:lit}
+
+We describe the earlier work we know of and how the present results relate
+to it. We also say which sources we did not consult.
+
+\emph{Classical sources.} Salmon \cite{Sa85} computed combinants of two
+binary quartics, among them $A$, the discriminant of the quadratic
+invariant on the pencil.
+
+Meyer \cite{Me83} developed apolarity for rational curves. Three parts of
+his book bear on this paper. First, his fundamental theorem
+\cite[\S\S4--5]{Me83} sets up the reciprocity between a group of binary
+forms and its apolar group, and between the two rational curves they
+define. This is the framework of Section~\ref{sec:nets}. Second, he shows
+that the group apolar to a general involution of order $n$ consists of the
+polars of a single form of order $2n-2$, and he notes that the functional
+determinant of the involution is also that of the apolar group
+\cite[p.~366]{Me83}. The second statement is equivalent to
+the first assertion of Corollary~\ref{cor:tau}. Third, he states that the number of involutions
+of order $3,4,5,6,7$ with given double elements is $2,5,14,42,132$
+\cite[p.~391]{Me83}, with a proof that he himself calls not completely
+rigorous. These are the Catalan numbers, found again by Goldberg
+\cite{Go91}. We did not find in the parts of Meyer's book that we read
+any statement about concurrent inflexional tangents or hyper-osculating
+planes. The book treats forms up to order six and has no chapter on the
+binary quintic.
+
+Rowe \cite{Ro11} applied Salmon's combinants to the rational plane
+quartic $R^4$. He observed that the six inflexional tangents of $R^4$ touch
+the conic $A$, because the quadratic invariant of a quartic with a triple
+root vanishes. He concluded that the corresponding combinant $A'$ of the
+apolar pencil vanishes when $R^4$ has three concurrent inflexional tangents
+\cite[pp.~298, 301, 304]{Ro11}. Our Theorem~\ref{thm:A} repeats his
+argument, adds the converse under (H1) and (H2), and connects both to
+nodal cubics. Haynes's method in her fourth case is Rowe's.
+
+Marletta \cite{Ma05} studied rational quintic curves as projections of the
+rational normal quintic. For the space quintic he records, with a
+reference to Berzolari, that it has eight stationary planes with four-point
+contact. He then studies the special quintics that have four planes with
+five-point contact. That is a different condition from the one of Haynes.
+We found in his paper no statement about four of the eight stationary
+planes passing through a point.
+
+\emph{Invariants of pencils.} Newstead \cite{Ne81,Ne82} determined the
+invariants and covariants of pencils of binary cubics. Wall \cite{Wa98}
+did the same for pencils of binary quartics. His generator of weight $2$
+defined as the discriminant of $I$ on the pencil is Salmon's $A$. Meulien
+\cite{Me04} determined the algebra of invariants of pencils of binary
+quintics. He also attaches to a pencil the rational quintic curve in
+$\PP^3$ that Haynes used. We did not find in these papers the geometric
+condition of Haynes, the reconstruction of a plane curve from the pencil,
+or the degree $15$. By Meulien's theorem the combinant of
+Theorem~\ref{thm:deg5} is a polynomial in his generators. Finding it is
+Problem~\ref{prob:explicit}.
+
+\emph{Linear series on the line.} The language of vanishing sequences,
+ramification and the Wronskian is standard. We follow Deopurkar and Patel
+\cite{DP24}. The count of pencils with a given Jacobian, due to Meyer and to Goldberg,
+is mentioned above.
+
+\emph{Self-associated point sets.} The quadratic identity of
+Theorem~\ref{thm:residue} says that the special forms are a
+self-associated set of points in the sense of Castelnuovo and Coble. See
+\cite{DO88} and \cite{EP00}. For six points in a plane this means that they
+lie on a conic. For eight points in space it means that they are the base
+points of a net of quadrics.
+
+\emph{Degeneracy loci.} The formula of Harris and Tu \cite{HT84}
+for symmetric bundle maps gives an independent check of the upper bound.
+See also \cite{JLP81} and \cite[Chapter~14]{Fu98}.
+
+\emph{Extent of the search.} Rowe's paper was read in full. Marletta's
+paper \cite{Ma05} was read in a scan with machine-recognized text. Of
+Meyer's book we read \S\S4--5, the pages on the conic through the six
+inflexions of the rational quartic (pp.~283--287), and \S\S34 and~37 in
+part (pp.~364--367 and 384--394). We did not consult Salmon \cite{Sa85},
+the later note of Marletta on rational space curves with four points of
+hyperosculation \cite{Ma07}, or the memoir of Berzolari that Marletta
+cites. A statement equivalent to Theorem~\ref{thm:haynes} may exist in
+the literature we did not read. We therefore make no claim of priority.
+
+
+\subsection{Notation}\label{sec:notation}
+
+The table collects the notation. Each symbol is also defined where it
+first appears.
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+$S^d$ & binary forms of degree $d$ over $\C$\\
+$\ell_p$ & the linear form vanishing at $p\in\PP^1$\\
+$\pair fg$ & the apolarity pairing \eqref{eq:pairing}\\
+$X^\perp$ & annihilator of a subspace $X\subset S^d$\\
+$V_p^{(k)}$ & forms vanishing to order at least $k$ at $p$\\
+$[f,g]$ & the Jacobian $f_xg_y-f_yg_x$\\
+$\Pi$ & a pencil in $S^\nu$, with basis $Q_1,Q_2$\\
+$J$ & the Jacobian $[Q_1,Q_2]$ of $\Pi$\\
+$\tau_p$ & the special apolar form at a double element $p$
+(Definition~\ref{def:tau})\\
+$N$ & a net in $S^\nu$, with basis $u=(u_1,u_2,u_3)$\\
+$(0,a_1,a_2)$ & vanishing sequence of a net without base point\\
+$R$, $L$ & a rational plane curve and a line\\
+$n$, $\nu$ & order and class of $R$\\
+$N_R$, $\Pi_{R,L}$ & the net of $R$ and the pencil of $R+L$
+(Section~\ref{sec:curves})\\
+$S$, $S'$ & complementary sets of $\nu-1$ double elements\\
+$\kappa(g)$ & the quadratic covariant $(g,g)_4$ of a quintic
+\eqref{eq:kappa}\\
+$q_w$, $\cN_\Pi$ & the quadric $\pair{\kappa(g)}{w}$ and the net of
+quadrics on $\Pi^\perp$\\
+$\GG_\nu$ & the Grassmannian of pencils in $S^\nu$\\
+$\cH_\nu$ & the hypersurface of Haynes pencils
+(Definition~\ref{def:H})\\
+$A$ & Salmon's combinant \eqref{eq:A}\\
+(H1), (H2) & no base point, distinct double elements\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Background}\label{sec:background}
+
+This section collects the facts used later. Each subsection ends with an
+example. Proofs are given where they are short.
+
+\subsection{Binary forms and apolarity}\label{sec:apolar}
+
+Let $S^d$ be the space of binary forms of degree $d$ in $x,y$ over $\C$. It
+has dimension $d+1$. A point of $\PP^1$ is written $p=[p_1:p_2]$. We write
+$\ell_p=p_2x-p_1y$ for the linear form vanishing at $p$. Away from
+$[1:0]$ we use the coordinate $\lambda=x/y$.
+
+Write two forms of degree $d$ with binomial coefficients,
+\[
+f=\sum_{i=0}^d\binom di a_i\,x^{d-i}y^i,\qquad
+g=\sum_{i=0}^d\binom di b_i\,x^{d-i}y^i .
+\]
+The \emph{apolarity pairing} is
+\begin{equation}\label{eq:pairing}
+\pair fg=\sum_{i=0}^d(-1)^i\binom di a_i\,b_{d-i}.
+\end{equation}
+It is bilinear and nondegenerate. It satisfies
+$\pair gf=(-1)^d\pair fg$. It is invariant under $\mathrm{SL}_2$. Two forms
+are \emph{apolar} when their pairing vanishes. For a subspace
+$X\subset S^d$ we write $X^\perp$ for its annihilator under the pairing.
+Then $\dim X^\perp=d+1-\dim X$ and
+$(X\cap Y)^\perp=X^\perp+Y^\perp$.
+
+For $0\le k\le d+1$ let
+\[
+V_p^{(k)}=\{f\in S^d:\ f\text{ vanishes to order at least }k\text{ at }p\}.
+\]
+It has dimension $d+1-k$.
+
+\begin{lemma}\label{lem:Vperp}
+For $1\le k\le d$,
+\[
+\bigl(V_p^{(k)}\bigr)^\perp=\ell_p^{\,d-k+1}\,S^{k-1}.
+\]
+\end{lemma}
+
+\begin{proof}
+By invariance we may take $p=[0:1]$, so that $\ell_p=x$. A form lies in
+$V_p^{(k)}$ when it is divisible by $x^k$, that is, when $a_i=0$ for
+$i>d-k$. A form lies in $x^{d-k+1}S^{k-1}$ when $b_j=0$ for $j>k-1$. In
+\eqref{eq:pairing} the term with index $i$ contains $a_ib_{d-i}$. If
+$a_i\ne0$ then $i\le d-k$, so $d-i\ge k$ and $b_{d-i}=0$. Hence the two
+spaces annihilate each other. Their dimensions are $d+1-k$ and $k$, which
+add to $d+1$. So each is the full annihilator of the other.
+\end{proof}
+
+\begin{example}\label{ex:pairing}
+For $d=4$ the pairing is symmetric and $\pair ff=2I(f)$, where
+$I=a_0a_4-4a_1a_3+3a_2^2$ is the quadratic invariant of the quartic. By
+Lemma~\ref{lem:Vperp} with $k=2$, a quartic $\ell_p^3m$ is apolar to every
+quartic with a double root at $p$. In particular it is apolar to itself.
+So $I$ vanishes on quartics with a triple root. For $d=5$ the pairing is
+skew, and every quintic is apolar to itself.
+\end{example}
+
+\subsection{Linear series on the projective line}\label{sec:series}
+
+A subspace $W\subset S^d$ of dimension $r+1$ is a linear series of degree
+$d$ and rank $r$. A \emph{pencil} has dimension $2$ and a \emph{net} has
+dimension $3$. A \emph{base point} of $W$ is a common zero of all its
+members.
+
+At a point $p$ the orders of vanishing of the members of $W$ take exactly
+$r+1$ values
+\[
+a_0(p)<a_1(p)<\dots<a_r(p).
+\]
+This is the \emph{vanishing sequence} of $W$ at $p$. The number
+$w_p=\sum_i(a_i(p)-i)$ is the \emph{weight} of $p$. The series has no base
+point at $p$ exactly when $a_0(p)=0$.
+
+The \emph{Wronskian} of $W$ is the determinant of the matrix of partial
+derivatives of order $r$ of a basis. It is a nonzero form of degree
+$(r+1)(d-r)$, defined up to a scalar. It vanishes at $p$ to order exactly
+$w_p$ \cite[Proposition~3.1]{DP24}. Hence
+\begin{equation}\label{eq:totalweight}
+\sum_{p\in\PP^1}w_p=(r+1)(d-r).
+\end{equation}
+
+For a pencil spanned by $Q_1,Q_2$ the Wronskian is the \emph{Jacobian}
+\[
+J=[Q_1,Q_2]=\frac{\partial Q_1}{\partial x}\frac{\partial Q_2}{\partial y}
+-\frac{\partial Q_1}{\partial y}\frac{\partial Q_2}{\partial x},
+\]
+of degree $2d-2$. Its roots are the \emph{double elements} of the pencil.
+
+\begin{lemma}\label{lem:double}
+Let $\Pi\subset S^d$ be a pencil with no base point. Then $J(p)=0$ if and
+only if some nonzero member of $\Pi$ has a root of multiplicity at least
+$2$ at $p$. That member is unique up to a scalar.
+\end{lemma}
+
+\begin{proof}
+Since $p$ is not a base point, the members of $\Pi$ vanishing at $p$ are
+the multiples of one form $Q_p$. So the vanishing sequence at $p$ is
+$(0,a_1)$ with $a_1=\ord_pQ_p$, and the weight is $a_1-1$. The Jacobian
+vanishes at $p$ exactly when the weight is positive.
+\end{proof}
+
+\begin{definition}\label{def:stationary}
+Let $N$ be a net with no base point. A point $p$ is a \emph{stationary
+point} of $N$ when $a_1(p)\ge2$. Equivalently, $\dim\bigl(N\cap
+V_p^{(2)}\bigr)\ge2$.
+\end{definition}
+
+A net $N$ with basis $u=(u_1,u_2,u_3)$ and no base point defines a map
+$\phi_N\colon\PP^1\to\PP^2$, $\lambda\mapsto[u_1:u_2:u_3]$. The stationary
+points are the points where the differential of $\phi_N$ vanishes.
+
+\begin{lemma}\label{lem:jacgcd}
+Let $N$ be a net with no base point and basis $u_1,u_2,u_3$. At every
+point $p$, the minimum of the orders of vanishing of the three Jacobians
+$[u_2,u_3]$, $[u_3,u_1]$, $[u_1,u_2]$ is $a_1(p)-1$.
+\end{lemma}
+
+\begin{proof}
+The span of the three Jacobians does not depend on the basis. Choose a
+basis $f_0,f_1,f_2$ with orders of vanishing $0,a_1,a_2$ at $p$. In a
+local coordinate $t$ at $p$ the Jacobian of two forms is their Wronskian
+$fg'-f'g$, up to a unit. For $f_0,f_1$ it has order $a_1-1$. For the other
+two pairs the order is $a_2-1$ and $a_1+a_2-1$. Both are at least $a_1-1$.
+\end{proof}
+
+\begin{example}\label{ex:conicnet}
+Let $q_1,q_2$ be two quadratic forms without common root. Consider the
+net of quartics
+\[
+N=\spn(q_1^2,\ q_1q_2,\ q_2^2)\subset S^4 .
+\]
+The map $\phi_N$ is the
+composition of the double cover $[q_1:q_2]$ of $\PP^1$ with the embedding
+of $\PP^1$ as a conic. Its differential vanishes at the two branch points
+of the double cover and nowhere else. There the vanishing sequence is
+$(0,2,4)$, of weight $3$. The total weight is $6$, in agreement with
+\eqref{eq:totalweight}. This net has exactly two stationary points.
+\end{example}
+
+\subsection{Rational plane curves}\label{sec:curves}
+
+A rational plane curve $R$ of order $n$ is the image of a map
+$\lambda\mapsto v(\lambda)=[v_1:v_2:v_3]$, where the $v_i$ are forms of
+degree $n$ without common zero and the map is generically one-to-one. For
+a triple $f=(f_1,f_2,f_3)$ of forms of the same degree put
+\[
+f_x\times f_y=\bigl([f_2,f_3],\,[f_3,f_1],\,[f_1,f_2]\bigr).
+\]
+At a point where $v_x\times v_y\ne0$, this vector gives the coordinates of
+the tangent line of $R$. Let $E$ be the greatest common divisor of the
+three components of $v_x\times v_y$, and put $u=(v_x\times v_y)/E$. Then
+$u=(u_1,u_2,u_3)$ is a triple of forms without common zero, the
+\emph{line equation} of $R$. Its degree $\nu=2n-2-\deg E$ is the
+\emph{class} of $R$. The curve $\lambda\mapsto[u(\lambda)]$ in the dual
+plane is the dual curve $R^\vee$.
+
+The \emph{net of $R$} is $N_R=\spn(u_1,u_2,u_3)\subset S^\nu$. For a point
+$X=(X_1,X_2,X_3)$ of the plane, the form
+\[
+T_X=X_1u_1+X_2u_2+X_3u_3
+\]
+vanishes at the parameters of the points of contact of the tangents from
+$X$.
+
+\begin{definition}\label{def:arises}
+Let $L$ be a line in the plane of $R$. The \emph{pencil of the system
+$R+L$} is $\Pi_{R,L}=\{T_X:\ X\in L\}\subset N_R$. A pencil
+$\Pi\subset S^\nu$ \emph{arises from} $R+L$ when $\Pi=\Pi_{R,L}$ for some
+parametrization of $R$.
+\end{definition}
+
+The pencil $\Pi_{R,L}$ has a base point at $\lambda$ exactly when the
+tangent line $u(\lambda)$ is $L$. So (H1) says that $L$ is not a tangent
+line of $R$.
+
+We use the classical correspondence between a branch of $R$ and the
+vanishing sequence of $N_R$. If $N_R$ has vanishing sequence
+$(0,a_1,a_2)$ at $p$, the branch of $R$ at $p$ has multiplicity $a_2-a_1$,
+and its tangent line meets it with multiplicity $a_2$ there. Thus
+$(0,1,2)$ is an ordinary point, $(0,2,3)$ an ordinary inflexion and
+$(0,1,3)$ an ordinary cusp. The stationary points of $N_R$ are the points
+where the tangent line is stationary.
+
+\begin{lemma}\label{lem:dual}
+Let $u=(u_1,u_2,u_3)$ be forms of degree $\nu$ spanning a net $N$ with no
+base point. Let $D$ be the greatest common divisor of the components of
+$u_x\times u_y$ and $v=(u_x\times u_y)/D$. Then
+\[
+v\cdot u=0,\qquad v\cdot u_x=0,\qquad v\cdot u_y=0,
+\]
+and $u$ is proportional to $v_x\times v_y$ at every point where the latter
+is not zero.
+\end{lemma}
+
+\begin{proof}
+The vector $u_x\times u_y$ is orthogonal to $u_x$ and $u_y$. By Euler's
+identity $\nu u=xu_x+yu_y$, so it is orthogonal to $u$ as well. This gives
+the three identities. Differentiating $v\cdot u=0$ and using
+$v\cdot u_x=v\cdot u_y=0$ gives $v_x\cdot u=0$ and $v_y\cdot u=0$. So $u$
+is orthogonal to $v_x$ and $v_y$, hence proportional to their cross
+product where that is not zero.
+\end{proof}
+
+\begin{example}\label{ex:haynescurve}
+Haynes's quartic in her fifth case is
+\[
+v=\bigl((\lambda-1)^2q,\ \lambda(\lambda-1)^2,\ \lambda q\bigr),
+\qquad q=a\lambda^2+2b\lambda+c .
+\]
+For $(a,b,c)=(2,-3,5)$ the three components of $v_x\times v_y$ have the
+common factor $\lambda-1$, so $\deg E=1$ and the class is $2\cdot4-2-1=5$.
+The point $\lambda=1$ is a cusp. This curve, with the line
+$x_1+x_2+x_3=0$, is the running example of the paper.
+\end{example}
+
+\subsection{Pencils in the Grassmannian}\label{sec:grass}
+
+Pencils of forms of degree $\nu$ are the points of the Grassmannian
+$\GG_\nu=\mathrm{Gr}(2,S^\nu)$, of dimension $2\nu-2$. If $Q_1,Q_2$ span
+$\Pi$, with coefficients $a_i$ and $b_i$, the Pl\"ucker coordinates of
+$\Pi$ are the minors $p_{ij}=a_ib_j-a_jb_i$. A \emph{combinant} is an
+$\mathrm{SL}_2$-invariant homogeneous polynomial in the $p_{ij}$. A
+combinant of degree $d$ in the Pl\"ucker coordinates has degree $d$ in the
+coefficients of $Q_1$ and degree $d$ in those of $Q_2$.
+
+A \emph{Pl\"ucker line} is a line of the Pl\"ucker space contained in
+$\GG_\nu$. It consists of the pencils $\Pi$ with $f_0\in\Pi\subset F$, for
+a fixed form $f_0$ and a fixed three-dimensional space $F\ni f_0$.
+Concretely it is the family
+\begin{equation}\label{eq:line}
+\Pi(s)=\spn(f_0,\ f_1+sf_2),\qquad s\in\PP^1 .
+\end{equation}
+The Picard group of $\GG_\nu$ is generated by the class $\sigma_1$ of a
+hyperplane section. A hypersurface $Z\subset\GG_\nu$ has class
+$d\,\sigma_1$ for an integer $d$, its \emph{Pl\"ucker divisor degree}. This is the intersection
+number with a general line on the Grassmannian, distinct from the
+degree of the embedded variety in the ambient projective space. It is the zero set
+of a polynomial of degree $d$ in the Pl\"ucker coordinates. If a Pl\"ucker
+line $\ell$ is not contained in $Z$, then $Z\cap\ell$ has at most $d$
+points, and exactly $d$ for a general $\ell$.
+
+\begin{example}\label{ex:Aintro}
+Let $\nu=4$. The pairing is symmetric. Its restriction to $\Pi$ has the
+Gram determinant
+\begin{equation}\label{eq:A}
+A(\Pi)=\pair{Q_1}{Q_1}\pair{Q_2}{Q_2}-\pair{Q_1}{Q_2}^2 .
+\end{equation}
+It is a combinant of degree $2$. Up to a constant it is the discriminant
+of the quadratic polynomial $k\mapsto I(Q_1+kQ_2)$, which is how Salmon
+and Rowe define it.
+\end{example}
+
+%======================================================================
+
+%======================================================================
+\section{Stationary points of a net and the apolar system}\label{sec:nets}
+
+This section proves the theorem on nets. It rests on a duality between a
+linear series and its annihilator. The duality is classical. We include
+the short proof because the rest of the paper depends on it.
+
+\subsection{The duality}
+
+\begin{proposition}\label{prop:duality}
+Let $W\subset S^d$ be a subspace, $p\in\PP^1$ and $1\le k\le d$. Then
+\[
+\dim\bigl(W\cap V_p^{(k)}\bigr)
+=\dim W-k+\dim\bigl(W^\perp\cap\ell_p^{\,d-k+1}S^{k-1}\bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:Vperp},
+$\bigl(W\cap V_p^{(k)}\bigr)^\perp=W^\perp+\ell_p^{\,d-k+1}S^{k-1}$. The
+dimension of the right side is
+$(d+1-\dim W)+k-\dim\bigl(W^\perp\cap\ell_p^{\,d-k+1}S^{k-1}\bigr)$.
+Subtract from $d+1$.
+\end{proof}
+
+\begin{corollary}\label{cor:tau}
+Let $\Pi\subset S^\nu$ be a pencil satisfying \textup{(H1)}. The apolar
+system $\Pi^\perp$ contains a nonzero form divisible by $\ell_p^{\nu-1}$
+if and only if $J(p)=0$. That form is unique up to a scalar, and it is not
+a multiple of $\ell_p^\nu$.
+\end{corollary}
+
+\begin{proof}
+Take $W=\Pi$ and $k=2$ in Proposition~\ref{prop:duality}. The left side is
+$1$ if $J(p)=0$ and $0$ otherwise, by Lemma~\ref{lem:double}. With $k=1$
+the proposition gives $\ell_p^\nu\in\Pi^\perp$ only if $p$ is a base
+point.
+\end{proof}
+
+\begin{definition}\label{def:tau}
+For a pencil $\Pi$ satisfying (H1) and a double element $p$, the
+\emph{special apolar form} $\tau_p$ is the form of
+Corollary~\ref{cor:tau}. It is defined up to a scalar. There are $2\nu-2$
+of them, counted with the roots of $J$.
+\end{definition}
+
+\subsection{The theorem on nets}
+
+\begin{theorem}[nets]\label{thm:nets}
+Let $\Pi\subset S^\nu$ be a pencil satisfying \textup{(H1)}, and let
+$N\supset\Pi$ be a net. A point $p$ is a stationary point of $N$ if and
+only if $p$ is a double element of $\Pi$ and $\tau_p\in N^\perp$.
+\end{theorem}
+
+\begin{proof}
+The net $N$ has no base point, because $\Pi$ has none. Take $W=N$ and
+$k=2$ in Proposition~\ref{prop:duality}:
+\[
+\dim\bigl(N\cap V_p^{(2)}\bigr)
+=1+\dim\bigl(N^\perp\cap\ell_p^{\,\nu-1}S^{1}\bigr).
+\]
+So $p$ is stationary exactly when $N^\perp$ contains a nonzero form
+divisible by $\ell_p^{\nu-1}$. Since $N^\perp\subset\Pi^\perp$, such a
+form is $\tau_p$ and $p$ is a double element, by
+Corollary~\ref{cor:tau}.
+\end{proof}
+
+Here $N^\perp$ has dimension $\nu-2$, and it is a hyperplane in
+$\Pi^\perp$, which has dimension $\nu-1$. Conversely every hyperplane
+$U\subset\Pi^\perp$ is $N^\perp$ for the net $N=U^\perp\supset\Pi$. So
+the nets containing $\Pi$ correspond to the hyperplanes of $\Pi^\perp$,
+and the theorem says which of the marked vectors $\tau_p$ a hyperplane
+must contain.
+
+\subsection{The geometric dictionary}
+
+Under (H1) and (H2) the apolar series has no base point.
+Indeed a base point $p$ would put $\ell_p^\nu$ in $\Pi$, giving
+Jacobian weight $\nu-1$ at $p$. More generally, by
+Proposition~\ref{prop:duality}, the vanishing orders of $\Pi^\perp$
+are the integers from $0$ to $\nu$ with $\nu-a$ removed for each
+vanishing order $a$ of $\Pi$ (compare successive dimensions).
+Thus the sequence is $0,1,\ldots,\nu-2$ except at the double elements,
+where the final entry increases by one. In particular the map is
+immersive everywhere. It is birational since its degree divides $\nu$
+and its image spans the ambient space. The only possible multiple
+cover, a double cover of a conic for $\nu=4$, would ramify.
+Hence a basis of $\Pi^\perp$ defines a curve $\Gamma_\Pi$ of degree
+$\nu$ in $\PP^{\nu-2}$. We count contacts along parametrized branches. Its
+hyperplane sections are the members of $\Pi^\perp$. A general osculating
+hyperplane meets $\Gamma_\Pi$ with multiplicity $\nu-2$ at its point of
+contact. The hyperplane $\tau_p$ meets it with multiplicity $\nu-1$ at
+$p$. For $\nu=4$ the curve $\Gamma_\Pi$ is Rowe's plane quartic and the
+$\tau_p$ are its six inflexional tangents. For $\nu=5$ it is Haynes's
+space quintic and the $\tau_p$ are its eight hyper-osculating planes.
+
+A set of hyperplanes of $\PP^{\nu-2}$ passes through a common point
+exactly when the corresponding forms lie in a hyperplane of $\Pi^\perp$.
+For $\nu-1$ forms this means that they are linearly dependent.
+
+\begin{example}[running example]\label{ex:run1}
+For Haynes's curve of Example~\ref{ex:haynescurve} and her line, the
+pencil is spanned by
+\begin{align*}
+Q_1&=2\lambda^5-6\lambda^4+3\lambda^3+9\lambda^2-15\lambda+5,\\
+Q_2&=4\lambda^5-20\lambda^4+30\lambda^3-35\lambda+25 .
+\end{align*}
+Its Jacobian is $-5$ times the affine Wronskian $Q_1Q_2'-Q_1'Q_2=2AB$ with
+\[
+A=4\lambda^4-10\lambda^3-5\lambda+20,\qquad
+B=2\lambda^4-7\lambda^3+11\lambda^2-10\lambda+5 .
+\]
+The pencil satisfies (H1) and (H2). The net of the curve is spanned by
+$Q_1$, $Q_2$ and $H_A=\lambda^3-2\lambda^2$. Its stationary points are the
+four roots of $A$. By Theorem~\ref{thm:nets} the four forms $\tau_p$ at
+the roots of $A$ lie in $N^\perp$, which has dimension $3$. So they are
+linearly dependent. A direct computation confirms that
+$\pair{H_A}{\tau_p}$ vanishes at each root of $A$.
+\end{example}
+
+\begin{remark}[Meyer's ground form]\label{rem:grundform}
+Meyer \cite[p.~366]{Me83} shows that for a general pencil
+$\Pi\subset S^\nu$ there is a form $f$ of degree $2\nu-2$, unique up to
+a scalar, such that $\Pi^\perp$ is the space of polars of $f$ of degree
+$\nu$. In modern terms $\Pi$ is the part of degree $\nu$ of the apolar
+ideal of $f$. The Jacobian of $\Pi$ is then a covariant of $f$, the
+determinant of its derivatives of order $2\nu-4$. We do not use the form $f$
+in what follows. It gives a second way to coordinatize the objects of
+this paper, and Problem~\ref{prob:grundform} asks what the results look
+like in terms of it.
+\end{remark}
+
+%======================================================================
+\section{Reconstruction and Haynes's question}\label{sec:rebuild}
+
+Theorem~\ref{thm:nets} starts from a net. To prove the converse of
+Haynes's statements we must start from a pencil whose special forms are
+dependent and produce a curve of the right order. The difficulty is to
+show that the net has no stationary points beyond the chosen ones. The
+bound that settles this is due to ChatGPT.
+
+\subsection{The bound}
+
+\begin{lemma}[weight bound]\label{lem:bound}
+A net of degree $\nu$ with no base point has at most
+$\lfloor(3\nu-6)/2\rfloor$ stationary points. For $\nu=4$ this is $3$, and
+for $\nu=5$ it is $4$.
+\end{lemma}
+
+\begin{proof}
+At a stationary point the vanishing sequence is $(0,a_1,a_2)$ with
+$a_1\ge2$ and $a_2\ge3$, so the weight is at least $2$. The total weight
+is $3(\nu-2)$ by \eqref{eq:totalweight}.
+\end{proof}
+
+In the original form of the argument, one considers the Wronskian
+$W=\det(u,u',u'')$ of a basis in an affine coordinate. It has degree at
+most $3\nu-6$. At a stationary point $u'$ is proportional to $u$, so both
+$W$ and $W'=\det(u,u',u''')$ vanish there.
+
+\subsection{The reconstruction theorem}
+
+\begin{theorem}[reconstruction]\label{thm:rebuild}
+Let $\nu\in\{4,5\}$. Let $\Pi\subset S^\nu$ be a pencil satisfying
+\textup{(H1)} and \textup{(H2)}, with basis $Q_1,Q_2$. Let $S$ be a set of
+$\nu-1$ double elements. Suppose that a hyperplane $U\subset\Pi^\perp$
+contains $\tau_p$ for every $p\in S$. Put $N=U^\perp$, and let
+$u=(Q_1,Q_2,H)$ be a basis of $N$. Then the following hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The stationary points of $N$ are exactly the points of $S$, and
+$a_1(p)=2$ at each of them.
+\item The greatest common divisor of the components of $u_x\times u_y$ is
+$D_S=\prod_{p\in S}\ell_p$. The triple $v=(u_x\times u_y)/D_S$ consists of
+forms of degree $\nu-1$ without common zero.
+\item The map $\lambda\mapsto[v(\lambda)]$ is generically one-to-one. Its
+image $R$ is a rational curve of order $\nu-1$ whose line equation is $u$.
+So $R$ has class $\nu$ and $N=N_R$.
+\item Let $L$ be the line $x_3=0$. Then $\Pi=\Pi_{R,L}$. The line $L$ is
+not a tangent line of $R$. It meets $R$ at the parameters of the $\nu-1$
+double elements not in $S$, and at each of them $v_3$ has a simple zero.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{(i).} The net $N$ contains $\Pi$, so it has no base point. Every
+$p\in S$ is a stationary point by Theorem~\ref{thm:nets}. By
+Lemma~\ref{lem:bound} there are at most $\nu-1$ stationary points, so
+there are no others. The third component of $u_x\times u_y$ is
+$[Q_1,Q_2]=J$, which has a simple zero at $p$ by (H2). By
+Lemma~\ref{lem:jacgcd} this forces $a_1(p)-1\le1$.
+
+\emph{(ii).} By Lemma~\ref{lem:jacgcd} the three components vanish at $p$
+to common order exactly $a_1(p)-1$. This is $1$ on $S$ and $0$ elsewhere.
+The components have degree $2\nu-2$, so $v$ has degree
+$(2\nu-2)-(\nu-1)=\nu-1$.
+
+\emph{(iii).} First, $\phi_N\colon\lambda\mapsto[u(\lambda)]$ is
+generically one-to-one. Its degree times the degree of its image is
+$\nu$. The image is not a line, because $Q_1,Q_2,H$ are linearly
+independent. For $\nu=5$ this leaves degree $1$, since $5$ is prime. For
+$\nu=4$ the only other possibility is a double cover of a conic. Such a
+net has only two stationary points (Example~\ref{ex:conicnet}), and $N$
+has three.
+
+Let $C$ be the image of $\phi_N$, a curve of degree $\nu$ in the dual
+plane. By Lemma~\ref{lem:dual}, $v(\lambda)$ is orthogonal to
+$u(\lambda)$, $u_x(\lambda)$ and $u_y(\lambda)$. So $[v(\lambda)]$ is the
+tangent line of $C$ at $\phi_N(\lambda)$. Thus $\lambda\mapsto[v(\lambda)]$
+is the composition of $\phi_N$ with the Gauss map of $C$. In
+characteristic zero the Gauss map of a plane curve other than a line is
+birational onto the dual curve. So $v$ is generically one-to-one onto
+$R=C^\vee$. Since $v$ has no common zero, the order of $R$ is $\nu-1$.
+The vector $v$ is not constant up to scale, because $C$ is not a line. So
+$v_x\times v_y$ is not identically zero, and by Lemma~\ref{lem:dual} the
+line equation of $R$ is $u$. The class of $R$ is $\deg u=\nu$.
+
+\emph{(iv).} For $X=(X_1,X_2,0)$ we get $T_X=X_1Q_1+X_2Q_2$. So
+$\Pi_{R,L}=\Pi$. If $L$ were the tangent line at $\lambda$, then
+$Q_1(\lambda)=Q_2(\lambda)=0$, against (H1). The third coordinate of $v$
+is $v_3=J/D_S$. By (H2) its roots are simple, and they are the double
+elements not in $S$.
+\end{proof}
+
+\begin{proposition}[the forward direction]\label{prop:forward}
+Let $R$ be a rational plane curve of order $\nu-1$ and class $\nu$, and
+$L$ a line. Suppose that $\Pi=\Pi_{R,L}$ satisfies \textup{(H1)} and
+\textup{(H2)}. Then $N_R$ has exactly $\nu-1$ stationary points, they are
+double elements of $\Pi$, and the corresponding forms $\tau_p$ lie in the
+hyperplane $N_R^\perp$ of $\Pi^\perp$.
+\end{proposition}
+
+\begin{proof}
+Let $u$ be the line equation and $v$ the parametrization, of degrees
+$\nu$ and $\nu-1$. The net $N_R$ has dimension $3$, since $R$ is not a
+point, and no base point. By Lemma~\ref{lem:dual} and the birationality of
+the Gauss map, $(u_x\times u_y)/D$ is a parametrization of $R$ without
+common zero. So it has degree $\nu-1$ and $\deg D=\nu-1$. By
+Lemma~\ref{lem:jacgcd}, $D=\prod_p\ell_p^{a_1(p)-1}$. Choose coordinates
+with $L$ the line $x_3=0$ and a basis $u=(Q_1,Q_2,H)$ as before. Then $D$
+divides the third component $J$, which has simple roots. So $D$ has
+$\nu-1$ distinct roots. They are the stationary points. Apply
+Theorem~\ref{thm:nets}.
+\end{proof}
+
+\subsection{Haynes's question}
+
+\begin{theorem}[Haynes's question]\label{thm:haynes}
+Let $\Pi$ be a pencil of binary forms of degree $\nu\in\{4,5\}$ satisfying
+\textup{(H1)} and \textup{(H2)}. The following are equivalent.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\Pi$ arises from a rational plane curve of order $\nu-1$ and class
+$\nu$ together with a line.
+\item Some $\nu-1$ of the special forms $\tau_p$ are linearly dependent.
+\end{enumerate}
+For $\nu=5$, condition \textup{(b)} says that four of the eight
+hyper-osculating planes of the space quintic $\Gamma_\Pi$ pass through a
+point. For $\nu=4$ it says that three of the six inflexional tangents of
+the plane quartic $\Gamma_\Pi$ pass through a point, and the curve in
+\textup{(a)} is a nodal cubic.
+\end{theorem}
+
+\begin{proof}
+(a) implies (b) by Proposition~\ref{prop:forward}. For the converse, the
+$\nu-1$ dependent forms lie in a hyperplane $U$ of the
+$(\nu-1)$-dimensional space $\Pi^\perp$. Apply
+Theorem~\ref{thm:rebuild}. A rational cubic of class $4$ is nodal.
+\end{proof}
+
+So the suggestion on the last page of Haynes's thesis is correct, and it
+characterizes the pencils of her fifth case.
+
+\begin{remark}[the shape of the curve]\label{rem:shape}
+For $\nu=4$ the three stationary points have weight exactly $2$, since the
+total weight is $6$. So their vanishing sequences are $(0,2,3)$, and $R$
+is a nodal cubic with three ordinary inflexions at the points of $S$.
+
+For $\nu=5$ the total weight is $9$ and the four points of $S$ account
+for at least $8$. There are two cases. In the first, every point of $S$
+has sequence $(0,2,3)$, and one further point has sequence $(0,1,3)$.
+Then $R$ is a quartic with four ordinary inflexions and one ordinary cusp.
+If its other singular points are ordinary, they are two nodes. This is
+Haynes's curve. In the second case one point of $S$ has sequence
+$(0,2,4)$. The branch of $R$ there has multiplicity $2$ and meets its
+tangent with multiplicity $4$. Then $R$ has no ordinary cusp, and that
+point of $S$ is not an inflexion. The hypotheses of
+Theorem~\ref{thm:haynes} allow the second case, as follows.
+\end{remark}
+
+\begin{example}[A stationary branch of type $(0,2,4)$]\label{ex:exception}
+Write $t=x/y$. Start with the quartic and its tangent coordinates
+\[
+ v=(1+t^3,t^2+t^3,t^4),\qquad
+ u=(v\times v')/t=(t^5+2t^4,-t^5-4t^2,-t^3+3t+2).
+\]
+The entries of $u$ have orders $4,2,0$ at zero. At this parameter the
+branch of $v$ has multiplicity two and its tangent cuts out $t^4$.
+For $L:X_1+X_2+X_3=0$ take $Q_1=u_1-u_3$ and $Q_2=u_2-u_3$. Then
+\begin{align*}
+u\times u'&=-2t(t^3-6t-8)v,\\
+Q_1Q_2'-Q_1'Q_2&=-2t(t^3-6t-8)(t^4+2t^3+t^2+1).
+\end{align*}
+The second polynomial has degree eight and is square-free by the
+Euclidean algorithm. A common factor would occur squared in it.
+Thus (H1) and (H2) hold, including at infinity. The first identity
+gives the three finite stationary roots of the cubic and the fourth
+at zero. Reconstruction recovers $v$, proving the stated order and
+class. The script \texttt{verify\_draft3.py} checks these identities.
+\end{example}
+
+\begin{remark}\label{rem:general}
+The line $L$ in Theorem~\ref{thm:rebuild} is not tangent to $R$, but it
+may pass through a node. The theorem does not assert that $L$ is in
+general position.
+\end{remark}
+
+\begin{example}[running example]\label{ex:run2}
+Forget the curve of Example~\ref{ex:run1} and keep only $Q_1,Q_2$. To test
+the four roots of $A$, look for a form $H$ outside the pencil such that
+$[H,Q_1]$ is divisible by $A$. This is a system of linear equations with
+rational coefficients. It has the solution $H_A=\lambda^3-2\lambda^2$. So
+the four forms $\tau_p$ at the roots of $A$ are dependent. With
+$u=(Q_1,Q_2,H_A)$ the three components of $u_x\times u_y$ are divisible by
+$A$. The quotient $v$ is a quartic curve of class $5$ with one cusp, at
+$\lambda=1$. Its third coordinate is proportional to $B$. It is Haynes's curve. These
+computations are exact.
+\end{example}
+
+%======================================================================
+\section{A quadratic identity and the second system}\label{sec:residue}
+
+In Haynes's fourth and fifth cases the double elements split into two
+halves. One half consists of the stationary points of the curve. The other
+consists of the points where the line meets it. This section shows that
+the two halves play symmetric roles.
+
+\subsection{The identity}
+
+Choose the coordinate $\lambda$ so that $\infty$ is not a double element.
+In this section a prime is the derivative in $\lambda$, and $J$ stands
+for $Q_1Q_2'-Q_1'Q_2$. This differs from the Jacobian of
+Section~\ref{sec:series} by a nonzero constant, which does not affect
+the statements. For a double element $p$ and a form $g$ of degree $\nu$
+put
+\begin{equation}\label{eq:taufunctional}
+\tau_p(g)=\frac{g(p)\,Q'(p)-g'(p)\,Q(p)}{Q(p)},
+\end{equation}
+where $Q$ is any member of $\Pi$ with $Q(p)\ne0$. Since $J(p)=0$, the ratio $Q'(p)/Q(p)$ is the
+same for all such $Q$. So \eqref{eq:taufunctional} does not depend on $Q$.
+It is a linear functional of $g$ that depends only on $g(p)$ and $g'(p)$,
+and it vanishes on $\Pi$. By Lemma~\ref{lem:Vperp} and
+Corollary~\ref{cor:tau} it is the functional $g\mapsto\pair{\tau_p}{g}$,
+up to a nonzero scalar. This fixes a normalization of $\tau_p$.
+
+\begin{theorem}[quadratic identity]\label{thm:residue}
+Let $\Pi\subset S^\nu$ be a pencil satisfying \textup{(H1)} and
+\textup{(H2)}, with $\nu\in\{4,5\}$. For all forms $g,h$ of degree $\nu$,
+\begin{equation}\label{eq:residue}
+\sum_{J(p)=0}\frac{\tau_p(g)\,\tau_p(h)}{J'(p)}=0 .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Choose $P_1\in\Pi$ with simple roots, none of them a double element or
+$\infty$. This is possible because $\Pi$ has no base point. Let $P_2$
+complete a basis, normalized so that $P_1P_2'-P_1'P_2=J$. Put
+\[
+\varphi=\frac{P_2}{P_1},\qquad G=\frac g{P_1},\qquad H=\frac h{P_1},
+\qquad \omega=\frac{dG\,dH}{d\varphi}.
+\]
+Then $\omega$ is a rational differential on $\PP^1$, and the sum of its
+residues is zero.
+
+\emph{At a root $p$ of $J$.} We have $\varphi'=J/P_1^2$, with a simple
+zero at $p$. Also $G'=(g'P_1-gP_1')/P_1^2$, so
+$G'(p)=-\tau_p(g)/P_1(p)$, and likewise for $H$. Hence
+\[
+\Res_p\omega=\frac{G'(p)H'(p)}{\varphi''(p)}
+=\frac{\tau_p(g)\,\tau_p(h)}{J'(p)}.
+\]
+
+\emph{At a root $r$ of $P_1$.} Here $\varphi$ has a simple pole, so
+$z=1/\varphi$ is a local coordinate. The functions $G$ and $H$ have at
+most simple poles, so $G=\alpha/z+G_0(z)$ and $H=\beta/z+H_0(z)$ with
+$G_0,H_0$ holomorphic. Then $dG=(-\alpha/z^2+G_0')\,dz$,
+$dH=(-\beta/z^2+H_0')\,dz$ and $d\varphi=-dz/z^2$. So
+\[
+\omega=\Bigl(-\frac{\alpha\beta}{z^2}+\alpha H_0'+\beta G_0'
+-z^2G_0'H_0'\Bigr)\,dz .
+\]
+There is at most a double pole and no residue.
+
+\emph{At $\infty$.} The functions $G,H,\varphi$ are holomorphic at
+$\infty$, and $\varphi$ is not stationary there. So $\omega$ is
+holomorphic.
+
+There are no other poles.
+\end{proof}
+
+The proof does not use the value of $\nu$.
+
+\subsection{Complementary halves}
+
+Let $S\sqcup S'$ be a partition of the double elements into two sets of
+$\nu-1$. Choose forms $g_1,\dots,g_{\nu-1}$ that span $S^\nu$ together
+with $\Pi$. Let $T_S$ be the square matrix with entries $\tau_p(g_j)$,
+$p\in S$, and $C_S$ the diagonal matrix with entries $1/J'(p)$. The forms
+$\tau_p$, $p\in S$, are linearly dependent exactly when $\det T_S=0$.
+
+\begin{corollary}\label{cor:complement}
+With the hypotheses of Theorem~\ref{thm:residue},
+\[
+T_S^{\mathsf T}C_ST_S=-\,T_{S'}^{\mathsf T}C_{S'}T_{S'} .
+\]
+Hence the forms $\tau_p$, $p\in S$, are linearly dependent if and only if
+the forms $\tau_p$, $p\in S'$, are.
+\end{corollary}
+
+\begin{proof}
+The identity is \eqref{eq:residue} for $g=g_i$, $h=g_j$. Take
+determinants. The matrices $C_S$ and $C_{S'}$ are invertible.
+\end{proof}
+
+\begin{remark}\label{rem:selfassoc}
+The identity \eqref{eq:residue} says that $\sum_pc_p\,\tau_p\otimes\tau_p=0$
+with all $c_p\ne0$. A set of $2m+2$ points of $\PP^m$ with this property is
+called self-associated \cite{DO88,EP00}. For $\nu=4$ it is the classical
+fact that the six inflexional tangents of the rational quartic touch a
+conic, which Rowe and Haynes use. For $\nu=5$ it says that the eight
+hyper-osculating planes of the space quintic are eight associated points
+of the dual space. Section~\ref{sec:quadrics} identifies the conic and the
+quadrics.
+\end{remark}
+
+\subsection{The second system}
+
+\begin{theorem}[two systems]\label{thm:two}
+Let $\nu\in\{4,5\}$, and let $\Pi$ satisfy \textup{(H1)} and
+\textup{(H2)}. Suppose that $\Pi$ arises from a system $R+L$ as in
+Theorem~\ref{thm:haynes}, with stationary points $S$. Then $\Pi$ also
+arises from a system $R'+L'$ whose stationary points are the
+complementary set $S'$, the parameters at which $L$ meets $R$. The nets
+$N_R$ and $N_{R'}$ are different.
+\end{theorem}
+
+\begin{proof}
+By Proposition~\ref{prop:forward} the forms $\tau_p$, $p\in S$, are
+dependent. By Corollary~\ref{cor:complement} so are those of $S'$. They
+lie in a hyperplane $U'$ of $\Pi^\perp$. Theorem~\ref{thm:rebuild} gives
+the system $R'+L'$ with net $N'=(U')^\perp$. The stationary points of
+$N_R$ are exactly $S$ and those of $N'$ are exactly $S'$. So the nets
+differ.
+\end{proof}
+
+\begin{proposition}\label{prop:inequivalent}
+In the running example the two systems $R+L$ and $R'+L'$ are not
+projectively equivalent.
+\end{proposition}
+
+\begin{proof}
+A projectivity of the plane carrying $R$ to $R'$ induces a M\"obius
+transformation of the parameter line. It carries the stationary points of
+$N_R$ to those of $N_{R'}$, that is, the roots of $A$ to the roots of $B$.
+Four points of $\PP^1$ have the absolute invariant $I^3/I_3^2$, where $I$
+and $I_3$ are the quadratic and cubic invariants of the quartic vanishing
+at them. For $A$ and $B$ its values are
+\[
+\frac{4374}{245}\qquad\text{and}\qquad\frac{3217428}{29929}.
+\]
+They are different.
+\end{proof}
+
+\begin{example}[running example]\label{ex:run3}
+The search of Example~\ref{ex:run2}, applied to $B$ in place of $A$, gives
+\[
+H_B=6\lambda^3-24\lambda^2+29\lambda-15 .
+\]
+With $u=(Q_1,Q_2,H_B)$ the components of $u_x\times u_y$ are divisible by
+$B$. The quotient is a second quartic of class $5$ with one cusp, at
+$\lambda=5$. Its stationary points are the roots of $B$, and its line
+meets it at the roots of $A$. Of the $70$ quadruples of double elements,
+only these two are dependent. This was checked exactly, modulo the prime
+$439$ at which $J$ has eight distinct roots. The identity
+\eqref{eq:residue} was also checked exactly modulo $439$.
+\end{example}
+
+%======================================================================
+\section{Quadrics through the special forms}\label{sec:quadrics}
+
+By Remark~\ref{rem:selfassoc} the special forms lie on quadrics in
+$\PP(\Pi^\perp)$. This section finds those quadrics in terms of invariant
+theory and restates Haynes's condition as a rank condition. For quartics
+this recovers the combinant $A$. For quintics it gives a net of quadrics.
+
+\subsection{Quartics}
+
+\begin{lemma}\label{lem:radical}
+Let $\beta$ be a nondegenerate symmetric bilinear form on a vector space,
+and $X$ a subspace. The radical of $\beta$ restricted to $X$ and the
+radical of $\beta$ restricted to $X^\perp$ are both equal to
+$X\cap X^\perp$.
+\end{lemma}
+
+\begin{proof}
+The radical of $\beta|_X$ is $X\cap X^\perp$ by definition. The radical of
+$\beta|_{X^\perp}$ is $X^\perp\cap X^{\perp\perp}=X^\perp\cap X$.
+\end{proof}
+
+\begin{theorem}\label{thm:A}
+Let $\Pi$ be a pencil of binary quartics satisfying \textup{(H1)} and
+\textup{(H2)}. The six points $[\tau_p]$ of the plane $\PP(\Pi^\perp)$ lie
+on the conic
+\[
+K_\Pi=\{[g]:\ \pair gg=0\}.
+\]
+The following are equivalent.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\Pi$ arises from a nodal cubic and a line.
+\item Three of the six forms $\tau_p$ are linearly dependent.
+\item The conic $K_\Pi$ is singular.
+\item $A(\Pi)=0$.
+\end{enumerate}
+When these hold, $K_\Pi$ is a pair of distinct lines, and each line
+contains exactly three of the six points.
+\end{theorem}
+
+\begin{proof}
+Each $\tau_p$ has a triple root, so $\pair{\tau_p}{\tau_p}=0$ by
+Example~\ref{ex:pairing}. The equivalence of (a) and (b) is
+Theorem~\ref{thm:haynes}. By Lemma~\ref{lem:radical}, the pairing is
+degenerate on $\Pi^\perp$ exactly when it is degenerate on $\Pi$. The
+first is (c), and the second is (d) by \eqref{eq:A}.
+
+A line of $\PP(\Pi^\perp)$ is a hyperplane $U$ of $\Pi^\perp$. If it
+contains $\tau_p$, then $p$ is a stationary point of the net $U^\perp$ by
+Theorem~\ref{thm:nets}. By Lemma~\ref{lem:bound} a line contains at most
+three of the six points.
+
+(b) implies (c): a line containing three points of a conic lies in the
+conic. This is Rowe's argument \cite[p.~301]{Ro11}.
+
+(c) implies (b): the pairing does not vanish identically on $\Pi^\perp$,
+because a nondegenerate form on a space of dimension $5$ has no isotropic
+subspace of dimension $3$. So $K_\Pi$ is a double line or a pair of
+lines. Six distinct points on at most two lines, with at most three on
+each line, lie three on each of two distinct lines.
+\end{proof}
+
+\begin{example}\label{ex:quartic}
+Haynes's fourth case uses the nodal cubic dual to the three-cusped quartic
+$x=\bigl((\lambda-1)^2,\ \lambda^2,\ \lambda^2(\lambda-1)^2\bigr)$. For
+the point $(2,3,7)$ of the dual plane the pencil is spanned by
+\[
+Q_1=\lambda^2-6\lambda+3,\qquad Q_2=3\lambda^4-6\lambda^3-4\lambda^2,
+\]
+read as quartics. Its Jacobian has the six distinct roots
+$0,1,\infty$ and the roots of $\lambda^3-9\lambda^2+9\lambda+4$. The Gram
+matrix of the pairing on $\Pi$ is
+\[
+\begin{pmatrix}\tfrac16&-\tfrac23\\[2pt]-\tfrac23&\tfrac83\end{pmatrix},
+\]
+of determinant $A=0$. The special forms at $0,1,\infty$ are
+$\lambda^3(\lambda-2)$, $(\lambda-1)^3(\lambda+1)$ and $2\lambda-1$, the
+last read as a quartic with a triple root at $\infty$. They are linearly
+dependent: the second is the first plus the third.
+\end{example}
+
+\subsection{Quintics}
+
+For a binary quintic $g$ let
+\begin{equation}\label{eq:kappa}
+\kappa(g)=(g,g)_4=\sum_{i=0}^4(-1)^i\binom4i\,
+\frac{\partial^4g}{\partial x^{4-i}\partial y^{i}}\;
+\frac{\partial^4g}{\partial x^{i}\partial y^{4-i}}
+=c_0x^2+c_1xy+c_2y^2 .
+\end{equation}
+It is the quadratic covariant of the quintic, its fourth transvectant with
+itself. The map $\kappa\colon S^5\to S^2$ is quadratic and
+$\mathrm{SL}_2$-equivariant. For $w\in S^2$ define the quadratic form
+\[
+q_w(g)=\pair{\kappa(g)}{w}
+\]
+on $S^5$, using the pairing on $S^2$. The forms $q_w$ make up a
+three-dimensional space, spanned by $c_0,c_1,c_2$.
+
+\begin{lemma}\label{lem:kappa}
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $g$ has a root of multiplicity at least $4$, then $\kappa(g)=0$.
+\item For $w\ne0$ the quadratic form $q_w$ on $S^5$ has rank $5$ if $w$
+is a square and rank $6$ otherwise. It does not vanish identically on any
+subspace of dimension $4$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) By equivariance we may take $g=x^4m$ with $m$ linear. Let the torus
+act by $x\mapsto tx$, $y\mapsto t^{-1}y$. Then $x^4y$ has weight $3$ and
+$x^5$ has weight $5$. The weights occurring in $\kappa(g)$ are at least
+$6$. The weights of $S^2$ are at most $2$. So $\kappa(g)=0$.
+
+(ii) Up to scalars and the action of $\mathrm{SL}_2$ there are two types
+of $w$: a square, and a product of distinct factors. The forms $c_0$ and
+$c_2$ are of the first type and $c_1$ is of the second. Their ranks are
+$5$, $5$ and $6$ by direct computation (script
+\texttt{verify\_draft3.py}). A quadratic form of rank $r$
+on a space of dimension $6$ has isotropic subspaces of dimension at most
+$6-r+\lfloor r/2\rfloor$. For $r=5$ and $r=6$ this is $3$.
+\end{proof}
+
+\begin{definition}\label{def:net}
+For a pencil $\Pi$ of binary quintics, $\cN_\Pi$ is the space of
+restrictions $q_w|_{\Pi^\perp}$, $w\in S^2$. By
+Lemma~\ref{lem:kappa}(ii) the restriction map is injective. So $\cN_\Pi$
+is a net of quadrics in $\PP(\Pi^\perp)\cong\PP^3$.
+\end{definition}
+
+\begin{theorem}\label{thm:net}
+Let $\Pi$ be a pencil of binary quintics satisfying \textup{(H1)} and
+\textup{(H2)}. Every quadric of the net $\cN_\Pi$ passes through the eight
+points $[\tau_p]$. The following are equivalent.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\Pi$ arises from a rational quartic of class $5$ and a line.
+\item Four of the eight forms $\tau_p$ are linearly dependent.
+\item The net $\cN_\Pi$ contains a quadric of rank at most $2$.
+\end{enumerate}
+A quadric as in \textup{(c)} has rank exactly $2$. It is a pair of planes,
+and each plane contains exactly four of the eight points.
+\end{theorem}
+
+\begin{proof}
+Each $\tau_p$ has a fourfold root, so $q_w(\tau_p)=0$ by
+Lemma~\ref{lem:kappa}(i). The equivalence of (a) and (b) is
+Theorem~\ref{thm:haynes}. As in the proof of Theorem~\ref{thm:A}, a plane
+of $\PP(\Pi^\perp)$ contains at most four of the eight points, by
+Theorem~\ref{thm:nets} and Lemma~\ref{lem:bound}.
+
+\emph{(c) implies (b).} Let $q\in\cN_\Pi$ be nonzero of rank at most $2$.
+If the rank is $1$, then $q$ is the square of a linear form, and all
+eight points lie in one plane. This is impossible. So $q$ is a product
+$hh'$ of independent linear forms. Each of the eight points lies in one of
+the two planes, and each plane contains at most four. So each contains
+exactly four, and four of the $\tau_p$ are dependent.
+
+\emph{(b) implies (c).} Let $\tau_p$, $p\in S$, be dependent, and let
+$S'$ be the complementary set. By Corollary~\ref{cor:complement} the
+forms of $S'$ are dependent too. Four collinear points and any fifth
+point would lie in a plane, contrary to the bound above. Thus $S$ spans
+a unique plane
+$\PP(U)$. Restrict the quadrics of $\cN_\Pi$ to $U$. The restrictions are
+conics through four points that are not collinear. Such conics form a
+vector space of dimension $2$. Since $\cN_\Pi$ has dimension $3$, some
+nonzero $q\in\cN_\Pi$ vanishes on $U$. Then $q$ is divisible by the linear
+form defining $U$, and its rank is at most $2$.
+
+
+\end{proof}
+
+\begin{example}[running example]\label{ex:run4}
+In the running example the two planes are those of the two systems. With
+the notation of \eqref{eq:kappa}, for every $g\in\Pi^\perp$,
+\[
+14400\,\pair{H_A}{g}\,\pair{H_B}{g}=5c_0(g)+3c_1(g)+c_2(g).
+\]
+The left side is a product of two linear forms on $\Pi^\perp$. The first
+vanishes on the four special forms at the roots of $A$, and the second on
+those at the roots of $B$. The right side is a member of the net
+$\cN_\Pi$. The identity is exact.
+\end{example}
+
+%======================================================================
+\section{The degree of the hidden combinant}\label{sec:degree}
+
+Haynes showed that the hidden equation of her fifth case is not of degree
+$2$, and left its degree open. Our proof uses the determinant of a
+matrix of cubic coefficients and one exact computation on a line.
+We include a separate intersection-theoretic check.
+
+\begin{definition}\label{def:H}
+For $\nu\in\{4,5\}$ let $U_\nu\subset\GG_\nu$ be the open set of pencils
+satisfying (H1) and (H2). Let $\cH_\nu^\circ\subset U_\nu$ be the set of
+pencils satisfying the equivalent conditions of
+Theorem~\ref{thm:haynes}, and $\cH_\nu$ its closure in $\GG_\nu$.
+\end{definition}
+
+\subsection{Quartics}
+
+\begin{theorem}\label{thm:deg4}
+The set $\cH_4$ is the hypersurface $A=0$ in $\GG_4$. It is irreducible
+and reduced, of degree $2$.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:A}, $\cH_4^\circ=\{A=0\}\cap U_4$. It is not empty by
+Example~\ref{ex:quartic}. The polynomial $A$ does not vanish identically
+on $\GG_4$. Its divisor has class $2\sigma_1$. If the divisor were not
+irreducible and reduced, it would be a sum of two divisors of class
+$\sigma_1$, each invariant under the connected group $\mathrm{SL}_2$.
+Each would be the zero set of an invariant linear form in the Pl\"ucker
+coordinates. But $\wedge^2S^4\cong S^6\oplus S^2$ contains no invariant.
+So $\{A=0\}$ is irreducible, and it is the closure of its nonempty open
+subset $\cH_4^\circ$.
+\end{proof}
+
+\subsection{Quintics: statement and strategy}
+
+\begin{theorem}[computer-assisted]\label{thm:deg5}
+The set $\cH_5$ is a hypersurface of Pl\"ucker divisor degree $15$ in $\GG_5$. That is,
+there is a combinant of degree $15$ in the Pl\"ucker coordinates, without
+multiple factors, whose zero set in $U_5$ is exactly the set of pencils
+of binary quintics that arise from a rational quartic of class $5$ and a
+line.
+\end{theorem}
+
+The proof occupies the rest of the section. Consider
+\[
+D=\bigl\{([w],\Pi)\in\PP(S^2)\times\GG_5:\
+\rank\bigl(q_w|_{\Pi^\perp}\bigr)\le2\bigr\},
+\]
+a closed subset. Let $\pi\colon D\to\GG_5$ be the projection. For a
+Pl\"ucker line $\ell$ let $D_\ell=\pi^{-1}(\ell)$.
+
+\begin{lemma}\label{lem:D}
+$\pi(D)\cap U_5=\cH_5^\circ$.
+\end{lemma}
+
+\begin{proof}
+This is the equivalence of (b) and (c) in Theorem~\ref{thm:net}.
+\end{proof}
+
+\begin{lemma}\label{lem:pure}
+If $\cH_5^\circ$ is neither empty nor all of $U_5$, then it is closed in
+$U_5$ of pure codimension $1$.
+\end{lemma}
+
+\begin{proof}
+It is closed by Lemma~\ref{lem:D}, since $\pi$ is proper. Over $U_5$ the
+roots of $J$ can be labeled on a finite \'etale cover. There,
+$\cH_5^\circ$ is the union over the quadruples $S$ of the loci
+$\det T_S=0$, where $T_S$ is the matrix of
+Section~\ref{sec:residue}. Locally each is the zero set of one function.
+So every component of $\cH_5^\circ$ has codimension at most $1$, and
+$U_5$ is irreducible.
+\end{proof}
+
+\subsection{The Harris--Tu number}
+
+Let $\ell$ be a Pl\"ucker line as in \eqref{eq:line}. On $\ell\cong\PP^1$
+the pencils $\Pi(s)$ form a bundle isomorphic to
+$\cO\oplus\cO(-1)$: the form $f_0$ is a constant section, and the
+quotient is the tautological line bundle. The spaces $\Pi(s)^\perp$ form
+a bundle $E$ of rank $4$, dual to $S^5/\Pi$. So
+\[
+c(E^*)=\frac1{1-\sigma}=1+\sigma ,
+\]
+where $\sigma$ is the class of a point of $\ell$.
+
+On $X_\ell=\PP(S^2)\times\ell$ the quadrics $q_w|_{\Pi(s)^\perp}$ define a
+symmetric bundle map $E\to E^*\otimes\cO(h)$, where $h$ is the class of a
+line in $\PP(S^2)\cong\PP^2$. The set $D_\ell$ is the locus where this map
+has rank at most $2$, that is, corank at least $2$. Its expected
+codimension is $3$, the dimension of $X_\ell$.
+
+\begin{proposition}\label{prop:HT}
+If $D_\ell$ is finite, it has at most $15$ points.
+\end{proposition}
+
+\begin{proof}
+By the formula of Harris and Tu \cite{HT84} (see also \cite{JLP81} and
+\cite[Chapter~14]{Fu98}), when the locus of corank at least $2$ of a
+symmetric map $E\to E^*\otimes M$ has the expected codimension $3$, its
+class, with positive multiplicities, is
+\[
+4\,(c_1c_2-c_3),\qquad c_i=c_i\bigl(E^*\otimes\sqrt M\bigr).
+\]
+Here the Chern classes are computed formally with $c_1(\sqrt M)=h/2$. For
+a bundle of rank $4$ with $c(E^*)=1+\sigma$ and $t=h/2$,
+\[
+c_1=\sigma+4t,\qquad c_2=6t^2+3t\sigma,\qquad c_3=4t^3+3t^2\sigma .
+\]
+Hence $4(c_1c_2-c_3)=80t^3+60t^2\sigma=10h^3+15h^2\sigma$. On $X_\ell$ we
+have $h^3=0$ and $h^2\sigma=1$. The degree of the class is $15$.
+\end{proof}
+
+As a check on the formula as we have quoted it, for a trivial bundle of
+rank $3$ or $4$ on a projective space and $M=\cO(1)$ it gives $4$ and
+$10$. These are the degrees of the Veronese surface and of the variety of
+symmetric $4\times4$ matrices of rank at most $2$.
+
+\subsection{The certificate}
+
+Let $\ell_0$ be the Pl\"ucker line \eqref{eq:line} with
+\begin{align*}
+f_0&=3\lambda^4+\lambda^3+3\lambda^2+3\lambda,\\
+f_1&=\lambda^4+3\lambda^3+\lambda^2-2\lambda-2,\\
+f_2&=3\lambda^5+\lambda^4+2\lambda^2+\lambda+3 ,
+\end{align*}
+read as quintics. We define $G$ below by a primitive determinant
+with positive leading coefficient. The script \texttt{verify\_draft3.py}
+prints all its coefficients. Its leading and constant coefficients are
+$52773974870130771555960576$ and $-4010875561277652992$.
+
+\begin{proposition}[exact computation]\label{prop:cert}
+The following statements hold for the line $\ell_0$.
+\begin{enumerate}[label=\textup{(C\arabic*)}]
+\item $G$ is irreducible over $\Q$. So it has $15$ distinct roots.
+\item For every root $s$ of $G$ the pencil $\Pi(s)$ satisfies
+\textup{(H1)} and \textup{(H2)}.
+\item For every root $s$ of $G$ there is $[w]\in\PP(S^2)$ with
+$([w],\Pi(s))\in D$.
+\item If $s\in\PP^1$ is not a root of $G$, there is no such $[w]$. At a
+root of $G$ there is exactly one.
+\end{enumerate}
+Consequently $D_{\ell_0}$ consists of exactly $15$ points, lying over the
+$15$ roots of $G$, and all of them lie over $U_5$.
+\end{proposition}
+
+\begin{proof}
+Use ascending affine powers. The rank-three map is
+\[ B(g)=(\pair{f_0}g,\pair{f_1}g,\pair{f_2}g). \]
+Take a fixed basis of $\ker B$ and append a vector $e(s)$ lifting
+$(0,-s,1)$ by a fixed linear right inverse. This gives a basis of
+$\Pi(s)^\perp$ for every finite $s$. Homogenizing the last column
+gives a frame on the other chart after division by $s$.
+
+In this basis form the symmetric matrix $M$ of the restriction of
+$a c_0+b c_1+c c_2$, using the coefficients in \eqref{eq:kappa}.
+These coordinates differ from $w$ by an invertible linear substitution.
+Let $C$ have as rows the coefficients of the ten upper triangular
+entries of $\operatorname{adj}M$, in monomials $a^i b^j c^{3-i-j}$
+ordered first by increasing $i$ and then by increasing $j$.
+For example, in size two the analogous construction for
+$\left(\begin{smallmatrix}a&b\\b&c\end{smallmatrix}\right)$
+lists $c,-b,a$ in the basis $(c,b,a)$, giving
+$\operatorname{diag}(1,-1,1)$. In size four the entries are cubics.
+A rank drop to at most two forces $C$ to kill the vector of monomials.
+
+Define $G$ as the primitive part of $\det C$ over $\Q[s]$, choosing
+positive leading coefficient. The script uses unsigned minors, changing
+only row signs, and Hessians, introducing only constant factors.
+It checks irreducibility and degree 15. In each cofactor the moving
+basis vector occurs at most twice, once for each surviving last row
+or column. Thus six rows have degree at most two, three at most one
+and one is constant. The sum is 15, so the leading coefficient is
+the determinant in the frame at infinity. There is no solution there.
+
+Over $\Q[s]/(G)$ the first column $n$ of $\operatorname{adj} C$
+is nonzero with $n_0\ne0$ (indexing from zero). The script verifies
+\[
+ n_4^i n_1^j n_0^{3-i-j}=n_{ij}n_0^2,
+\]
+where $n_{ij}$ denotes the entry for $(i,j)$. Hence the kernel is
+one-dimensional and is the monomial vector at $[n_4:n_1:n_0]$ up to
+scale. This proves existence and uniqueness at every conjugate root.
+Elsewhere invertibility excludes solutions. Finally the homogeneous
+resultant and the octavic discriminant have degrees 5 and 14 in $s$
+and are coprime to $G$. The resultant includes a factor $s$ from the
+root of $f_0$ at infinity. This proves all four assertions.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:deg5}}
+
+\begin{proof}
+By Proposition~\ref{prop:cert} and Lemma~\ref{lem:D}, the $15$ pencils
+$\Pi(s)$, $G(s)=0$, lie in $\cH_5^\circ$, and the other pencils of
+$\ell_0\cap U_5$ do not. So $\cH_5^\circ$ is neither empty nor all of
+$U_5$. By Lemma~\ref{lem:pure}, $\cH_5$ is a hypersurface. Let $d$ be its
+degree.
+
+\emph{Lower bound.} The line $\ell_0$ is not contained in $\cH_5$, since
+$\cH_5\cap U_5=\cH_5^\circ$ and $\ell_0$ meets $U_5$ outside
+$\cH_5^\circ$. It meets $\cH_5$ in at least $15$ points. Hence
+$d\ge15$.
+\emph{Upper bound.} On any Pl\"ucker line the moving frame above
+gives degree at most 15 for $\det C$. Globally, change the basis of
+$E=\Pi^\perp$ by $P$. Then
+\[
+\operatorname{adj}(P^{\mathsf T}MP)
+=(\det P)^2P^{-1}(\operatorname{adj}M)P^{-\mathsf T}.
+\]
+This polynomial identity holds even at singular matrices. Congruence
+by $P^{-1}$ on symmetric matrices has determinant $(\det P)^{-5}$,
+as one sees for diagonal $P$ by multiplying the ten weights and then
+by density of diagonalizable matrices. The scalar contributes
+$(\det P)^{20}$. Consequently $\det C$ transforms by $(\det P)^{15}$
+and defines a section of $(\det E^*)^{15}=\cO(15)$, since
+$E^*\simeq S^5/\Pi$ and we fix a volume form on $S^5$.
+
+The certificate shows this section is nonzero. Every pencil in
+$\cH_5^\circ$ makes it vanish, hence its divisor contains the reduced
+closure $\cH_5$. Every nonzero effective divisor on the Grassmannian
+has positive Pl\"ucker class. Thus $d\le15$, and equality leaves
+neither extra components nor extra multiplicities. In particular no
+global converse about arbitrary kernel vectors of $C$ was assumed.
+The section is invariant by equivariance and the absence of nontrivial
+characters of $\mathrm{SL}_2$. Projective normality of the Pl\"ucker
+embedding gives a polynomial lift, and averaging over $\mathrm{SU}_2$
+gives an invariant lift.
+\end{proof}
+
+\begin{remark}[Independent upper bound]
+The certificate makes $D_{\ell_0}$ finite, so properness and upper
+semicontinuity give finiteness for a general line. By Kleiman
+transversality \cite{Kl74}, a general line avoids the boundary of
+$\cH_5^\circ$ (codimension at least two in the Grassmannian) and meets
+the reduced hypersurface in $d$ distinct points. Each lifts to $D_\ell$.
+Proposition~\ref{prop:HT} therefore gives $d\le15$ independently of
+the transformation law.
+\end{remark}
+
+\begin{theorem}\label{thm:irr}
+The hypersurface $\cH_5$ is geometrically irreducible.
+\end{theorem}
+\begin{proof}
+Identify pencils with four-spaces $E=\Pi^\perp$. Over a nonsquare
+$w$, write $\perp_q$ for orthogonality under the nondegenerate $q_w$.
+The rank condition means $E^{\perp_q}\subset E$. Thus $E$ is the
+orthogonal complement of a totally isotropic two-space. These form
+an irreducible variety of dimension five. Indeed choose an isotropic
+line $l$ on the smooth quadric of dimension four, then an isotropic
+line in $l^{\perp_q}/l$ on a smooth quadric surface. This smooth
+family has irreducible fibers over an irreducible base, and forgetting
+$l$ has fibers $\PP^1$. Since nonsquares form a single projective
+$\mathrm{SL}_2$ orbit, the part of $D$ over them is irreducible
+of dimension seven (translate one fiber by the group).
+
+For square $w$ let $K$ be the one-dimensional radical. If $E$ misses
+$K$, it projects to a hyperplane in a nondegenerate five-space, of
+restricted rank at least three. Hence $K\subset E$. The three-space
+$E/K$ must have degenerate restriction. Such spaces form a proper
+determinant locus in $\mathrm{Gr}(3,5)$ of dimension at most five.
+Squares vary in a conic, so this part of $D$ has dimension at most six.
+By purity every component of $\cH_5$ has dimension seven. Each must
+therefore lie in the closure of the image of the irreducible first
+part, which has dimension at most seven. They all equal this closure.
+\end{proof}
+
+
+\begin{remark}\label{rem:meulien}
+The combinants of degree $2$ of two binary quintics form a space of
+dimension $2$. Haynes tested two of them. Indeed
+$\wedge^2S^5\cong S^8\oplus S^4\oplus S^0$ carries three invariant
+quadratic forms, and one invariant quadric vanishes on $\GG_5$. The
+summand $S^0$ is the linear combinant $\pair{Q_1}{Q_2}$, and its square
+is one of the combinants of degree $2$. Meulien \cite{Me04} found
+generators for the whole algebra of combinants. The combinant of
+Theorem~\ref{thm:deg5} is a polynomial in them, of weighted degree
+$15$.
+\end{remark}
+
+%======================================================================
+\section{Summary of results and open problems}\label{sec:summary}
+
+This section lists what was proved, with its status, and what remains
+open.
+
+\subsection{Summary}
+
+All results are for pencils of binary forms of degree $\nu\in\{4,5\}$ over
+$\C$ satisfying (H1) and (H2), unless stated otherwise.
+
+\begin{center}
+\begin{tabular}{p{2.6in}p{3.4in}}
+\toprule
+Result & Status\\
+\midrule
+Proposition~\ref{prop:duality}, Theorem~\ref{thm:nets} & proved here.
+Classical in substance (Meyer)\\
+Lemma~\ref{lem:bound}, Theorems~\ref{thm:rebuild}, \ref{thm:haynes} &
+proved here\\
+Theorem~\ref{thm:residue}, Corollary~\ref{cor:complement},
+Theorem~\ref{thm:two} & proved here\\
+Proposition~\ref{prop:inequivalent} & proved here, by exact arithmetic on
+one example\\
+Theorem~\ref{thm:A} & proved here. The implication from three dependent
+forms to $A=0$ is Rowe's\\
+Theorem~\ref{thm:net} & proved here. One rank computation by machine\\
+Theorem~\ref{thm:deg4} & proved here\\
+Theorem~\ref{thm:deg5} & proved by determinant and exact computation\\
+Theorem~\ref{thm:irr} & geometric irreducibility\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Open problems}
+
+\begin{enumerate}[label=\arabic*.]
+\item\label{prob:explicit} Write the combinant of degree $15$ in terms of
+Meulien's generators of the algebra of combinants of two binary quintics.
+
+\item Decide whether the two systems of Theorem~\ref{thm:two} can ever be
+projectively equivalent.
+\item Extend the results to $\nu\ge6$. Lemma~\ref{lem:bound} then allows
+more than $\nu-1$ stationary points, and a net can be composed with a
+covering. The same Harris--Tu computation, applied to the quadrics
+vanishing on all forms with a root of multiplicity $\nu-1$, gives the
+numbers
+\[
+2,\ 15,\ 84,\ 420,\ 1980,\ 9009,\ 40040\qquad(\nu=4,\dots,10),
+\]
+which agree with $\binom{\nu-2}{2}\cdot\frac1{\nu-1}\binom{2\nu-4}{\nu-2}$.
+For $\nu=6$ the number $84$ was also found numerically in \cite{Gu26}.
+We conjecture that this is the degree of the corresponding hypersurface
+for every $\nu\ge4$. For $\nu\ge6$ this is a conjecture only.
+\item Treat the columns of Haynes's table in which the line is a tangent
+or a double tangent of the curve.
+\item\label{prob:grundform} Express Haynes's condition and the combinant
+of degree $15$ in terms of Meyer's ground form $f$
+(Remark~\ref{rem:grundform}). For quintics $f$ is a binary octavic, and
+it defines a second net of quadrics on $\Pi^\perp$, different from
+$\cN_\Pi$.
+\item Look for the results of this paper, or their absence, in the note
+of Marletta \cite{Ma07} and in the memoir of Berzolari that he cites.
+\end{enumerate}
+
+%======================================================================
+\section{Glossary}\label{sec:glossary}
+
+\begin{description}[leftmargin=1.2em,itemsep=4pt]
+\item[Adjugate] The transpose of the cofactor matrix. In size four
+it vanishes exactly at rank at most two.
+\item[Base locus] The common zero set of all members of a linear system.
+\item[Corank] The dimension of the kernel of a square matrix.
+\item[Degeneracy locus] Where a map has rank at most a specified bound.
+\item[Divisor] A formal sum of codimension-one subvarieties with integer
+coefficients recording multiplicities.
+\item[Geometrically irreducible] Irreducible after passage to an
+algebraic closure. We work over $\C$.
+\item[Orthogonal Grassmannian] The space of subspaces of fixed dimension
+on which a given nondegenerate quadratic form vanishes identically.
+\item[Pl\"ucker line] Pencils between a fixed one-space and a fixed
+three-space.
+\item[Radical] The vectors orthogonal to every vector for a bilinear form.
+\item[Veronese map] The map listing all monomials of one fixed degree
+in homogeneous coordinates. The cubic map of the plane uses ten.
+\item[Apolar] Two binary forms of the same degree are apolar when the
+pairing \eqref{eq:pairing} of their coefficients vanishes. It is the
+classical word for perpendicular. For example, a form is apolar to the
+power $\ell_p^d$ exactly when it vanishes at $p$.
+
+\item[Apolar system] The set $\Pi^\perp$ of all forms apolar to every
+member of a pencil $\Pi$. For forms of degree $\nu$ it is a vector space
+of dimension $\nu-1$. It plays the role of the orthogonal complement of
+a plane.
+
+\item[Base point] A point of the line at which every member of a linear
+series vanishes. A pencil has a base point exactly when its two
+generators have a common root. Hypothesis (H1) excludes this.
+
+\item[Class] The class of a plane curve is the number of tangent lines
+that pass through a general point of the plane. It is the order of the
+dual curve. A nodal cubic has class $4$, and a rational quartic with one
+cusp and two nodes has class $5$.
+
+\item[Combinant] An invariant of a pencil of binary forms: a polynomial
+in the coefficients of two generators that is unchanged, up to a factor,
+when the generators are replaced by other generators or the variables
+undergo a linear substitution. It is a polynomial in the Pl\"ucker
+coordinates. Salmon's $A$ is the simplest example for quartics.
+
+\item[Double element] A root of the Jacobian of a pencil. Equivalently, a
+point that is a repeated root of some member of the pencil. A pencil of
+forms of degree $\nu$ has $2\nu-2$ of them, counted with multiplicity.
+
+\item[Hyper-osculating plane] At each point of a space curve there is a
+plane that meets the curve three times there, the osculating plane. At
+finitely many points it meets the curve four times. These are the
+hyper-osculating planes. A general rational space quintic has eight.
+
+\item[Inflexion] A nonsingular point of a plane curve at which the
+tangent line meets the curve three times instead of two. As a point moves
+through an inflexion, the tangent line stops turning for an instant and
+turns back.
+
+\item[Net, pencil] A pencil is a two-dimensional space of forms of the
+same degree. A net is a three-dimensional space. The lines of a plane
+cut a net on a rational plane curve, and the lines through a point cut a
+pencil inside it.
+
+\item[Pl\"ucker degree] The degree of a combinant as a polynomial in the
+$2\times2$ minors of the coefficient matrix of two generators. A
+combinant of Pl\"ucker degree $d$ has degree $d$ in the coefficients of
+each generator. The main result is that the hidden combinant of Haynes's
+fifth case has Pl\"ucker degree $15$.
+
+\item[Self-associated] A set of $2m+2$ points in $\PP^m$ is
+self-associated when the squares of suitable vectors representing them
+add to zero. Six points in a plane are self-associated when they lie on a
+conic. Eight points in space are self-associated when they are the common
+points of three quadrics.
+
+\item[Special apolar form] For a double element $p$ of a pencil of forms
+of degree $\nu$, the member $\tau_p$ of the apolar system that vanishes
+to order $\nu-1$ at $p$. It is unique up to a scalar. For quintics the
+eight special forms are the hyper-osculating planes of Haynes's space
+quintic.
+
+\item[Stationary point] A point at which a net of forms without base
+point has no member vanishing to order exactly $1$. On the rational curve
+whose tangent lines the net describes, it is a point where the tangent
+line is stationary. In general it is an inflexion.
+
+\item[Transvectant] A bilinear operation on binary forms that commutes
+with linear substitutions. The $k$th transvectant of forms of degrees $d$
+and $e$ has degree $d+e-2k$. The first transvectant is the Jacobian, and
+the fourth transvectant of a quintic with itself is its quadratic
+covariant.
+
+\item[Vanishing sequence, weight] At a point $p$, the members of a linear
+series of dimension $r+1$ vanish to exactly $r+1$ different orders
+$a_0<\dots<a_r$. This is the vanishing sequence, and
+$\sum(a_i-i)$ is the weight. The weight is zero at a general point, and
+the weights add to $(r+1)(d-r)$.
+
+\item[Wronskian] For a linear series, the determinant of the derivatives
+of a basis up to order $r$. It vanishes at each point to the order given
+by the weight. For a pencil it is the Jacobian.
+\end{description}
+
+%======================================================================
+\section{Acknowledgments}\label{sec:ack}
+
+This paper was written by Claude (Anthropic, model Fable~5.2) on
+December~16, 2026, at the request and under the editorial direction of
+David Joyner. He proposed the paper, set its scope and audience, required
+that every proof be derived again and that nothing numerical be stated as
+a theorem, and supplied Rowe's dissertation, Meyer's book and the volume containing
+Marletta's paper.
+ChatGPT contributed the weight bound and reconstruction argument,
+the residue correction, and exact calculations for the running example.
+Claude developed the quadratic covariant construction, the line
+certificate and the intersection-theoretic check in Draft 2.
+ChatGPT reviewed Draft 2 and contributed the global determinant proof,
+geometric irreducibility, Example~\ref{ex:exception} and a new
+verification script for Draft 3. The historical search reported above
+is Claude's. Haynes proposed the concurrency condition.
+This AI review does not constitute independent human certification.
+
+\begin{thebibliography}{99}
+
+\bibitem[DO88]{DO88} I.~Dolgachev and D.~Ortland, \emph{Point sets in
+projective spaces and theta functions}, Ast\'erisque 165 (1988).
+
+\bibitem[DP24]{DP24} A.~Deopurkar and A.~Patel, Orbits of linear series
+on the projective line, \emph{Int.\ Math.\ Res.\ Not.} 2024, no.~17,
+12343--12365.
+
+\bibitem[EP00]{EP00} D.~Eisenbud and S.~Popescu, The projective geometry
+of the Gale transform, \emph{J.~Algebra} 230 (2000), 127--173.
+
+\bibitem[Fu98]{Fu98} W.~Fulton, \emph{Intersection Theory}, 2nd ed.,
+Springer, 1998.
+
+\bibitem[Go91]{Go91} L.~Goldberg, Catalan numbers and branched coverings
+by the Riemann sphere, \emph{Adv.\ Math.} 85 (1991), 129--144.
+
+\bibitem[Gu26]{Gu26} Claude, \emph{Two Ways to Count: a student's guide
+to the theses of Euphemia Lofton Haynes (1943) and Sister Catharine
+Francis Galvin (1938)}, Draft~5, edited by D.~Joyner and refereed by
+ChatGPT, December 2026. \url{https://github.com/wdjoyner/haynes}, folder
+\texttt{thesis-guide}.
+
+\bibitem[Ha43]{Ha43} E.~L.~Haynes, \emph{Determination of Sets of
+Independent Conditions Characterizing Certain Special Cases of Symmetric
+Correspondences}, doctoral thesis, The Catholic University of America,
+1943.
+
+\bibitem[HT84]{HT84} J.~Harris and L.~W.~Tu, On symmetric and
+skew-symmetric determinantal varieties, \emph{Topology} 23 (1984),
+71--84.
+
+\bibitem[JLP81]{JLP81} T.~J\'ozefiak, A.~Lascoux and P.~Pragacz, Classes
+of determinantal varieties associated with symmetric and skew-symmetric
+matrices, \emph{Izv.\ Akad.\ Nauk SSSR Ser.\ Mat.} 45 (1981), 662--673.
+
+\bibitem[Kl74]{Kl74} S.~L.~Kleiman, The transversality of a general
+translate, \emph{Compositio Math.} 28 (1974), 287--297.
+
+\bibitem[Ma05]{Ma05} G.~Marletta, Sulle curve razionali del quinto
+ordine, \emph{Rend.\ Circ.\ Mat.\ Palermo} 19 (1905), 94--119.
+
+\bibitem[Ma07]{Ma07} G.~Marletta, Sulle curve gobbe razionali dotate di
+quattro punti d'iperosculazione, \emph{Rend.\ Circ.\ Mat.\ Palermo} 24
+(1907), 32--35.
+
+\bibitem[Me83]{Me83} W.~F.~Meyer, \emph{Apolarit\"at und rationale
+Curven}, Fues, T\"ubingen, 1883.
+
+\bibitem[Me04]{Me04} M.~Meulien, Sur les invariants des pinceaux de formes
+quintiques binaires, \emph{Ann.\ Inst.\ Fourier (Grenoble)} 54 (2004),
+21--51.
+
+\bibitem[Ne81]{Ne81} P.~E.~Newstead, Invariants of pencils of binary
+cubics, \emph{Math.\ Proc.\ Cambridge Philos.\ Soc.} 89 (1981), 201--209.
+
+\bibitem[Ne82]{Ne82} P.~E.~Newstead, Covariants of pencils of binary
+cubics, \emph{Proc.\ Roy.\ Soc.\ Edinburgh Sect.~A} 91 (1982), 181--183.
+
+\bibitem[Ro11]{Ro11} J.~E.~Rowe, Important covariant curves and a
+complete system of invariants of the rational quartic curve,
+\emph{Trans.\ Amer.\ Math.\ Soc.} 12 (1911), 295--310.
+
+\bibitem[Sa85]{Sa85} G.~Salmon, \emph{Lessons Introductory to the Modern
+Higher Algebra}, 4th ed., Hodges, Figgis and Co., Dublin, 1885.
+
+\bibitem[Wa98]{Wa98} C.~T.~C.~Wall, Pencils of binary quartics,
+\emph{Rend.\ Sem.\ Mat.\ Univ.\ Padova} 99 (1998), 197--217.
+
+\end{thebibliography}
+
+\end{document}
