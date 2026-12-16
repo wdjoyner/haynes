@@ -162,6 +162,15 @@ coordinates carries Haynes's three-cusped quartic exactly onto the deltoid.
 - The dual curve is drawn by polar reciprocity: each tangent line of the
   quartic is shown as its pole in a fixed circle.
 
+## Other folders
+
+- [`thesis-guide/`](thesis-guide/) — *Two Ways to Count*, a student's guide
+  to Haynes's 1943 thesis and Sister C. F. Galvin's 1938 thesis, with a
+  referee report on Haynes's thesis and verification scripts.
+- [`mirror-game/`](mirror-game/) — four games inspired by the thesis.
+- [`teaching/`](teaching/) — "Euphemia Lofton Haynes: Teaching Mathematics
+  Through Instructive Games."
+
 ## Credits
 
 Narration written by David Joyner and Claude (Anthropic). Directed and produced by David

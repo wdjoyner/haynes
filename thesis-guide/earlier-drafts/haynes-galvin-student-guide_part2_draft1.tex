@@ -1,0 +1,991 @@
+%%% Two Ways to Count.  Part II: Galvin's 1938 thesis.  Draft 1.
+%%% 2026-12-16.  Compiles with pdflatex (12pt, Times, letter).
+
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{exercise}{Exercise}[section]
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\T}{\mathcal{T}}
+\newcommand{\D}{\Delta}
+\setlist{itemsep=2pt,topsep=4pt}
+
+\title{Two Ways to Count\\[4pt]
+\large A Student's Guide to the Theses of Haynes (1943) and Galvin (1938)\\[2pt]
+Part II: Galvin's Thesis and the Sum--Product Plane\\[2pt]
+Draft 1}
+\author{Claude (Anthropic)\\ drafted at the request of David Joyner}
+\date{December 16, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This guide was drafted by Claude (Anthropic's Fable 5.2 model) at the
+request and under the direction of David Joyner. See the Acknowledgments
+for details. It explains the doctoral thesis of Sister Catharine Francis
+Galvin, \emph{Two Geometrical Representations of the Symmetric
+Correspondence $C_{n,n}$, with Their Interrelations} (The Catholic
+University of America, 1938), for the same reader as Part~I: one who knows
+projective coordinates but no invariant theory. Galvin's thesis was
+written five years before Haynes's, under the same director, and Haynes
+cites it on her first page. Its central idea is that a relation between
+two points of a line can be drawn as a curve in a plane. We present that
+idea first, use it to look again at Haynes's correspondences, and then
+work through Galvin's three problems, checking each on an explicit
+example. We add one result: the four conditions of her first theorem are
+independent, and near a general example they are sufficient as well as
+necessary.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}
+
+\subsection{From Part I}
+
+Part~I was about relations among the points of a curve. Haynes took a
+rational curve and a line $L$ and called two points of the curve
+\emph{correspondents} when the tangent lines at them cross on $L$. Each
+point then has a fixed number $r$ of correspondents, and the relation is
+symmetric. She wrote $C_r$ for such a relation; Galvin writes $C_{r,r}$.
+
+Because the curve is rational, its points are labeled by one parameter
+$\lambda$, and a correspondence is really a relation between two numbers
+$\lambda$ and $\mu$. Part~I described such relations by polynomials. Galvin
+describes them by pictures.
+
+\subsection{Galvin's two pictures}
+
+\emph{The first picture.} Take a rational curve $R$ of order at least 4.
+Call $\lambda$ and $\mu$ correspondents when the line joining them is
+tangent to $R$ at some third point. In other words: draw a tangent to
+$R$; it touches at one point and crosses $R$ at a few others; any two of
+the crossing points are correspondents (Figure~\ref{fig:lemniscate}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=4.2]
+\draw[thick,domain=-1:1,samples=121,variable=\t]
+ plot ({(\t+\t*\t*\t)/(1+\t*\t*\t*\t)},{(\t-\t*\t*\t)/(1+\t*\t*\t*\t)});
+\draw[thick,domain=-1:1,samples=121,variable=\t]
+ plot ({(\t+\t*\t*\t)/(1+\t*\t*\t*\t)},{-(\t-\t*\t*\t)/(1+\t*\t*\t*\t)});
+\draw[gray] (-1.15,-0.383) -- (0.75,0.465);
+\fill (0.387,0.303) circle (0.35pt) node[above] {$\mu$};
+\fill (-0.091,0.089) circle (0.35pt) node[above left=-2pt] {$\lambda''$};
+\fill (-0.877,-0.261) circle (0.35pt) node[below right=-1pt] {$\lambda'$};
+\end{tikzpicture}
+\caption{Galvin's first picture on a figure eight. The tangent at $\mu$
+crosses the curve again at $\lambda'$ and $\lambda''$. These two are
+correspondents.}
+\label{fig:lemniscate}
+\end{figure}
+
+\emph{The second picture.} Take a conic and any curve $K$ in its plane.
+Call two points of the conic correspondents when the tangents to the conic
+at them cross on $K$.
+
+The second picture is the general one: Galvin observes that \emph{every}
+symmetric correspondence can be drawn this way. The first picture gives
+special correspondences. Her thesis asks how to recognize the special
+ones inside the general picture. As in Haynes's thesis the method is to
+count: count the shape numbers of the special family, count those of the
+general family, and look for as many conditions as the difference.
+
+\subsection{What is in this part}
+
+Section~\ref{sec:plane} explains the second picture from scratch. It
+amounts to recording a pair of numbers by its sum and its product.
+Section~\ref{sec:poncelet} uses it to redraw Haynes's correspondences,
+which turn out to be configurations of polygons known since Poncelet.
+Section~\ref{sec:first} sets up the first picture and tries it on the
+curves of Part~I. Sections~\ref{sec:p1}--\ref{sec:p3} take Galvin's three
+problems in turn. Section~\ref{sec:together} puts the two theses side by
+side. References to ``Part~I'' are to the companion document on Haynes's
+thesis; the deltoid $\T$, the lima\c{c}on, the class, and the lemmas on
+double roots are used as they were introduced there.
+
+\section{The sum--product plane}\label{sec:plane}
+
+\subsection{A pair of numbers is a point}
+
+A puzzle: two numbers have sum 5 and product 6; what are they? They are
+the roots of $\lambda^2-5\lambda+6$, namely 2 and 3. The sum and the
+product do not say which number is ``first,'' and that is exactly right
+for us: a symmetric correspondence is a set of \emph{unordered} pairs.
+
+\begin{definition}
+The \emph{sum--product plane} is the plane with coordinates
+\[
+\sigma_1=\lambda+\mu,\qquad \sigma_2=\lambda\mu .
+\]
+The unordered pair $\{\lambda,\mu\}$ is the point $(\sigma_1,\sigma_2)$,
+and the pair is recovered from the point as the roots of
+$x^2-\sigma_1x+\sigma_2$. To allow $\lambda$ or $\mu$ to be $\infty$ we
+use the projective plane, with homogeneous coordinates
+$(s_0:s_1:s_2)=(1:\sigma_1:\sigma_2)$.
+\end{definition}
+
+\begin{example}
+The pair $\{2,3\}$ is the point $(5,6)$. The pair $\{-1,2\}$ is $(1,-2)$.
+The pair $\{i,-i\}$ is $(0,1)$: a real point of the plane can stand for a
+pair of conjugate complex numbers.
+\end{example}
+
+\subsection{The parabola of equal pairs}
+
+Where are the pairs $\{\lambda,\lambda\}$ of two equal numbers? They have
+$\sigma_1=2\lambda$, $\sigma_2=\lambda^2$, so they lie on the parabola
+\[
+\D:\qquad \sigma_2=\tfrac14\sigma_1^2 .
+\]
+This is the discriminant of the quadratic formula in disguise:
+$x^2-\sigma_1x+\sigma_2$ has a double root when $\sigma_1^2-4\sigma_2=0$.
+Below the parabola the two roots are real and different; above it they
+are complex. Galvin, following Meyer, calls $\D$ the \emph{norm-conic}.
+We write ``the point $\lambda$ of $\D$'' for the point
+$\{\lambda,\lambda\}$.
+
+\begin{lemma}\label{lem:tangent}
+The pairs that contain a given number $\lambda$ form a line: the tangent
+to $\D$ at the point $\lambda$. Its equation is
+$\sigma_2=\lambda\sigma_1-\lambda^2$.
+\end{lemma}
+
+\begin{proof}
+If the pair is $\{\lambda,\mu\}$ then $\sigma_2=\lambda\mu=
+\lambda(\sigma_1-\lambda)$, a line. It meets $\D$ only when $\mu=\lambda$,
+so it is a tangent.
+\end{proof}
+
+Consequently the point $\{\lambda,\mu\}$ is where the tangents to $\D$ at
+$\lambda$ and at $\mu$ cross (Figure~\ref{fig:plane}). This is the modern
+reading of Galvin's second picture: \emph{the plane of the conic is the
+plane of all pairs of its points.}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.62]
+\clip (-5,-3.4) rectangle (6.2,5.4);
+\draw[->,gray] (-5,0) -- (6,0) node[below left] {$\sigma_1$};
+\draw[->,gray] (0,-3.4) -- (0,5.2) node[below right] {$\sigma_2$};
+\draw[thick,domain=-4.6:4.6,samples=80,variable=\x] plot ({\x},{\x*\x/4});
+\draw (-4,3) -- (2.4,-3.4);
+\draw (0.3,-3.4) -- (4.6,5.2);
+\fill (1,-2) circle (2.6pt) node[right=3pt] {$\{-1,2\}$};
+\fill (-2,1) circle (2.6pt) node[left=2pt] {$\lambda=-1$};
+\fill (4,4) circle (2.6pt) node[right=2pt] {$\lambda=2$};
+\node at (-3.6,4.4) {$\D$};
+\end{tikzpicture}
+\caption{The sum--product plane. The parabola $\D$ holds the equal pairs.
+The point $(1,-2)$ is the pair $\{-1,2\}$; it is where the tangents to
+$\D$ at $\lambda=-1$ and $\lambda=2$ cross.}
+\label{fig:plane}
+\end{figure}
+
+\subsection{A correspondence is a curve}
+
+A symmetric correspondence in which each point has $n$ correspondents is
+given by an equation $F(\lambda,\mu)=0$ that is unchanged when $\lambda$
+and $\mu$ are exchanged and has degree $n$ in each. A basic theorem of
+algebra says that a symmetric polynomial in $\lambda,\mu$ is a polynomial
+in $\lambda+\mu$ and $\lambda\mu$. So $F(\lambda,\mu)=
+K(\sigma_1,\sigma_2)$, and one checks that $K$ has degree $n$.
+
+\begin{theorem}[Galvin's general picture]\label{thm:curve}
+Symmetric correspondences $C_{n,n}$ on a line are the same thing as plane
+curves $K$ of order $n$ in the sum--product plane. The correspondents of
+$\lambda$ are found by drawing the tangent to $\D$ at $\lambda$; it meets
+$K$ in $n$ points $\{\lambda,\mu_1\},\dots,\{\lambda,\mu_n\}$.
+\end{theorem}
+
+\begin{example}\label{ex:curves2}
+\begin{enumerate}[label=(\alph*)]
+\item The mirror $\mu=-\lambda$ is $\sigma_1=0$, a line. Every line
+$a\sigma_2+b\sigma_1+c=0$ is a pairing $a\lambda\mu+b(\lambda+\mu)+c=0$:
+an involution of pairs. A line meets the parabola twice, which is the
+statement that an involution of pairs has two double elements.
+\item The correspondence $\lambda^2+\lambda\mu+\mu^2=3$ of Part~I is
+$\sigma_1^2-\sigma_2=3$: a second parabola.
+\item The correspondence set up on the deltoid by the running line $L_0$
+of Part~I is the conic
+$3\sigma_1^2-\sigma_1\sigma_2+\sigma_2^2-3\sigma_1-3\sigma_2+3=0$.
+\end{enumerate}
+\end{example}
+
+Two features of a correspondence can be read from the picture at once.
+\begin{itemize}
+\item A point $\lambda$ that is its own correspondent is a point where $K$
+meets $\D$. There are $2n$ of them.
+\item A point $\lambda$ with two equal correspondents is one whose tangent
+to $\D$ is also tangent to $K$. Galvin calls these the \emph{common
+lines} of the conic and the curve. There are $2\times(\text{class of }K)$
+of them.
+\end{itemize}
+Galvin's whole method is to compare these two lists for the special
+correspondences and for the general ones.
+
+\subsection{Counting}
+
+A projectivity of $\lambda$ moves the pairs around, and so moves the
+plane. It carries $\D$ to itself and lines to lines. Conversely every
+projective change of the plane that preserves the conic comes from a
+projectivity of $\lambda$. There are 3 constants in such a change.
+
+A plane curve of order $n$ has $\tfrac12n(n+3)$ constants (Part~I). So
+\emph{the general symmetric $C_{n,n}$ has
+\[
+\tfrac12n(n+3)-3
+\]
+shape numbers.} This is the count Haynes quotes from Galvin on her first
+page. For $n=1,2,3,4$ it gives $-1,2,6,11$. The $-1$ is the same $-1$ we
+met in Part~I for involutions of pairs, found there by a quite different
+count. The $6$ and the $11$ are the numbers Galvin uses.
+
+\begin{exercise}
+Which pair is the point $(4,5)$? Which curve in the plane is the
+correspondence $\mu=1/\lambda$?
+\end{exercise}
+\begin{exercise}
+Show that the tangents to $\D$ from the point $(\sigma_1,\sigma_2)$ touch
+it at the two roots of $x^2-\sigma_1x+\sigma_2$.
+\end{exercise}
+
+\section{Haynes's correspondences in the plane: Poncelet's polygons}
+\label{sec:poncelet}
+
+\subsection{Triangles}
+
+Haynes's correspondences come from involutions (Part~I): the line is
+divided into sets of $\rho$ points, and two points correspond when they
+are in the same set. What does that look like in the sum--product plane?
+
+Take a set $\{\lambda_1,\lambda_2,\lambda_3\}$ of an involution of
+triples. Each $\lambda_i$ gives a tangent line to $\D$. Three lines make
+a triangle. Its vertices are the points $\{\lambda_i,\lambda_j\}$, and
+each of these is a pair of correspondents, so it lies on $K$. Hence:
+
+\begin{quote}
+\emph{Each set of the involution is a triangle whose sides touch $\D$ and
+whose vertices lie on $K$.}
+\end{quote}
+
+As the set varies, the triangle turns, always touching $\D$ and always
+inscribed in $K$ (Figure~\ref{fig:poncelet}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0]
+\clip (-4.3,-3.6) rectangle (4.6,3.9);
+\draw[thick,domain=-4:4,samples=80,variable=\x] plot ({\x},{\x*\x/4});
+\draw[thick,domain=-2.6:2.6,samples=80,variable=\x] plot ({\x},{\x*\x-3});
+\draw[gray,very thin] (-4,3.781) -- (1,-3.879);
+\draw[gray,very thin] (-4.3,1.372) -- (4.6,-1.717);
+\draw[gray,very thin] (-0.2,-3.907) -- (4,3.985);
+\draw[very thick] (-1.879,0.532) -- (0.347,-2.879) -- (1.532,-0.652) -- cycle;
+\fill (-1.879,0.532) circle (2.4pt) (0.347,-2.879) circle (2.4pt)
+ (1.532,-0.652) circle (2.4pt);
+\draw[thick,dashed] (-1.732,0) -- (1.732,0) -- (0,-3) -- cycle;
+\fill[white] (-1.732,0) circle (2.4pt) (1.732,0) circle (2.4pt) (0,-3) circle (2.4pt);
+\draw (-1.732,0) circle (2.4pt) (1.732,0) circle (2.4pt) (0,-3) circle (2.4pt);
+\node at (-3.7,2.9) {$\D$};
+\node at (2.85,3.4) {$K$};
+\end{tikzpicture}
+\caption{The involution $\lambda^3-3\lambda=k$ in the sum--product plane.
+$K$ is the parabola $\sigma_2=\sigma_1^2-3$. The solid triangle is the
+set for $k=1$ and the dashed one the set for $k=0$. Each has its vertices
+on $K$, and its sides, extended, are tangent to $\D$ (shown in gray for
+the solid triangle).}
+\label{fig:poncelet}
+\end{figure}
+
+This is a famous situation. \emph{Poncelet's theorem} (1822) says: if one
+triangle can be drawn with its sides touching a conic $\D$ and its
+vertices on a conic $K$, then infinitely many can, one starting from each
+point of $K$. Haynes's correspondences $C_2$ are exactly the pairs of
+conics for which this happens.
+
+\begin{example}
+In Figure~\ref{fig:poncelet} the roots of $\lambda^3-3\lambda-k$ have
+$\lambda_1+\lambda_2+\lambda_3=0$ and
+$\lambda_1\lambda_2+\lambda_1\lambda_3+\lambda_2\lambda_3=-3$. So the
+vertex $\{\lambda_1,\lambda_2\}$ has $\sigma_1=-\lambda_3$ and
+$\sigma_2=\lambda_3^2-3$: it is on $\sigma_2=\sigma_1^2-3$ whatever $k$
+is.
+\end{example}
+
+\subsection{Counting again}
+
+A general conic $K$ gives a general $C_{2,2}$, with 2 shape numbers
+(Section~\ref{sec:plane}). An involution of triples has 1 (Part~I). So
+the conics that carry Poncelet triangles satisfy one condition. For a
+conic that does not satisfy it, the chain
+$\lambda\to\mu\to\nu\to\cdots$ of successive correspondents does not close
+up after three steps, and the correspondence is not an involution.
+
+The number $t$ of Part~I, the complete invariant of an involution of
+triples, is therefore the shape of a Poncelet pair of conics.
+
+\subsection{More sides}
+
+Nothing changes for larger sets. A set of $\rho$ points gives $\rho$
+tangents to $\D$, which cross in $\tfrac12\rho(\rho-1)$ points, and all
+of these lie on $K$. The curve $K$ has order $\rho-1$.
+
+\begin{proposition}
+An involution of sets of $\rho$ points is a curve of order $\rho-1$ in the
+sum--product plane that passes through all the crossing points of
+infinitely many $\rho$-sided polygons of tangents to $\D$.
+\end{proposition}
+
+So Haynes's first three cases live on conics $K$, her fourth on a cubic
+and her fifth on a quartic. A general curve of order $\rho-1$ has
+$\tfrac12(\rho-1)(\rho+2)-3$ shape numbers and an involution has
+$2\rho-5$; for $\rho=3,4,5$ that is $2,6,11$ against $1,3,5$. The curves
+that carry polygons are rare, and Haynes's special pencils of Part~I are
+rarer still.
+
+\begin{exercise}
+Check that the three vertices of the dashed triangle in
+Figure~\ref{fig:poncelet} are $(\pm\sqrt3,0)$ and $(0,-3)$, and that they
+lie on $K$.
+\end{exercise}
+
+\section{Galvin's first picture: points in line along a tangent}
+\label{sec:first}
+
+\subsection{The correspondence}
+
+\begin{definition}
+Let $R$ be a rational curve of order $m\ge4$. Two points $\lambda',
+\lambda''$ of $R$ are \emph{correspondents} when the line through them is
+tangent to $R$ at a third point.
+\end{definition}
+
+How many correspondents does a point $\lambda'$ have? From $\lambda'$
+there are $\nu$ tangents, where $\nu$ is the class. The tangent at
+$\lambda'$ itself counts for two of them (Part~I). The other $\nu-2$
+touch $R$ elsewhere, and each crosses $R$ in $m-3$ further points
+besides $\lambda'$ and the point of contact (which uses up two
+intersections). So
+\[
+r=(\nu-2)(m-3).
+\]
+
+\begin{center}
+\begin{tabular}{lcccl}
+\toprule
+curve & $m$ & $\nu$ & $r$ & the curve $K$\\
+\midrule
+deltoid & 4 & 3 & 1 & a line\\
+lima\c{c}on & 4 & 4 & 2 & a conic\\
+quartic with one cusp, two nodes & 4 & 5 & 3 & a cubic\\
+quartic with three nodes (figure eight) & 4 & 6 & 4 & a quartic\\
+quintic with four cusps & 5 & 4 & 4 & a quartic\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The last three rows are Galvin's three problems.
+
+\subsection{For a quartic, \texorpdfstring{$K$}{K} is traced by the point of contact}
+
+On a quartic, a tangent line crosses the curve in exactly two more
+points. So each point of contact $\mu$ produces one pair
+$\{\lambda',\lambda''\}$, one point of the sum--product plane. As $\mu$
+runs along $R$, that point traces $K$.
+
+\begin{proposition}\label{prop:rational}
+For a rational quartic of class $\nu$, the curve $K$ of Galvin's
+correspondence is a rational curve of order $\nu-2$, parametrized by the
+point of contact $\mu$.
+\end{proposition}
+
+To compute it: substitute the parametrization into the equation of the
+tangent at $\mu$. The result is a quartic in $\lambda$ with the double
+root $\mu$. Divide by $(\lambda-\mu)^2$. The quadratic that is left is
+$\lambda^2-\sigma_1\lambda+\sigma_2$ up to a factor, and it gives
+$\sigma_1,\sigma_2$ as functions of $\mu$.
+
+\begin{example}[the deltoid]\label{ex:deltoid}
+For $\T$ the quadratic left over is $\lambda^2+2(\mu-1)\lambda-\mu$. So
+$\sigma_1=2-2\mu$ and $\sigma_2=-\mu$, and $K$ is the line
+\[
+\sigma_1-2\sigma_2=2 .
+\]
+Galvin's correspondence on the deltoid is an involution of pairs: every
+point has one partner, the other end of the tangent segment. (It is a
+classical property of the deltoid that this segment has the same length
+for every tangent.) The line meets $\D$ where $\lambda^2-\lambda+1=0$:
+the two points of contact of the double tangent of $\T$.
+\end{example}
+
+\begin{example}[the lima\c{c}on]\label{ex:limacon}
+For the lima\c{c}on of Part~I, with constant $\alpha=-2b/a$, $K$ is the
+conic
+\[
+\sigma_1^2-\alpha\sigma_1\sigma_2-\alpha\sigma_1+(\alpha^2-4)\sigma_2=0 .
+\]
+It meets $\D$ at $\lambda=0$ and $\lambda=\infty$, the two cusps, and
+where $2\lambda^2-\alpha\lambda+2=0$. On the real curve
+$\lambda=e^{i\theta}$ that is $\cos\theta=\alpha/4=-b/(2a)$. Those are the
+two points where a dimpled lima\c{c}on rests against its double tangent,
+as one finds in calculus by minimizing $x=r\cos\theta$.
+\end{example}
+
+\begin{example}[the figure eight]\label{ex:eight}
+The lemniscate $(x^2+y^2)^2=x^2-y^2$ is the rational quartic
+$(\lambda+\lambda^3:\ \lambda-\lambda^3:\ 1+\lambda^4)$. It has three
+nodes: the visible one at the center and two that are not real. Its class
+is 6, and $K$ is the quartic
+\[
+(\sigma_2^2+1)^2=4\,\sigma_1^2\sigma_2 .
+\]
+The points $\lambda',\lambda''$ of Figure~\ref{fig:lemniscate} satisfy
+this equation.
+\end{example}
+
+\subsection{A dictionary}
+
+Galvin's method rests on translating features of $R$ into features of the
+pair $(\D,K)$. Here is the dictionary for a quartic $R$.
+
+\begin{center}
+\begin{tabular}{p{2.9in}p{3.1in}}
+\toprule
+on the quartic $R$ & in the sum--product plane\\
+\midrule
+a point of contact of a double tangent & a point where $K$ meets $\D$\\
+a cusp & a double point of $K$ lying on $\D$\\
+the crossing point of an inflexional tangent & a common line of $\D$ and
+$K$\\
+a nodal parameter & a common line of $\D$ and $K$\\
+the two parameters $\lambda_1,\lambda_1'$ of a node & the two common lines
+cross at a point of $K$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The reasons are short. If $\lambda$ is a point of contact of a double
+tangent, the tangent at the \emph{other} point of contact crosses $R$
+twice at $\lambda$, so $\lambda$ corresponds to itself. If $\lambda$ is
+where an inflexional tangent crosses $R$ again, that tangent counts twice
+among the tangents from $\lambda$ and gives the same correspondent twice.
+At a node, any line through the node meets $R$ at both $\lambda_1$ and
+$\lambda_1'$; when such a line is tangent to $R$ elsewhere, the pair
+$\{\lambda_1,\lambda_1'\}$ lies on $K$.
+
+The last remark tells us more. The number of tangents from a node that
+touch $R$ elsewhere is $\nu-4$. So:
+\begin{itemize}
+\item for class 4 (the lima\c{c}on) there are none, and
+$\{\lambda_1,\lambda_1'\}$ is not on $K$;
+\item for class 5 there is one, and $K$ passes once through
+$\{\lambda_1,\lambda_1'\}$;
+\item for class 6 there are two, and $K$ passes twice through
+$\{\lambda_1,\lambda_1'\}$: it has a node there.
+\end{itemize}
+This one observation is behind both of Galvin's theorems.
+
+\begin{exercise}
+Verify Example~\ref{ex:deltoid}, starting from the line equation
+$u=(1,-\mu^3,(\mu-1)^3)$ of $\T$.
+\end{exercise}
+\begin{exercise}
+For the cardioid ($\alpha=-2$) the conic of Example~\ref{ex:limacon}
+breaks into two lines. Find them. Why must this happen? (The cardioid is a
+deltoid in disguise.)
+\end{exercise}
+
+\section{Galvin's first problem: the cubic correspondence}\label{sec:p1}
+
+\subsection{The two counts}
+
+The special correspondence is the $C_{3,3}$ on a quartic $Q$ with one
+cusp and two nodes: the curve of Haynes's third and fifth cases. It has 2
+shape numbers. The general $C_{3,3}$ is a cubic $K$ in the sum--product
+plane, with 6. So \emph{four conditions} must pick out the special ones.
+
+Galvin uses the form of $Q$ due to Sister Mary de Lellis Gough,
+\[
+x_1=\lambda^2(\lambda^2-2a\lambda+c),\quad
+x_2=\lambda^2(\lambda^2-2b\lambda+c),\quad
+x_3=(\lambda^2-2a\lambda+c)(\lambda^2-2b\lambda+c).
+\]
+The cusp is at $\lambda=0$. One node has the parameters given by
+$\lambda^2-2a\lambda+c=0$ and the other those given by
+$\lambda^2-2b\lambda+c=0$. Gough had found the correspondence:
+\[
+c^3\sigma_1^2+3c^2\sigma_1^2\sigma_2-4c(a+b)\sigma_1\sigma_2^2
+-4c^2(a+b)\sigma_1\sigma_2+4c\bigl((a+b)^2-c\bigr)\sigma_2^2
+-4\bigl((a-b)^2-c\bigr)\sigma_2^3=0 .
+\]
+
+\begin{example}[the running quartic]\label{ex:Q0}
+Take $a=\tfrac52$, $b=\tfrac72$, $c=6$, and call the curve $Q_0$. Its
+nodes have the parameters $\{2,3\}$ and $\{1,6\}$. After division by 4
+the cubic is
+\[
+K_0:\quad 54\sigma_1^2-216\sigma_1\sigma_2+180\sigma_2^2
++27\sigma_1^2\sigma_2-36\sigma_1\sigma_2^2+5\sigma_2^3=0 .
+\]
+\end{example}
+
+\subsection{Reading the cubic}
+
+Everything in the dictionary can be seen in $K_0$.
+
+\emph{The cusp.} $K_0$ has no constant term and no terms of degree 1, so
+it has a double point at $(0,0)$, the pair $\{0,0\}$. That point is on
+$\D$. The terms of degree 2 have two different factors, so it is a node of
+$K_0$. In general: \emph{the cubic has a node on the conic.} A cubic with
+a double point has class 4.
+
+\emph{The double tangents.} Putting $\sigma_1=2\lambda$,
+$\sigma_2=\lambda^2$ gives the meetings of $K_0$ with $\D$:
+\[
+\lambda^2\,(5\lambda^4-72\lambda^3+288\lambda^2-432\lambda+216).
+\]
+The factor $\lambda^2$ is the node. The quartic factor is the polynomial
+of the four points of contact of the two double tangents of $Q_0$,
+computed independently from the curve.
+
+\emph{The common lines.} The values of $\lambda$ with two equal
+correspondents are the roots of
+\[
+\lambda^4\,(\lambda-1)(\lambda-2)(\lambda-3)(\lambda-6)\,
+(7\lambda^4-40\lambda^3+72\lambda^2-48\lambda+8).
+\]
+The four linear factors are the four nodal parameters. The last factor
+gives the four points where the inflexional tangents of $Q_0$ cross the
+curve again. That is $4+4=8$ common lines, as it should be for a conic
+(class 2) and a curve of class 4. (The factor $\lambda^4$ belongs to the
+node of $K_0$ on $\D$.)
+
+\emph{The nodes of the quartic.} The pairs $\{2,3\}$ and $\{1,6\}$ are the
+points $(5,6)$ and $(7,6)$. Both lie on $K_0$. So for each node, the two
+common lines belonging to its two parameters cross on the cubic.
+
+\subsection{Galvin's theorem, and its converse}
+
+\begin{theorem}[Galvin, Theorem I]\label{thm:G1}
+If a conic--cubic system gives the correspondence of a quartic with one
+cusp and two nodes, then
+\begin{enumerate}[label=(\alph*)]
+\item the cubic has a node on the conic, and
+\item two pairs of common lines of the conic and the cubic cross on the
+cubic.
+\end{enumerate}
+\end{theorem}
+
+Condition (a) is two conditions: one for the cubic to have a node, one
+for the node to be on the conic. Condition (b) is two more, one for each
+pair. That makes the four that the count asked for.
+
+Galvin states the theorem with ``if'' the other way around: the system
+gives the special correspondence \emph{if} (a) and (b) hold. What her
+argument establishes is the statement above, that (a) and (b) are
+necessary.
+
+\begin{question}
+Are the four conditions independent? Are they sufficient?
+\end{question}
+
+Four conditions that are not independent would cut out too large a
+family, and then there would be conic--cubic systems satisfying (a) and
+(b) that do not come from any quartic. This can be tested. Write the
+conditions as polynomial equations in the ten coefficients of the cubic
+(together with the unknown positions of the node and of the common
+lines), and compute the rank of their derivatives at $K_0$.
+
+\begin{theorem}\label{thm:sharp}
+At the system $(\D,K_0)$ the four conditions of Theorem~\ref{thm:G1} are
+independent. The systems satisfying them near $(\D,K_0)$ form a family
+with exactly 2 shape numbers, and it coincides there with the family of
+correspondences of quartics with one cusp and two nodes.
+\end{theorem}
+
+So near a general example Galvin's ``if'' is correct as she wrote it:
+every nearby conic--cubic system with properties (a) and (b) comes from
+such a quartic. The computation is exact, but it is made at one point,
+and it does not exclude other, separate families of conic--cubic systems
+with the same two properties. Whether there are any is open.
+
+\begin{exercise}
+Verify that $(5,6)$ and $(7,6)$ lie on $K_0$.
+\end{exercise}
+\begin{exercise}
+For $\lambda=2$ the correspondents are the roots of a cubic in $\mu$.
+Find it from $K_0$ and check that it has the simple root $3$ and a double
+root. (The double root is $\tfrac65$.)
+\end{exercise}
+
+\section{Galvin's second problem: the quartic with three nodes}
+\label{sec:p2}
+
+\subsection{The two counts}
+
+A rational quartic $R$ with three nodes has class 6, and its
+correspondence is a $C_{4,4}$. It has $14-3-8=3$ shape numbers. The
+general $C_{4,4}$ is a quartic $K$ in the sum--product plane, with 11.
+\emph{Eight conditions} are needed.
+
+\subsection{What the dictionary predicts}
+
+By Proposition~\ref{prop:rational}, $K$ is a rational quartic. A rational
+quartic has three double points. By the last entry of the dictionary we
+know where they are: at the three pairs $\{\lambda_1,\lambda_1'\}$ of
+nodal parameters of $R$, and they are nodes. Moreover each nodal
+parameter gives a common line. So at each node of $K$, both tangents
+drawn from that node to the conic are tangent to $K$ as well.
+
+\begin{example}
+Take the three-nodal quartic whose nodes have the parameters $\{1,4\}$,
+$\{-1,2\}$, $\{-3,5\}$ (it is $x_1=q_2q_3$, $x_2=q_1q_3$, $x_3=q_1q_2$
+with $q_1=(\lambda-1)(\lambda-4)$ and so on). Computing $K$ one finds a
+quartic that is singular at exactly the three points
+$(5,4)$, $(1,-2)$, $(2,-15)$, which are those pairs. On the tangent to
+$\D$ at $\lambda=1$, with $\sigma_1=t$, the equation of $K$ becomes
+\[
+64\,(t-5)^2\,(17t+24)^2 .
+\]
+The first square is the node $(5,4)$. The second says that the line is
+tangent to $K$ at one more point. The same happens at the other five
+nodal parameters.
+\end{example}
+
+\subsection{Galvin's theorem}
+
+Three nodes are three conditions. Requiring the two tangents from each
+node to the conic to touch $K$ looks like six more, which would make
+nine, one too many. Galvin resolves this with a classical theorem, which
+she also proves: \emph{the six tangents drawn to a three-nodal quartic
+from its nodes all touch one conic.} A conic is determined by five lines.
+So once five of the six lines touch $\D$, the sixth does too, and the
+conditions number $3+5=8$.
+
+\begin{theorem}[Galvin, Theorem II]
+The correspondence of a conic--quartic system is that of a three-nodal
+quartic if the quartic $K$ is itself three-nodal and the conic is the one
+touched by the six tangents drawn to $K$ from its nodes.
+\end{theorem}
+
+Here a count supports the ``if.'' Three-nodal quartics $K$, each with its
+own conic, form a family with $11-8=3$ shape numbers, and the
+correspondences of three-nodal quartics $R$ form a family with 3 shape
+numbers inside it. A three-parameter family inside an irreducible
+three-parameter family fills it up, apart from exceptional members. This
+assumes that different curves $R$ give different correspondences, which
+we have not checked.
+
+\begin{example}[the figure eight again]
+For the lemniscate, $K$ is $(\sigma_2^2+1)^2=4\sigma_1^2\sigma_2$
+(Example~\ref{ex:eight}). The node at the center of the figure eight has
+the parameters $0$ and $\infty$. The pair $\{0,\infty\}$ is the point at
+infinity in the direction of the $\sigma_1$-axis, and $K$ has a double
+point there.
+\end{example}
+
+There is a pleasant symmetry in this problem. The curve $R$ is a
+three-nodal quartic, and so is the curve $K$ that draws its
+correspondence. Galvin's construction turns a three-nodal quartic into
+another one.
+
+\begin{exercise}
+Verify that the lemniscate's parametrization satisfies
+$(x^2+y^2)^2=x^2-y^2$.
+\end{exercise}
+
+\section{Galvin's third problem: the quintic with four cusps}
+\label{sec:p3}
+
+\subsection{Turning the first problem inside out}
+
+The last curve is a rational quintic with four cusps. Galvin notes that
+it is the dual of the quartic $Q$ of the first problem: the Pl\"ucker
+numbers of one are those of the other read backwards. The quintic is the
+string-art picture of $Q$, with each tangent line of $Q$ turned into a
+point.
+
+Under this exchange ``two points of the quintic are in line with a third,
+along a tangent'' becomes a statement about $Q$:
+
+\begin{quote}
+\emph{Two points $\lambda',\lambda''$ of $Q$ correspond when the tangents
+at them cross at a point of $Q$.}
+\end{quote}
+
+Compare Haynes: her points correspond when their tangents cross on a line
+$L$. In Galvin's third problem the tangents cross on the curve itself.
+The same quartic $Q$ thus carries a $C_{3,3}$ (points in line along a
+tangent) and a $C_{4,4}$ (tangents crossing on the curve), and the two are
+dual to each other.
+
+The count: the quintic has 2 shape numbers, like $Q$; the general
+$C_{4,4}$ has 11. \emph{Nine conditions} are needed.
+
+\subsection{The quartic \texorpdfstring{$K$}{K}}
+
+A tangent to the quintic crosses it in three more points, which make
+three pairs. So $K$ is no longer traced once by the point of contact, and
+it need not be rational. Galvin computes its equation by elimination. In
+her notation, with $(x_0:x_1:x_2)=(1:\sigma_1:\sigma_2)$, it is
+\begin{align*}
+\bigl[&-c(4ab+c)x_1^2+4(a+b)(ab+c)x_1x_2-(4a^2+4ab+4b^2-c)x_2^2
++4c^2(a+b)x_0x_1\\
+&-2c(2a^2+2ab+2b^2+c)x_0x_2-3c^3x_0^2\bigr]\cdot
+\bigl[cx_1^2-x_2^2-2cx_0x_2-c^2x_0^2\bigr]\\
+&-\bigl[-2(ab+c)x_1x_2+2(a+b)x_2^2+2c(a+b)x_0x_2\bigr]^2=0 .
+\end{align*}
+
+\begin{example}
+For the dual of the running quartic $Q_0$ ($a=\tfrac52$, $b=\tfrac72$,
+$c=6$), $K$ meets $\D$ where
+\[
+(\lambda-1)(\lambda-2)(\lambda-3)(\lambda-6)\,
+(41\lambda^4-216\lambda^3+216\lambda^2+432\lambda-648)=0 .
+\]
+The first four roots are the nodal parameters of $Q_0$; on the quintic
+they are the points of contact of its two double tangents. The quartic
+factor is the polynomial of the four inflexions of $Q_0$; on the quintic
+they are its four cusps. This is the list Galvin gives.
+\end{example}
+
+\subsection{The cusp of \texorpdfstring{$K$}{K}}
+
+The quintic has one inflexion (dual to the cusp of $Q$). Galvin argues
+from the dictionary that the two points where the inflexional tangent
+crosses the quintic again must give a double point of $K$, and then asks
+whether it is a node or a cusp. She gives two arguments for a cusp: a
+count of common lines that only works if the class of $K$ is 9, and a
+direct computation showing that $K$ has a cusp at $(-1:0:c)$, the pair
+$\{\sqrt c,-\sqrt c\}$.
+
+\begin{example}
+For the dual of $Q_0$ the quartic $K$ has exactly one singular point,
+$(\sigma_1,\sigma_2)=(0,-6)$, and near it the lowest terms of its
+equation are a perfect square, $(59\sigma_1-24(\sigma_2+6))^2$. So it is a
+cusp, and there are no other double points.
+\end{example}
+
+So here $K$ is a quartic with one cusp and nothing else. Such a curve is
+not rational. This is the real difference from the first two problems,
+where $K$ was traced by a single parameter.
+
+\subsection{Twenty-four conditions for nine}
+
+Translating each special feature of the quintic through the dictionary,
+Galvin collects the conditions they impose on the pair $(\D,K)$: eight
+from the four cusps, eight from the two double tangents, two from the two
+nodes, six from the inflexion. That is 24, where the count allows only 9.
+She writes: ``Evidently, not all the conditions here listed are
+independent. The problem of determining the relations existing among them
+has, however, not been undertaken in this paper.''
+
+The thesis ends there. What we can add is a precise description of the
+family she was trying to characterize: it consists of the quartics $K$
+drawn by the rule ``tangents to $Q$ crossing on $Q$,'' each a quartic with
+a single cusp, meeting $\D$ at the nodal parameters and the inflexions of
+$Q$. Which nine of her conditions suffice, in the sense of
+Theorem~\ref{thm:sharp}, could be settled by the same kind of rank
+computation. We have not carried it out.
+
+\section{The two theses together}\label{sec:together}
+
+\begin{center}
+\begin{tabular}{p{1.3in}p{2.3in}p{2.3in}}
+\toprule
+ & Haynes (1943) & Galvin (1938)\\
+\midrule
+two points correspond when & the tangents at them cross on a line $L$ &
+they are in line along a tangent; or, dually, the tangents at them cross
+on the curve\\
+algebra & a pencil of binary forms & a symmetric equation
+$F(\lambda,\mu)=0$\\
+in the sum--product plane & a curve carrying Poncelet polygons & a curve
+traced by the point of contact (for quartics)\\
+general family & all pencils: $2\rho-5$ shape numbers & all plane curves:
+$\tfrac12n(n+3)-3$\\
+method & invariants and combinants & coincidences: meetings and common
+lines of $\D$ and $K$\\
+left open & the hidden equation of the fifth case & the nine conditions of
+the third problem\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Both theses have the same shape. A special family of correspondences is
+produced by a geometric construction; a general family contains it; the
+difference in the number of shape numbers predicts how many conditions
+separate them; and the work is to find those conditions and to say what
+they mean. Haynes's ``two ways to count'' and Galvin's ``two geometrical
+representations'' are the same idea.
+
+They also share a curve. The quartic with one cusp and two nodes is
+Galvin's first and (dually) third problem, and it is Haynes's third and
+fifth case. In Haynes's fifth case the tangents cross on a general line;
+in Galvin's third problem they cross on the quartic itself.
+
+\subsection*{Open problems}
+
+\begin{enumerate}
+\item Are there conic--cubic systems satisfying (a) and (b) of
+Theorem~\ref{thm:G1} that do not come from a quartic?
+\item Find nine independent conditions for Galvin's third problem.
+\item Express Haynes's invariant $t$ in terms of the two conics $\D$ and
+$K$ of a Poncelet pair.
+\item Describe Haynes's hidden equations (her fourth and fifth cases) as
+properties of the cubic and quartic curves $K$ that carry polygons with
+four and five sides.
+\item Replace the line $L$ of Haynes and the curve itself of Galvin by an
+arbitrary curve on which the tangents are to cross, and carry out the two
+counts.
+\end{enumerate}
+
+\section{Glossary}\label{sec:glossary}
+
+\begin{description}[style=nextline,itemsep=4pt]
+\item[Class] The number of tangent lines to a curve through a general
+point of the plane. A conic has class 2, a cubic with a node has class 4,
+and a quartic with three nodes has class 6. Each node lowers the class of
+a curve by two and each cusp by three.
+\item[Common line] A line that is tangent to both the conic $\D$ and the
+curve $K$. If it touches $\D$ at $\lambda$, then two of the correspondents
+of $\lambda$ are equal. A conic and a curve of class $k$ have $2k$ common
+lines.
+\item[Correspondence] A rule assigning to each point of a line or a
+rational curve a finite set of points of the same line or curve. It is
+symmetric when the rule works both ways. Galvin's $C_{n,n}$ is a
+symmetric correspondence in which each point has $n$ correspondents; it is
+Haynes's $C_n$.
+\item[Involution] A division of the line into sets of $\rho$ points, the
+root sets of a pencil of polynomials. Two points correspond when they are
+in the same set. In the sum--product plane it is a curve of order
+$\rho-1$ carrying polygons with $\rho$ sides.
+\item[Lemniscate] The figure-eight curve $(x^2+y^2)^2=x^2-y^2$. It is a
+rational quartic with three nodes, of which only the central one is real,
+and it has class 6.
+\item[Norm-conic] The conic $\D$ of equal pairs $\{\lambda,\lambda\}$ in
+the sum--product plane; in affine coordinates the parabola
+$\sigma_2=\tfrac14\sigma_1^2$. Its tangent at $\lambda$ consists of all
+pairs containing $\lambda$.
+\item[Poncelet polygon] A polygon whose sides are tangent to one conic and
+whose vertices lie on another curve. Poncelet's theorem says that for two
+conics, if one such polygon exists then there are infinitely many. Each
+set of an involution is such a polygon in the sum--product plane.
+\item[Residual intersection] A point where a tangent line crosses the
+curve again, away from its point of contact. A tangent to a quartic has
+two, and a tangent to a quintic has three.
+\item[Shape number] Our name for what Haynes and Galvin call a projective
+constant: one of the numbers left over, in describing a configuration,
+after all changes of coordinates have been used up. A deltoid has none, a
+lima\c{c}on has one, and a general symmetric $C_{n,n}$ has
+$\tfrac12n(n+3)-3$.
+\item[Sum--product plane] The plane whose points are unordered pairs
+$\{\lambda,\mu\}$, with coordinates $\sigma_1=\lambda+\mu$ and
+$\sigma_2=\lambda\mu$. A symmetric correspondence becomes a curve in it.
+This is Galvin's conic picture: the pair $\{\lambda,\mu\}$ is where the
+tangents to the norm-conic at $\lambda$ and $\mu$ cross.
+\item[Symmetric polynomial] A polynomial in $\lambda,\mu$ that is
+unchanged when the two are exchanged. Every such polynomial can be
+written in terms of $\lambda+\mu$ and $\lambda\mu$; for example
+$\lambda^2+\mu^2=\sigma_1^2-2\sigma_2$.
+\item[Three-nodal quartic] A quartic curve with three nodes. It is
+rational and has class 6, four double tangents and six inflexions. The
+six tangents drawn to it from its nodes touch one conic.
+\end{description}
+
+\section{Notes on the text}\label{sec:notes}
+
+\emph{Where this guide departs from the thesis (as transcribed).}
+\begin{itemize}
+\item \emph{First problem.} The table of coefficients gives
+$a_{222}=-4c[(a-b)^2-c]$ and the displayed cubic has the same factor $c$;
+Gough's correspondence equation, printed just before, has
+$-4((a-b)^2-c)$, and that is the correct one. Several ``$+$'' signs are
+missing from the displayed general cubic, and ``$c^22x_1^2$'' should read
+$c^2x_1^2$. Theorem~I is stated here as a necessary condition, which is
+what the argument proves; Theorem~\ref{thm:sharp} is new.
+\item \emph{Third problem.} In the transcription the equation
+$\phi(\lambda,\lambda')=0$ has wrong exponents on $\lambda'$, the
+equation of $K$ lacks the factors $x_1^2$ and $x_0^2$ on its first and
+last terms of the first bracket, and one term has $2b$ for $2b^2$. The
+equation of $K$ as given in Section~\ref{sec:p3} was checked against a
+direct computation.
+\item \emph{Not in the thesis:} the affine sum--product coordinates and
+the parabola; Section~\ref{sec:poncelet}; the formula $r=(\nu-2)(m-3)$;
+Proposition~\ref{prop:rational}; the examples of the deltoid, the
+lima\c{c}on and the lemniscate; the remark that the number of branches of
+$K$ at a nodal pair is $\nu-4$; the dual reading ``tangents crossing on
+the curve''; and the statement that $K$ in the third problem has no
+double point other than its cusp.
+\end{itemize}
+
+\emph{Status of the mathematics.}
+\begin{itemize}
+\item Checked by exact computation on the stated examples: every claim in
+the ``Reading the cubic'' subsection; the three nodes of $K$ and the six
+tangents in the second problem; the meetings of $K$ with $\D$ and the
+single cusp in the third problem; Gough's equation and Galvin's equation
+of $K$ (the latter for two choices of $a,b,c$).
+\item Theorem~\ref{thm:sharp} is an exact rank computation at the single
+system $(\D,K_0)$: thirteen equations in nineteen unknowns have rank 13,
+and the family of Galvin's systems through that point has the same
+dimension as the solution set.
+\item Quoted without proof: the theorem on symmetric polynomials;
+Poncelet's theorem; the theorem on the six tangents of a three-nodal
+quartic.
+\item Argued by counting only: the ``if'' in Theorem~II.
+\item Proposition~\ref{prop:rational} and the dictionary are proved in
+the text for general curves; multiplicities in special positions were not
+examined.
+\end{itemize}
+
+\section*{Acknowledgments}
+
+This draft was written by Claude (Anthropic's Fable 5.2 model) on
+December~16, 2026, at the request of David Joyner, who chose the subject,
+the audience and the scope, and who supplied his \LaTeX\ transcription of
+the thesis (2024). Claude re-derived the computations, wrote the
+exposition and figures, and contributed the items listed as not in the
+thesis in Section~\ref{sec:notes}. The ten figures of the thesis were not
+available; the figures here are new.
+
+\begin{thebibliography}{9}
+\bibitem[Ga38]{Ga38} Sister C.~F.~Galvin, \emph{Two Geometrical
+Representations of the Symmetric Correspondence $C_{n,n}$, with Their
+Interrelations}, doctoral thesis, The Catholic University of America,
+1938.
+\bibitem[Go31]{Go31} Sister M.~de~Lellis Gough, \emph{On the Condition for
+the Existence of Triangles In-and-Circumscribed to Certain Types of the
+Rational Quartic Curve and Having a Common Side}, doctoral thesis, The
+Catholic University of America, 1931.
+\bibitem[Ha43]{Ha43} E.~L.~Haynes, \emph{Determination of Sets of
+Independent Conditions Characterizing Certain Special Cases of Symmetric
+Correspondences}, doctoral thesis, The Catholic University of America,
+1943.
+\bibitem[Hi20]{Hi20} H.~Hilton, \emph{Plane Algebraic Curves}, Oxford
+University Press, 1920.
+\bibitem[Me83]{Me83} W.~F.~Meyer, \emph{Apolarit\"at und rationale
+Curven}, Fues, T\"ubingen, 1883.
+\end{thebibliography}
+
+\end{document}
