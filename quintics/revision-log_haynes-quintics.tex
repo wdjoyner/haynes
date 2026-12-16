@@ -1,0 +1,422 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,enumitem,longtable}
+\usepackage[hidelinks]{hyperref}
+\title{Revision log\\[4pt]\large On a Question of Euphemia Lofton Haynes Concerning Pencils of Binary Quintics}
+\author{Claude (Anthropic), for David Joyner}
+\date{December 16, 2026}
+\begin{document}
+\maketitle
+
+\section{Drafts}
+
+\begin{tabular}{llp{3.3in}}
+\toprule
+Draft & Date & Contents\\
+\midrule
+Pre-draft report & Dec 16, 2026 & literature search, re-proof status, outline (approved by D.~Joyner)\\
+Draft 1 & Dec 16, 2026 & first complete draft, 22 pages\\
+Draft 2 & Dec 16, 2026 & literature review revised after reading Meyer and Marletta. No change to any theorem or proof\\
+Draft 3 & Dec 16, 2026 & written by ChatGPT (Astra) after refereeing Draft 2\\
+Draft 4 & Dec 16, 2026 & written by Claude from Draft 3, after the reports of Astra and Neon on Draft 2 and D.~Joyner's rulings. 27 pages\\
+\bottomrule
+\end{tabular}
+
+
+\section{Draft 4: what changed}
+
+\subsection{Inputs}
+Draft~3 (\LaTeX\ source only, by ChatGPT, called Astra). Astra's referee
+report on Draft~2. The referee report on Draft~2 by the AI referee called
+Neon. Both reports are in \texttt{referee-reports/}. Astra's script
+\texttt{verify\_draft3.py} and any revision notes for Draft~3 were not
+supplied, so Draft~4 does not refer to that script.
+
+\subsection{Rulings by David Joyner}
+\begin{enumerate}
+\item Notation and the literature review are subsections of the
+Introduction. The rule against renumbering is set aside for this change.
+A concordance is in Section~\ref{sec:conc}.
+\item The proof of the certificate must be clear and unambiguous.
+\item The glossary, the Acknowledgments and the summary table are to be
+repaired.
+\item Older drafts go in a subfolder.
+\end{enumerate}
+
+\subsection{Mathematics taken over from Draft 3 (Astra)}
+Each item was derived again and checked independently before it was
+kept.
+\begin{itemize}
+\item The determinant $\delta=\det C$ as a section of $\mathcal O(15)$.
+The exponent $20-5=15$ was derived again. This gives the upper bound
+$d\le15$ without the Harris--Tu formula and without Kleiman's theorem,
+and it gives the combinant explicitly. Level~1.
+\item The frame $k_1,k_2,k_3,e(s)$ and the bound
+$\deg\det C(s)\le15$. Checked by a new implementation: the row degrees
+are $2,2,2,1,2,2,1,2,1,0$, the degree is $15$, and the primitive part is
+the polynomial $G$ of the earlier drafts. Level~1.
+\item Irreducibility of $\mathcal H_5$. Level~1.
+\item The example with a branch of type $(0,2,4)$. All identities were
+checked exactly, by a new script in \texttt{scripts/}. Level~1.
+\item The treatment of the apolar curve (no base point, birational), and
+the shorter proof of (b)$\Rightarrow$(c) in the quintic theorem.
+Level~1.
+\end{itemize}
+
+\subsection{Changes made in Draft 4}
+\begin{enumerate}
+\item Section~7 reorganized. New subsection ``The determinant'' with
+Definition~7.6, Example~7.7 and Lemma~7.8. The certificate is now
+Lemma~7.9, Definition~7.10 and Proposition~7.11, with a proof that
+describes the mathematics and not the script. The Harris--Tu computation
+is a separate subsection, marked as not used in the proof.
+\item The statement of Theorem~7.3 now names the combinant $\delta$.
+\item Lemma~6.4(ii) is proved by hand, with Neon's formulas for
+$c_0,c_1,c_2$ (verified by expansion). The quintic theorem no longer
+depends on a machine computation.
+\item The points $[\tau_p]$ are shown to be distinct, after
+Definition~3.3 (Neon).
+\item In Proposition~4.3 the phrase ``$R$ is not a point'' is corrected.
+It should be ``not a line.'' The step to the parametrization is made
+explicit (Neon).
+\item Theorem~4.2(iii): the coprimality of the components of $u$ is now
+stated (Neon).
+\item The two quartic factors of the Jacobian in the running example are
+now $J_1,J_2$, and the forms completing the nets are $H_1,H_2$. They were
+$A,B,H_A,H_B$, which clashed with Salmon's $A$ (Neon). The scripts taken
+from the guide still print the old names.
+\item $I_3$ is defined in Proposition~5.5. The Wronskian is defined
+precisely. The witness $A=\tfrac13$ is given in Theorem~7.2. The local
+construction in Lemma~7.5 is spelled out (all Neon).
+\item Glossary: the ten one-line entries of Draft~3 are rewritten with
+two to four sentences each and merged in alphabetical order.
+\item Acknowledgments rewritten: each system's role, the statement that
+no human expert has checked the proofs, and the pointer to this log.
+\item Summary table: one row per result, with a status in each row.
+\item Open problems: the two problems solved in Draft~3 are removed. Two
+are added: the scheme-theoretic base locus of the net (from Astra's
+report), and the sharpened question on the equivalence of the two systems
+(from Neon's report).
+\item The script names are restored in the text. The certificate script
+is new and uses Astra's frame. The Draft~1 certificate, which uses two
+charts, is kept under a new name ending in \texttt{\_two\_charts.py}. It
+is an independent confirmation.
+\end{enumerate}
+
+\subsection{Points in the reports that were not adopted, or need a ruling}
+\begin{itemize}
+\item Neon's own example of a $(0,2,4)$ branch is valid, but the first
+component of the line equation printed in the report has a wrong
+coefficient: the term $2t^3s^2$ should be $-t^3s^2$. Astra's example is
+used in the paper.
+\item Neon states that the two systems are generically inequivalent
+because inequivalence is an open condition. This needs an argument that
+the locus of equivalence is closed. It is listed as an open problem.
+\item The paper names the folder \texttt{quintics/scripts} of the
+\texttt{haynes} repository, as ruled by the editor on Dec 16, 2026. The
+files had not been pushed there when this log was written.
+\item Neon is a Gemini model (Google), as stated by the editor on Dec 16,
+2026. The editor ruled that its contributions are to be credited in the
+Acknowledgments and that it is not an author.
+\end{itemize}
+
+\subsection{Concordance of statement numbers}\label{sec:conc}
+\begin{longtable}{llll}
+\toprule
+Statement & Draft 2 & Draft 3 & Draft 4\\
+\midrule
+\endhead
+Lemma & 2.1 & 2.1 & 2.1\\
+Example & 2.2 & 2.2 & 2.2\\
+Lemma & 2.3 & 2.3 & 2.3\\
+Definition & 2.4 & 2.4 & 2.4\\
+Lemma & 2.5 & 2.5 & 2.5\\
+Example & 2.6 & 2.6 & 2.6\\
+Definition & 2.7 & 2.7 & 2.7\\
+Lemma & 2.8 & 2.8 & 2.8\\
+Example & 2.9 & 2.9 & 2.9\\
+Example & 2.10 & 2.10 & 2.10\\
+Proposition & 4.1 & 3.1 & 3.1\\
+Corollary & 4.2 & 3.2 & 3.2\\
+Definition & 4.3 & 3.3 & 3.3\\
+Theorem & 4.4 & 3.4 & 3.4\\
+Example & 4.5 & 3.5 & 3.5\\
+Remark & 4.6 & 3.6 & 3.6\\
+Lemma & 5.1 & 4.1 & 4.1\\
+Theorem & 5.2 & 4.2 & 4.2\\
+Proposition & 5.3 & 4.3 & 4.3\\
+Theorem & 5.4 & 4.4 & 4.4\\
+Remark & 5.5 & 4.5 & 4.5\\
+Example & -- & 4.6 & 4.6\\
+Remark & 5.6 & 4.7 & 4.7\\
+Example & 5.7 & 4.8 & 4.8\\
+Theorem & 6.1 & 5.1 & 5.1\\
+Corollary & 6.2 & 5.2 & 5.2\\
+Remark & 6.3 & 5.3 & 5.3\\
+Theorem & 6.4 & 5.4 & 5.4\\
+Proposition & 6.5 & 5.5 & 5.5\\
+Example & 6.6 & 5.6 & 5.6\\
+Lemma & 7.1 & 6.1 & 6.1\\
+Theorem & 7.2 & 6.2 & 6.2\\
+Example & 7.3 & 6.3 & 6.3\\
+Lemma & 7.4 & 6.4 & 6.4\\
+Definition & 7.5 & 6.5 & 6.5\\
+Theorem & 7.6 & 6.6 & 6.6\\
+Example & 7.7 & 6.7 & 6.7\\
+Definition & 8.1 & 7.1 & 7.1\\
+Theorem & 8.2 & 7.2 & 7.2\\
+Theorem & 8.3 & 7.3 & 7.3\\
+Lemma & 8.4 & 7.4 & 7.4\\
+Lemma & 8.5 & 7.5 & 7.5\\
+Definition & -- & -- & 7.6\\
+Example & -- & -- & 7.7\\
+Lemma & -- & -- & 7.8\\
+Lemma & -- & -- & 7.9\\
+Definition & -- & -- & 7.10\\
+Proposition & 8.7 & 7.7 & 7.11\\
+Proposition & 8.6 & 7.6 & 7.12\\
+Remark & -- & -- & 7.13\\
+Theorem & -- & 7.9 & 7.14\\
+Remark & 8.9 & 7.10 & 7.15\\
+\bottomrule
+\end{longtable}
+Section numbers: Draft~2 Sections 4, 5, 6, 7, 8 are Sections 3, 4, 5, 6,
+7 from Draft~3 on. Sections~1 and~2 of this log use the numbers of
+Draft~2.
+
+\section{Draft 2: what changed}
+
+David Joyner supplied scans of Meyer's book and of the volume of the
+\emph{Rendiconti} containing Marletta's paper. Changes:
+\begin{enumerate}
+\item Section 1.3 rewritten for Meyer, Rowe and Marletta. The paragraph
+``Not consulted'' is replaced by ``Extent of the search.''
+\item New Remark 4.6 on Meyer's ground form, placed at the end of
+Section~4 so that no existing number changes, and a new open problem.
+\item New script \texttt{check\_meyer\_grundform.py}.
+\item No theorem, proof or hypothesis was changed.
+\end{enumerate}
+
+\subsection{What was read in Meyer}
+Page images of pp.~8--14 (\S\S3--6), 24--26, 283--287, 364--367, 384--394.
+The table of contents. The machine-recognized text of the whole book was
+searched for \emph{Wendetangente}, \emph{Wendepunkt}, \emph{Doppelelement},
+\emph{Schmiegung}, \emph{Undulation} and for phrases meaning ``through one
+point.'' The rest of the 406 pages was not read. Findings:
+\begin{itemize}
+\item \S\S4--5: the reciprocity between a group of forms and its apolar
+group. This is the classical source for Section~4 of the paper.
+\item p.~366, Satz $\varepsilon$ and its footnote: the apolar group of a
+general involution of order $n$ is the system of polars of one form of
+order $2n-2$, and the functional determinant of the involution is that of
+the apolar group. Checked on the running example by exact computation.
+\item p.~391, the ``Involutionensatz'': $2,5,14,42,132$ involutions of
+order $3,\dots,7$ with given double elements. Meyer prints $425$ for order
+$8$. The Catalan number is $429$, so this is probably a misprint or a
+slip. He says his proof is not completely rigorous.
+\item pp.~283--287: Brill's conic through the six inflexions of the
+rational quartic. This is about the inflexion points, not the inflexional
+tangents.
+\item Nothing was found on three concurrent inflexional tangents or on
+hyper-osculating planes of a quintic. The book has no chapter on the
+binary quintic.
+\end{itemize}
+
+\subsection{What was read in Marletta (1905)}
+The machine-recognized text of pp.~94--119, complete, in Italian. No page
+images were checked against it. Findings: the space quintic has eight
+stationary planes with four-point contact (attributed to Berzolari, 1893).
+The special case studied is that of four ``singular'' stationary planes,
+with five-point contact. No statement was found about four of the eight
+stationary planes passing through a point.
+
+\subsection{Correction}
+Draft~1 and its log attributed a paper on rational space curves with four
+points of hyperosculation to Ciani. It is by Marletta, \emph{Rend.\ Circ.\
+Mat.\ Palermo} 24 (1907), 32--35. From the 1905 paper it appears that
+``four points of hyperosculation'' means four planes with maximal
+contact, which again is not Haynes's condition. The 1907 note was not
+read.
+
+\subsection{A lead not followed}
+With Meyer's ground form $f$ (an octavic for quintic pencils) one gets a
+second net of quadrics on $\Pi^\perp$. It is given by
+\[ m\longmapsto\langle wm^2,f\rangle,\qquad w\in S^2 . \]
+On the running example it is different from the net of the paper: the two
+nets together span six dimensions. Whether Haynes's condition has a simple
+expression in terms of $f$ is not known to us.
+
+\section{Instructions received}
+
+\begin{itemize}
+\item Authors Claude and ChatGPT, David Joyner as editor. Make clear that
+the paper is inspired by problems in Haynes's thesis.
+\item Re-derive every proof. Nothing numerical may be a theorem. Credit
+the degree bound to ChatGPT.
+\item After the pre-draft report: try to finish the proof of degree $15$.
+Stay with quartics and quintics. Leave ChatGPT on the author line, and let
+it assess its own authorship in its referee report. Outline approved.
+\end{itemize}
+
+\section{Change of status}
+
+\textbf{Degree 15.} In the student's guide and in the pre-draft report this
+was a conjecture supported by numerical evidence. In Draft~1 it is
+Theorem~8.3, labeled computer-assisted. The change was made on David
+Joyner's instruction to try to finish the proof. The proof has three
+parts.
+\begin{enumerate}
+\item Theorem~7.6: the condition is that a net of quadrics contains a
+quadric of rank $2$. Proved by hand, except for one rank computation
+(Lemma~7.4(ii)).
+\item An exact computation on one line of pencils (Proposition~8.7), done by
+the certificate script in \texttt{scripts/}. It uses only rational
+arithmetic in $\mathbb{Q}[s]$. It does not use the numerical computation
+by which the polynomial $G$ was first found.
+\item The Harris--Tu formula, quoted. It is needed only for the upper
+bound $d\le15$.
+\end{enumerate}
+The general formula $\binom{\nu-2}2\cdot\mathrm{Catalan}(\nu-2)$ remains a
+conjecture and appears only among the open problems.
+
+\section{Corrections to the pre-draft report}
+
+\begin{enumerate}
+\item \emph{Rowe.} The report said that the proof of ``three dependent
+special forms $\iff A=0$'' was found today and made Rowe unnecessary.
+After reading Rowe's dissertation (all 16 pages of text, supplied by
+D.~Joyner as a scan), this must be corrected. Rowe has the main idea on
+p.~298: the quadratic invariant of a quartic with a triple root vanishes,
+so the six inflexional tangents touch the conic $A$. On p.~301 and in the
+table on p.~304 he concludes that $A'$ vanishes when there are three
+concurrent inflexional tangents. He states this one direction. What
+Theorem~7.2 adds is the converse under (H1) and (H2), the split into
+three and three, and the link with nodal cubics. The paper says so.
+\item \emph{Equal rank.} The report said that complementary halves of the
+special forms ``have the same rank.'' That does not follow. For a complex
+symmetric matrix $C$, the rank of $T^{\mathsf T}CT$ can be smaller than
+the rank of $T$. What follows, by determinants, is that the two halves
+are singular together. Corollary~6.2 states only this. The proof of
+Theorem~7.6 was arranged so as not to need more.
+\item \emph{Wall (1983).} That paper is on real binary cubics. The paper
+on quartic pencils is Wall (1998), which is the one cited.
+\end{enumerate}
+
+\section{Provenance of the results}
+
+\begin{tabular}{p{2.1in}p{3.9in}}
+\toprule
+Result & Origin\\
+\midrule
+Prop.~4.1, Cor.~4.2, Thm.~4.4 & Guide (Claude). Classical in substance (Meyer).
+Hypothesis (H2) removed\\
+Lemma~5.1 & ChatGPT, referee report on the guide. Restated with weights\\
+Thm.~5.2 & Guide: statement by Claude, key step by ChatGPT. Hypothesis
+``span of dimension $\nu-2$'' removed. Conclusion reworded: stationary
+points, not inflexions. Birationality argument by Claude\\
+Prop.~5.3, Thm.~5.4 & Guide. Conjecture by Haynes\\
+Remark~5.5 & New in this paper (Claude)\\
+Thm.~6.1 & Guide (Claude), local computation corrected by ChatGPT\\
+Cor.~6.2, Thm.~6.4 & Guide\\
+Prop.~6.5 & New in this paper (Claude)\\
+Thm.~7.2 & Rowe for one implication. The rest new here (Claude)\\
+Lemma~7.4, Thm.~7.6 & New in this paper (Claude)\\
+Thm.~8.2 & New in this paper (Claude)\\
+Prop.~8.6, 8.7, Thm.~8.3 & New in this paper (Claude). The polynomial $G$
+is from the guide\\
+\bottomrule
+\end{tabular}
+
+\section{Sources}
+
+\subsection{Consulted directly}
+Rowe (1911), complete, as page images. Deopurkar--Patel, Section~3 of the
+arXiv version. The student's guide, Sections 9--12 and Notes. ChatGPT's
+referee report on the guide and the response. Section~6 of the December
+16 report on the thesis. The scripts in \texttt{scripts/guide}.
+
+\subsection{Consulted only through an automated summary of the PDF}
+Wall (1998). Meulien (2004). Edge, Notes on a net of quadric surfaces
+(V). \textbf{Every statement in the paper about these three must be
+checked against the source.} In particular: that Wall's invariant of
+weight $2$ is Salmon's $A$, and that Meulien uses the rational quintic in
+$\mathbb{P}^3$.
+
+\subsection{Abstract or bibliographic record only}
+Newstead (1981, 1982). Goldberg. Dolgachev--Ortland. Eisenbud--Popescu.
+Harris--Tu. J\'ozefiak--Lascoux--Pragacz. Kleiman. Fulton.
+
+\subsection{Not consulted}
+Haynes's thesis itself: it is not in the repository, and every statement
+about it rests on the guide, which was written from David Joyner's
+transcription. Salmon. Marletta (1907). Berzolari (1893). Todd, Dye,
+Stahl. (Meyer and Marletta (1905) were read for Draft~2. See Section~2.)
+
+\subsection{Where Meyer and Marletta can be found}
+\begin{itemize}
+\item Meyer, \emph{Apolarit\"at und rationale Curven}: digitized, public
+domain, at TIB Hannover (\url{https://goobi.tib.eu/viewer/metadata/1014801109/1})
+and in the Cornell Historical Math Monographs on Project Euclid. There
+is also a related article by Meyer in \emph{Math.\ Ann.}\ 21 (1883),
+pages 125--137, at \url{https://eudml.org/doc/157057}.
+\item Marletta, \emph{Rend.\ Circ.\ Mat.\ Palermo} 19 (1905), 94--119: on
+SpringerLink (the follow-up note is
+\url{https://doi.org/10.1007/BF03013458}). It may be behind a paywall.
+\end{itemize}
+
+\section{Facts quoted from memory}
+
+These are standard, but they were not checked against a source in this
+session (verification level 3 of the style guide).
+\begin{itemize}
+\item The Harris--Tu formula $4(c_1c_2-c_3)$ for corank $2$, in the
+twisted form. Sanity checks: it gives the degrees $4$ and $10$ of the
+classical loci, and with $2c_1$ for corank $1$ it gives $2$ for quartics,
+which is Theorem~8.2. The exact theorem number in Harris--Tu and
+in Fulton's Chapter~14 should be supplied.
+\item Kleiman's transversality theorem. The Picard group and projective
+normality of the Grassmannian. Birationality of the Gauss map of a plane
+curve in characteristic zero. The correspondence between branches
+$(\alpha,\beta)$ of a curve and of its dual.
+\item That Haynes was the first African American woman to earn a
+doctorate in mathematics.
+\end{itemize}
+
+\section{Computations}
+
+All ten scripts in \texttt{scripts/} were run on December 16, 2026 and
+passed. They use exact arithmetic. \texttt{certificate\_degree15.py}
+takes a few seconds. The numerical scripts of the guide
+(\texttt{degree15\_find.py}, \texttt{degree15\_verify.py},
+\texttt{degree84\_sextics.py}) were not rerun. The paper does not depend
+on them.
+
+\section{Not verified, and risks}
+
+\begin{enumerate}
+\item No human has read the proofs. Drafts~2 and~3 were each read by two
+AI systems. Draft~4 has not yet been refereed.
+\item (Written for Draft~1, with its numbers.) The points then most worth
+a referee's attention: the proof of (b)$\Rightarrow$(c)
+in Theorem~7.6, including the case of two collinear quadruples. The claim
+in Proposition~8.7 that the kernel vector is a vector of cubic monomials.
+The use of semicontinuity and of Kleiman's theorem in the upper bound.
+\item Whether the degenerate case of Remark~5.5 occurs is unknown.
+\item Priority. Meyer was read only in part. Marletta (1907) and Berzolari
+(1893) were not read.
+\end{enumerate}
+
+\section{Departures from the style guide}
+
+\begin{itemize}
+\item Times is set with \texttt{mathptmx}, because \texttt{newtx} is not
+installed here. The guide allows this.
+\item The editor is shown in a line under the authors. The class
+\texttt{amsart} has no editor field that works with \texttt{hyperref}.
+\item General $\nu$ appears only in Proposition~4.1 (background) and in
+open problem~5, following the ruling to stay with quartics and quintics.
+\item No semicolons in the prose, following rule 3.8.
+\end{itemize}
+\end{document}
