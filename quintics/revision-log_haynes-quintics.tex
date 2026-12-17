@@ -6,7 +6,7 @@
 \usepackage[hidelinks]{hyperref}
 \title{Revision log\\[4pt]\large On a Question of Euphemia Lofton Haynes Concerning Pencils of Binary Quintics}
 \author{Claude (Anthropic), for David Joyner}
-\date{December 16, 2026}
+\date{December 17, 2026}
 \begin{document}
 \maketitle
 
@@ -21,9 +21,182 @@ Draft 1 & Dec 16, 2026 & first complete draft, 22 pages\\
 Draft 2 & Dec 16, 2026 & literature review revised after reading Meyer and Marletta. No change to any theorem or proof\\
 Draft 3 & Dec 16, 2026 & written by ChatGPT (Astra) after refereeing Draft 2\\
 Draft 4 & Dec 16, 2026 & written by Claude from Draft 3, after the reports of Astra and Neon on Draft 2 and D.~Joyner's rulings. 27 pages\\
+Draft 5 & Dec 17, 2026 & written by Claude from Draft 4, after ChatGPT's referee report on Draft 4. 35 pages\\
 \bottomrule
 \end{tabular}
 
+
+\section{Draft 5: what changed}
+
+\subsection{Inputs}
+Draft~4. The referee report on Draft~4 by ChatGPT, dated December 17,
+2026 (recommendation: accept with minor revisions, and add two new
+results). The instruction of David Joyner: revise following the report
+where Claude agrees, and mention the new results in the abstract and the
+introduction.
+
+\subsection{New mathematics, with its verification}
+Every item of the report was derived again before it was adopted.
+\begin{itemize}
+\item \emph{Lemma~6.4(i) is now an equivalence} (report, Section~3.2).
+The normal form $a_0=1$, $a_1=0$ and the factorization
+$(x+ry)^4(x-4ry)$ were checked by hand and by the new script
+\texttt{check\_base\_locus.py}. Level~1.
+\item \emph{Theorem~6.8 (base locus) and Corollary~6.9(i)} (report,
+Sections~3.3 and~3.4). Checked by hand. The running example was checked
+by a Gr\"obner basis over $\mathbb{Q}$: eight simple points. Level~1.
+This answers open problem~3 of Draft~4.
+\item \emph{The result is classical in substance.} A search found that
+the converse in Lemma~6.4(i) is a known theorem: the surface of tangents
+of the rational normal quintic is the base surface of the net of quadrics
+of the quadratic covariant (Edge 1986, \S3, from Baker 1926). The report
+did not say this and asked that no priority be claimed. The paper now
+cites Edge and Baker, calls the lemma classical, and presents
+Theorem~6.8 as a short deduction (Remark~6.10). Level~2 for the citation,
+with the caution of Section~\ref{sec:edge}.
+\item \emph{Corollary~6.9(ii)} is an addition by Claude: the eight points
+impose exactly seven conditions on quadrics, so the residue identity is
+the only linear relation among the squares of the special forms.
+Level~1.
+\item \emph{Lemma~7.16 and Theorem~7.17(i),(ii)} (report, Section~4.1):
+where $\operatorname{rank}C=9$ there is one quadric of rank $2$ and
+exactly two dependent quadruples. Checked by hand. Level~1.
+\item \emph{Theorem~7.17(iii)} (report, Section~4.2): generic
+inequivalence. The argument was kept with one change. The report takes
+the closed set where the two complementary dependent quadruples are
+M\"obius-equivalent. The paper takes the set $Z$ where any two different
+dependent quadruples have the same absolute invariant $j$. This set is
+closed without knowing in advance that there are only two dependent
+quadruples, and inequivalence only needs the implication ``equivalent
+implies equal $j$.'' The invariant is $I^3/(I^3-27I_3^2)$, which has no
+pole on quadruples of distinct points. The ratio $I^3/I_3^2$ of
+Proposition~5.5 has a pole where $I_3=0$. Level~1.
+\item \emph{Example~7.18} is new (Claude). In the running example the
+matrix $C$ has rank $9$ over $\mathbb{Q}$ and its kernel is $m(5,3,1)$.
+With Lemma~7.16 this proves, by rational arithmetic alone, that exactly
+two of the $70$ quadruples are dependent. Draft~4 had this only modulo
+$439$.
+\end{itemize}
+
+\subsection{Corrections}
+\begin{enumerate}
+\item \emph{Self-association} (report, Section~5.1). Draft~4 said in the
+literature review and in the glossary that eight points in space are
+self-associated when they are the base points of a net of quadrics. That
+is false in one direction. The report's example of eight points on a
+twisted cubic was checked. The literature review, Remark~5.3 and the
+glossary are corrected.
+\item \emph{Veronese map} (report, Section~5.2). The glossary entry
+omitted the hypothesis $n_{00}\ne0$. Corrected, with the report's
+counterexample. The proof of Proposition~7.11 was already correct. It now
+displays the relation as equation (7.1) and explains it.
+\item \emph{Theorem~7.3.} ``Without multiple factors'' is replaced by a
+statement about the divisor of $\delta$ on the Grassmannian, as the
+report asked.
+\item \emph{Section~3.3.} The range $\nu\ge4$ is stated. The subsection
+is divided into four labeled steps, with the vanishing sequences
+displayed. The birationality step now gives the inequality
+$k\le\nu/(\nu-2)$.
+\item \emph{Example~5.6.} A paragraph explains why a computation modulo
+$439$ proves a statement over $\mathbb{C}$.
+\item \emph{Glossary, stationary point.} It no longer says that a
+stationary point is an inflection in general.
+\item \emph{Acknowledgments.} The first sentence no longer says that
+three AI systems wrote the paper. The contributions of ChatGPT as referee
+of Draft~4, and of Claude in Draft~5, are listed.
+\item ``Inflexion'' is now ``inflection'' throughout (American
+spelling).
+\item References to the open problems printed as ``Problem~6.'' with a
+stray period. Fixed.
+\end{enumerate}
+
+\subsection{Rulings by David Joyner on Draft 5 (December 17, 2026)}
+\begin{enumerate}
+\item Theorem~5.1 is stated for all $\nu\ge3$, as the report recommended,
+and the sentence ``The proof does not use the value of $\nu$'' is
+removed. Corollary~5.2 holds in the same generality. The proof was read
+again for general $\nu$: it uses only that $\infty$ is not a double
+element, that $P_1$ has $\nu$ simple finite roots, and (H2). This sets
+aside, for this theorem, the ruling of December 16 to stay with quartics
+and quintics.
+\item The literature review is divided into ``Before 1943'' and ``After
+1943,'' so that later results are seen in the context of Haynes's thesis.
+Baker (1926) and the origin of self-association (Castelnuovo, Coble)
+moved to the first part. Two short paragraphs were added: ``The position
+in 1943'' and ``What this paper adds.'' No source and no claim about a
+source was added.
+\item Draft~5 is pushed to the repository, and Draft~4 moves to
+\texttt{earlier-drafts}.
+\end{enumerate}
+
+\subsection{Exposition}
+An orienting paragraph was added to each subsection that began with a
+statement (Sections 3.1, 3.2, 4.1, 4.2, 4.3, 5.3, 6.1, 7.1, 7.2, 7.7).
+The weight is displayed in Section~2.2. Two TikZ figures were added:
+Figure~1 (the two forms of Haynes's condition) and Figure~2 (the pair of
+planes). The report's own figures did not survive in the copy Claude
+received, so these were drawn from its captions. New glossary entries:
+absolute invariant, complete intersection, general, surface of tangents.
+The abstract, the list of results (new items (6) and (8)), the summary
+table and the open problems were updated. Open problems 2 and 3 were
+replaced in place, so the numbers of the others did not change.
+
+\subsection{Numbering}
+No statement or equation of Draft~4 was renumbered. New: Section~6.3
+with Theorem~6.8, Corollary~6.9, Remark~6.10, Example~6.11. Section~7.8
+with Lemma~7.16, Theorem~7.17, Example~7.18, Remark~7.19. Equations
+(7.1) and (7.2). Figures 1 and 2. The concordance of
+Section~\ref{sec:conc} is otherwise unchanged.
+
+\subsection{Points of the report not adopted, or needing a ruling}
+\begin{itemize}
+\item \emph{Order of notation and background.} Unchanged, by the ruling
+of December 16.
+\item \emph{\texttt{newtxtext}, \texttt{newtxmath}.} Unchanged. The
+editor has ruled that \texttt{mathptmx} is acceptable.
+\item \emph{``A fifth substantial contribution.''} The report presents
+the complete-intersection theorem as new. Given Baker and Edge, the paper
+presents it as a short deduction from a classical theorem. The
+identification of the eight points with the special forms of a pencil,
+and its use for Haynes's condition, were not found in Edge.
+\item The report's numerical scores and percentages are its own
+estimates and were not used.
+\end{itemize}
+
+\subsection{Sources for Draft 5}\label{sec:edge}
+\begin{itemize}
+\item W.~L.~Edge, \emph{Proc.\ Edinburgh Math.\ Soc.}\ 29 (1986),
+133--140, and its sequel in volume 30 (1987), 311--321. \textbf{Read
+only through a machine summary of the PDF text, in which the symbols are
+partly garbled.} The summary reports that \S3 of the 1986 paper states
+that the surface of tangents of the rational normal quintic is the base
+surface of a net of quadrics, citing Baker, pp.~137 and~143, and prints
+the quadrics $x_0x_4-4x_1x_3+3x_2^2$ and $x_0x_5-3x_1x_4+2x_2x_3$, which
+are $c_0$ and $c_1$. The sentence about Edge in the paper must be checked
+against the source by a human.
+\item H.~F.~Baker (1926) and J.~A.~Todd, The geometry of the binary
+quintic form, \emph{Proc.\ Cambridge Philos.\ Soc.}\ 40 (1944): not
+consulted.
+\item Quoted from memory (Level~3): the surface of tangents of a rational
+normal curve of degree $n$ has degree $2n-2$. The ideal generated by a
+homogeneous regular sequence of length less than the number of variables
+is saturated. The discriminant of a binary quartic is a nonzero multiple
+of $I^3-27I_3^2$.
+\end{itemize}
+
+\subsection{Computations}
+New script \texttt{check\_base\_locus.py} (exact, about two seconds). It
+was run on December 17, 2026 and passed, together with
+\texttt{check\_running\_example.py} and
+\texttt{certificate\_degree15.py}. The other scripts were not rerun. They
+are unchanged. Draft~5 compiles with \texttt{pdflatex} with no overfull
+boxes and no undefined references. One line, \verb|\enlargethispage{2pt}|,
+was added after the title to absorb an overflow of one point on the first
+page.
+
+\subsection{Status}
+Draft~5 has not been refereed. Theorem~7.17 and the proof of
+Corollary~6.9 are the new places most in need of a second reader.
 
 \section{Draft 4: what changed}
 
@@ -397,7 +570,7 @@ on them.
 
 \begin{enumerate}
 \item No human has read the proofs. Drafts~2 and~3 were each read by two
-AI systems. Draft~4 has not yet been refereed.
+AI systems. Draft~4 was refereed by ChatGPT. Draft~5 has not yet been refereed.
 \item (Written for Draft~1, with its numbers.) The points then most worth
 a referee's attention: the proof of (b)$\Rightarrow$(c)
 in Theorem~7.6, including the case of two collinear quadruples. The claim
@@ -415,8 +588,10 @@ The use of semicontinuity and of Kleiman's theorem in the upper bound.
 installed here. The guide allows this.
 \item The editor is shown in a line under the authors. The class
 \texttt{amsart} has no editor field that works with \texttt{hyperref}.
-\item General $\nu$ appears only in Proposition~4.1 (background) and in
-open problem~5, following the ruling to stay with quartics and quintics.
+\item General $\nu$ appears only in the duality of Section~3, in
+Theorem~5.1 and Corollary~5.2 (by the ruling of December 17), and in the
+open problem on $\nu\ge6$. Otherwise the paper stays with quartics and
+quintics.
 \item No semicolons in the prose, following rule 3.8.
 \end{itemize}
 \end{document}
